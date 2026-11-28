@@ -4,6 +4,13 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.22] - 2026-11-28
+
+### Changed
+
+- **Home page, category tiles**: "Tiles per row" is now the first field of the column,
+  in one row with "Categories", instead of at the bottom after the look settings.
+
 ## [0.10.21] - 2026-11-28
 
 ### Added

@@ -245,9 +245,24 @@
 
         {# ── kafle kategorii ── #}
         <div class="qc-uklad qc-obszar-pola" data-gdy="categories"{{ rodzaj == 'categories' ? '' : ' hidden' }}>
+            {# Liczba w rzędzie i kategorie w jednym wierszu: to podstawowe
+               ustawienie kolumny, reszta to wygląd kafla. #}
+            <div class="qc-uklad-rzad">
+            {# Puste pole zostawia dawne zachowanie: wszystkie kafle w jednym
+               rzędzie, najwyżej tyle, ile ma siatka sklepu. Liczba pozwala
+               ułożyć np. osiem działów w dwa rzędy po cztery. #}
+            <div class="qc-uklad-pole">
+                <span class="qc-label">{{ 'Tiles per row'|trans }}</span>
+                <input type="number" class="qc-field-base qc-focusable" data-pole="perRow"
+                       style="inline-size:88px;text-align:center"
+                       value="{{ kolumna.tiles_per_row|default(0) > 0 ? kolumna.tiles_per_row : '' }}"
+                       min="1" max="{{ slowniki.gridColumns }}" step="1">
+                <span class="qc-hint">{{ 'Empty: all tiles in one row, at most %n%. Further tiles go to the next row.'|trans({'%n%': slowniki.gridColumns}) }}</span>
+            </div>
+
             {# Kafle stoją w kolejności wyboru, więc każdą kategorię da się zdjąć
                osobno. Listę rysuje skrypt, bo zmienia się w trakcie pracy. #}
-            <div class="qc-uklad-pole" style="flex:1 1 100%">
+            <div class="qc-uklad-pole" style="flex:1 1 320px">
                 <span class="qc-label">{{ 'Categories'|trans }}</span>
                 {# Wybrane kategorie i ich ikony jadą na pojemniku, bo listę rysuje
                    skrypt i musi przetrwać każde przerysowanie. #}
@@ -255,6 +270,7 @@
                      data-wybrane="{{ kolumna.categories|default([])|json_encode|e('html_attr') }}"
                      data-ikony="{{ kolumna.icons|default({})|json_encode|e('html_attr') }}"></div>
                 <span class="qc-hint">{{ 'Tiles stand in the order you pick them.'|trans }}</span>
+            </div>
             </div>
 
             <div class="qc-uklad-pole">
@@ -355,18 +371,6 @@
                                 data-wartosc="{{ wartosc }}">{{ etykieta|trans }}</button>
                     {% endfor %}
                 </div>
-            </div>
-
-            {# Puste pole zostawia dawne zachowanie: wszystkie kafle w jednym
-               rzędzie, najwyżej tyle, ile ma siatka sklepu. Liczba pozwala
-               ułożyć np. osiem działów w dwa rzędy po cztery. #}
-            <div class="qc-uklad-pole">
-                <span class="qc-label">{{ 'Tiles per row'|trans }}</span>
-                <input type="number" class="qc-field-base qc-focusable" data-pole="perRow"
-                       style="inline-size:88px;text-align:center"
-                       value="{{ kolumna.tiles_per_row|default(0) > 0 ? kolumna.tiles_per_row : '' }}"
-                       min="1" max="{{ slowniki.gridColumns }}" step="1">
-                <span class="qc-hint">{{ 'Empty: all tiles in one row, at most %n%. Further tiles go to the next row.'|trans({'%n%': slowniki.gridColumns}) }}</span>
             </div>
 
             {# Ikona dla każdej wybranej kategorii. Rysowana skryptem, bo zależy
