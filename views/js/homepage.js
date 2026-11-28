@@ -908,6 +908,7 @@
                         icons: JSON.parse(pojemnik.dataset.ikony || '{}'),
                         button: napisyPola(pole(kolumna, 'button')),
                         direction: segment(pole(kolumna, 'direction')),
+                        tiles_per_row: parseInt(pole(kolumna, 'perRow').value, 10) || 0,
                         lead: pole(kolumna, 'lead').querySelector('input[type="checkbox"]').checked,
                         shade: pole(kolumna, 'shade').value,
                         shade_strength: parseInt(pole(kolumna, 'shadeStrength').value, 10),

@@ -3264,6 +3264,14 @@
         <source>How many tiles</source>
         <target>Ile kafelków</target>
       </trans-unit>
+      <trans-unit id="quince.home.tiles_per_row">
+        <source>Tiles per row</source>
+        <target>Kafelków w rzędzie</target>
+      </trans-unit>
+      <trans-unit id="quince.home.tiles_per_row_hint">
+        <source>Empty: all tiles in one row, at most %n%. Further tiles go to the next row.</source>
+        <target>Puste: wszystkie kafelki w jednym rzędzie, najwyżej %n%. Kolejne schodzą do następnego rzędu.</target>
+      </trans-unit>
       <trans-unit id="quince.home.visible_at_once">
         <source>Visible at once</source>
         <target>Widocznych naraz</target>

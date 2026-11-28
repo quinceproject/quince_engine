@@ -640,6 +640,11 @@ final class HomepageSettings
                 'direction' => isset(self::TILE_DIRECTIONS[$wpis['direction'] ?? ''])
                     ? (string) $wpis['direction']
                     : 'horizontal',
+                // Ile kafli stoi w rzędzie. Zero znaczy „sam policz”: wszystkie
+                // w jednym rzędzie, najwyżej tyle, ile ma siatka sklepu. Górną
+                // granicę przycina dopiero front (`gridColumns()`), bo siatkę
+                // można zmienić po zapisaniu strony.
+                'tiles_per_row' => max(0, min((int) ($wpis['tiles_per_row'] ?? 0), self::MAX_COLUMNS)),
                 // Opis kategorii pod nazwą. Brak klucza (zapis sprzed 0.10.14)
                 // znaczy „pokazuj”, bo tak kafel działał dotąd.
                 'lead' => !array_key_exists('lead', $wpis) || !empty($wpis['lead']),

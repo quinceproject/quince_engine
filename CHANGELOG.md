@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.21] - 2026-11-28
+
+### Added
+
+- **Home page, category tiles**: new field "Tiles per row". Eight categories can now
+  stand as two rows of four instead of five and three. Empty keeps the previous
+  layout (all tiles in one row, at most the shop grid); the number never goes above
+  the shop grid.
+
 ## [0.10.20] - 2026-11-27
 
 ### Added

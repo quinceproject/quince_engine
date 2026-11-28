@@ -38,7 +38,7 @@ class Quince_Engine extends Module
     {
         $this->name = 'quince_engine';
         $this->tab = 'front_office_features';
-        $this->version = '0.10.20';
+        $this->version = '0.10.21';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => '9.99.99'];
@@ -1351,11 +1351,14 @@ class Quince_Engine extends Module
 
                     // Kafle stoja w jednym rzedzie, dopoki miesci je siatka
                     // sklepu; wiecej wybranych dzialow schodzi do drugiego
-                    // rzedu, zamiast zwezac kazdy kafel do paska.
-                    $sekcje[$i]['columns'][$j]['per_row'] = min(
-                        count($kafle),
-                        \Quince\Engine\Settings\HomepageSettings::gridColumns()
-                    );
+                    // rzedu, zamiast zwezac kazdy kafel do paska. Liczba
+                    // wpisana w panelu wygrywa (osiem dzialow jako dwa rzedy
+                    // po cztery), ale nie wiecej niz siatka.
+                    $siatka = \Quince\Engine\Settings\HomepageSettings::gridColumns();
+                    $wRzedzie = (int) ($kolumna['tiles_per_row'] ?? 0);
+                    $sekcje[$i]['columns'][$j]['per_row'] = $wRzedzie > 0
+                        ? min($wRzedzie, $siatka)
+                        : min(count($kafle), $siatka);
                 }
             }
         }
