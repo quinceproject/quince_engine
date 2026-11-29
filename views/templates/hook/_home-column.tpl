@@ -226,6 +226,7 @@
             --q-ps-photo: url('{$column.skin_image|escape:'html':'UTF-8'}');
         {/if}
         {if $column.title_hover}--q-ps-title-hover: {$column.title_hover};{/if}
+        {if isset($column.line) && $column.line}--q-pick-line-base: {$column.line};{/if}
     {/capture}
     {capture name=qSkoraWyboru}q-ps--{$column.skin|escape:'html':'UTF-8'}{if $column.text_light} q-ps--light{/if}{/capture}
 

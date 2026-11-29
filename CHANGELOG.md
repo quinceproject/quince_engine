@@ -4,6 +4,17 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.25] - 2026-11-29
+
+### Changed
+
+- **Home page, choice tiles**: on a gradient background the text turns light when it has
+  at least 3:1 with both ends (the WCAG threshold for large bold text), and the line
+  between the photo and the text takes the darker end of the gradient. Needs theme
+  0.1.41.
+- **Home page, tile background**: "From", "To" and "Angle" of a gradient stand in one
+  row, with the palette hint under the row (choice tiles and the single product tile).
+
 ## [0.10.24] - 2026-11-29
 
 ### Added

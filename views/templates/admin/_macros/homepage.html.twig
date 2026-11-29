@@ -411,24 +411,28 @@
                 <span class="qc-hint">{{ 'Separate from the section background.'|trans }}</span>
             </div>
 
-            <div class="qc-uklad-pole" data-tlo-karty data-gdy-tlo-karty="gradient"{{ tloKarty == 'gradient' ? '' : ' hidden' }}>
-                <span class="qc-label">{{ 'From'|trans }}</span>
-                <input type="text" class="qc-field-base qc-focusable" data-pole="card_from"
-                       style="inline-size:150px" value="{{ kolumna.skin_from|default('') }}" placeholder="primary-6">
-                <span class="qc-hint">{{ 'A step of the shop palette (neutral, primary, secondary, promo) or a hex code.'|trans }}</span>
-            </div>
+            {# Od, Do i Kąt w jednym wierszu: trzy liczby jednego gradientu. #}
+            <div class="qc-uklad-rzad" data-tlo-karty data-gdy-tlo-karty="gradient"{{ tloKarty == 'gradient' ? '' : ' hidden' }}>
+                <div class="qc-uklad-pole">
+                    <span class="qc-label">{{ 'From'|trans }}</span>
+                    <input type="text" class="qc-field-base qc-focusable" data-pole="card_from"
+                           style="inline-size:150px" value="{{ kolumna.skin_from|default('') }}" placeholder="primary-6">
+                </div>
 
-            <div class="qc-uklad-pole" data-tlo-karty data-gdy-tlo-karty="gradient"{{ tloKarty == 'gradient' ? '' : ' hidden' }}>
-                <span class="qc-label">{{ 'To'|trans }}</span>
-                <input type="text" class="qc-field-base qc-focusable" data-pole="card_to"
-                       style="inline-size:150px" value="{{ kolumna.skin_to|default('') }}" placeholder="primary-11">
-            </div>
+                <div class="qc-uklad-pole">
+                    <span class="qc-label">{{ 'To'|trans }}</span>
+                    <input type="text" class="qc-field-base qc-focusable" data-pole="card_to"
+                           style="inline-size:150px" value="{{ kolumna.skin_to|default('') }}" placeholder="primary-11">
+                </div>
 
-            <div class="qc-uklad-pole" data-tlo-karty data-gdy-tlo-karty="gradient"{{ tloKarty == 'gradient' ? '' : ' hidden' }}>
-                <span class="qc-label">{{ 'Angle'|trans }}</span>
-                <input type="number" class="qc-field-base qc-focusable" data-pole="card_angle"
-                       style="inline-size:88px;text-align:center"
-                       value="{{ kolumna.skin_angle|default(120) }}" min="0" max="360" step="5">
+                <div class="qc-uklad-pole">
+                    <span class="qc-label">{{ 'Angle'|trans }}</span>
+                    <input type="number" class="qc-field-base qc-focusable" data-pole="card_angle"
+                           style="inline-size:88px;text-align:center"
+                           value="{{ kolumna.skin_angle|default(120) }}" min="0" max="360" step="5">
+                </div>
+                {# Podpowiedź pod całym wierszem: pod „Od” rozpychała pole i „Do” odjeżdżało w prawo. #}
+                <div class="qc-uklad-pole" style="flex:1 1 100%;margin-block-start:calc(-1 * var(--space-3))"><span class="qc-hint">{{ 'A step of the shop palette (neutral, primary, secondary, promo) or a hex code.'|trans }}</span></div>
             </div>
 
             <div class="qc-uklad-pole" style="flex:1 1 100%" data-tlo-karty data-gdy-tlo-karty="gradient"{{ tloKarty == 'gradient' ? '' : ' hidden' }}>
@@ -689,24 +693,28 @@
                 <span class="qc-hint">{{ 'Separate from the section background.'|trans }}</span>
             </div>
 
-            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
-                <span class="qc-label">{{ 'From'|trans }}</span>
-                <input type="text" class="qc-field-base qc-focusable" data-pole="w-from"
-                       style="inline-size:150px" value="{{ rodzaj == 'choices' ? kolumna.skin_from|default('') : '' }}" placeholder="primary-6">
-                <span class="qc-hint">{{ 'A step of the shop palette (neutral, primary, secondary, promo) or a hex code.'|trans }}</span>
-            </div>
+            {# Od, Do i Kąt w jednym wierszu: trzy liczby jednego gradientu. #}
+            <div class="qc-uklad-rzad" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
+                <div class="qc-uklad-pole">
+                    <span class="qc-label">{{ 'From'|trans }}</span>
+                    <input type="text" class="qc-field-base qc-focusable" data-pole="w-from"
+                           style="inline-size:150px" value="{{ rodzaj == 'choices' ? kolumna.skin_from|default('') : '' }}" placeholder="primary-6">
+                </div>
 
-            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
-                <span class="qc-label">{{ 'To'|trans }}</span>
-                <input type="text" class="qc-field-base qc-focusable" data-pole="w-to"
-                       style="inline-size:150px" value="{{ rodzaj == 'choices' ? kolumna.skin_to|default('') : '' }}" placeholder="primary-11">
-            </div>
+                <div class="qc-uklad-pole">
+                    <span class="qc-label">{{ 'To'|trans }}</span>
+                    <input type="text" class="qc-field-base qc-focusable" data-pole="w-to"
+                           style="inline-size:150px" value="{{ rodzaj == 'choices' ? kolumna.skin_to|default('') : '' }}" placeholder="primary-11">
+                </div>
 
-            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
-                <span class="qc-label">{{ 'Angle'|trans }}</span>
-                <input type="number" class="qc-field-base qc-focusable" data-pole="w-angle"
-                       style="inline-size:88px;text-align:center"
-                       value="{{ rodzaj == 'choices' ? kolumna.skin_angle|default(120) : 120 }}" min="0" max="360" step="5">
+                <div class="qc-uklad-pole">
+                    <span class="qc-label">{{ 'Angle'|trans }}</span>
+                    <input type="number" class="qc-field-base qc-focusable" data-pole="w-angle"
+                           style="inline-size:88px;text-align:center"
+                           value="{{ rodzaj == 'choices' ? kolumna.skin_angle|default(120) : 120 }}" min="0" max="360" step="5">
+                </div>
+                {# Podpowiedź pod całym wierszem: pod „Od” rozpychała pole i „Do” odjeżdżało w prawo. #}
+                <div class="qc-uklad-pole" style="flex:1 1 100%;margin-block-start:calc(-1 * var(--space-3))"><span class="qc-hint">{{ 'A step of the shop palette (neutral, primary, secondary, promo) or a hex code.'|trans }}</span></div>
             </div>
 
             <div class="qc-uklad-pole" style="flex:1 1 100%" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>

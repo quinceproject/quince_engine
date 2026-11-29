@@ -1087,6 +1087,47 @@ final class HomepageSettings
     }
 
     /**
+     * Tekst i kreska kafla wyboru na jego tle.
+     *
+     * Jak `sectionTone()`, z dwiema różnicami przy gradiencie:
+     *
+     * - Jasny tekst wygrywa, gdy z oboma końcami ma co najmniej 3:1 (próg
+     *   WCAG dla dużego, pogrubionego tekstu: nazwa i cena na kaflu takie
+     *   są). Sama rachuba z `sectionTone()` brała ciemny na średnim
+     *   niebieskim (#1d93e2: biały 3,3:1, atrament 3,9:1), a oko czyta tam
+     *   lepiej biały.
+     * - Kreska między zdjęciem a treścią bierze ciemniejszy koniec
+     *   gradientu. Pozostałe tła mają kreskę z arkusza motywu.
+     *
+     * @param array<string,mixed> $kolumna
+     * @param array<string,string> $paleta
+     *
+     * @return array{light:bool,hover:string,line:string}
+     */
+    public static function choiceTone(array $kolumna, array $paleta): array
+    {
+        $ton = self::sectionTone($kolumna, $paleta) + ['line' => ''];
+
+        if (($kolumna['skin'] ?? 'none') !== 'gradient') {
+            return $ton;
+        }
+
+        $konce = [
+            self::kodBarwy((string) ($kolumna['skin_from'] ?? '') ?: 'neutral-4', '#f6f6f6', $paleta),
+            self::kodBarwy((string) ($kolumna['skin_to'] ?? '') ?: 'neutral-6', '#e2e1df', $paleta),
+        ];
+        $jasny = self::kodBarwy('neutral-1', '#f5f5f4', $paleta);
+
+        if (min(Color::contrast($jasny, $konce[0]), Color::contrast($jasny, $konce[1])) >= 3) {
+            $ton['light'] = true;
+        }
+
+        $ton['line'] = Color::luminance($konce[0]) <= Color::luminance($konce[1]) ? $konce[0] : $konce[1];
+
+        return $ton;
+    }
+
+    /**
      * Stopień palety („neutral-12”) albo kod na kod szesnastkowy #rrggbb.
      *
      * @param array<string,string> $paleta

@@ -38,7 +38,7 @@ class Quince_Engine extends Module
     {
         $this->name = 'quince_engine';
         $this->tab = 'front_office_features';
-        $this->version = '0.10.24';
+        $this->version = '0.10.25';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => '9.99.99'];
@@ -1375,19 +1375,21 @@ class Quince_Engine extends Module
                         ? min($wRzedzie, $siatka)
                         : min(max(1, count($kafle)), $siatka);
 
-                    // Tło kafla: jasny tekst i nazwa pod kursorem tak samo
-                    // jak przy kaflu jednego produktu.
+                    // Tło kafla: jasny tekst, nazwa pod kursorem i kreska pod
+                    // zdjęciem (`HomepageSettings::choiceTone()`).
                     $sekcje[$i]['columns'][$j]['text_light'] = false;
                     $sekcje[$i]['columns'][$j]['title_hover'] = '';
+                    $sekcje[$i]['columns'][$j]['line'] = '';
 
                     if (in_array($kolumna['skin'] ?? 'none', ['ink', 'photo', 'gradient'], true)) {
                         $paleta ??= (new \Quince\Engine\Settings\AppearanceSettings(
                             new \Quince\Engine\Appearance\PaletteGenerator(),
                             new \Quince\Engine\Appearance\MetricsGenerator()
                         ))->palette();
-                        $ton = \Quince\Engine\Settings\HomepageSettings::sectionTone($kolumna, $paleta);
+                        $ton = \Quince\Engine\Settings\HomepageSettings::choiceTone($kolumna, $paleta);
                         $sekcje[$i]['columns'][$j]['text_light'] = $ton['light'];
                         $sekcje[$i]['columns'][$j]['title_hover'] = $ton['hover'];
+                        $sekcje[$i]['columns'][$j]['line'] = $ton['line'];
                     }
                 }
             }
