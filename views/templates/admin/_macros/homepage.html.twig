@@ -635,7 +635,10 @@
                 <span class="qc-hint">{{ 'Empty: all tiles in one row, at most %n%. Further tiles go to the next row.'|trans({'%n%': slowniki.gridColumns}) }}</span>
             </div>
 
-            <div class="qc-uklad-pole" style="flex:1 1 100%">
+            {# `justify-items: stretch`: pole układu stawia zawartość od lewej
+               w jej własnej szerokości, więc zwinięte kafle miały szerokość
+               opisu i skakały przy rozwinięciu. #}
+            <div class="qc-uklad-pole" style="flex:1 1 100%;justify-items:stretch">
                 <span class="qc-label">{{ 'Tiles'|trans }}</span>
                 {# Własny uchwyt kafla (`data-uchwyt-kafla`), nie `x-sort:handle`:
                    ten łapie lista sekcji i przeciągałaby całą sekcję. #}

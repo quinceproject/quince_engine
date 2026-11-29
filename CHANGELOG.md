@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.27] - 2026-11-29
+
+### Fixed
+
+- **Home page panel, choice tiles**: folded tiles take the full width of the list, as
+  unfolded ones do, and each tile's arrow points down when folded and up when unfolded
+  (before, every tile in an open section showed the arrow up).
+
 ## [0.10.26] - 2026-11-29
 
 ### Added

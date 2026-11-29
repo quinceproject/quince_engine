@@ -2369,10 +2369,12 @@ textarea.qc-field-base {
    krok kaskady z numerem i pasek proporcji podziału.
    =================================================================== */
 
-/* Strzałka rozwijania obraca się razem z wierszem. */
+/* Strzałka rozwijania obraca się razem z wierszem. Tylko strzałka w głowie
+   TEGO wiersza: kafle leżą wewnątrz otwartej sekcji, a selektor potomka
+   obracał też ich strzałki, więc zwinięty kafel pokazywał strzałkę w górę. */
 .qc-strzalka { transition: transform var(--dur) var(--ease); }
 
-.qc-rep-row--otwarty .qc-strzalka { transform: rotate(180deg); }
+.qc-rep-row--otwarty > .qc-rep-row-head .qc-strzalka { transform: rotate(180deg); }
 
 /* --- krok kaskady ---
    Pozycja z kilkunastoma ustawieniami dostaje je podzielone na kroki,
