@@ -4,6 +4,17 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.29] - 2026-11-29
+
+### Added
+
+- **Home page, choice tiles**: a layout setting at the top of the column, "Tile" (as
+  before) or "Card": the photo on the left, a line above the title, the title, a
+  description, the number with the price "from" and up to two buttons. The second button
+  has its own department, takes the brand from the tile and can show its number of
+  products in brackets. The panel shows only the fields of the chosen layout. Needs the
+  Quince theme 0.1.44.
+
 ## [0.10.28] - 2026-11-29
 
 ### Changed

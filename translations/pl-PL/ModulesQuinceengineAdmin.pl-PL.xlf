@@ -4554,6 +4554,66 @@
         <source>Dark content</source>
         <target>Ciemna treść</target>
       </trans-unit>
+      <trans-unit id="quince.home.card.1">
+        <source>Tile layout</source>
+        <target>Kafel</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.2">
+        <source>Card layout</source>
+        <target>Karta</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.3">
+        <source>Layout</source>
+        <target>Układ</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.4">
+        <source>The fields below depend on the layout. Tile: parameters in lines and an arrow. Card: the photo on the left, a line above the title, a description and buttons.</source>
+        <target>Od układu zależą pola niżej. Kafel: parametry w wierszach i strzałka. Karta: zdjęcie z lewej, nadtytuł, opis i przyciski.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.5">
+        <source>Line above the title</source>
+        <target>Nadtytuł</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.6">
+        <source>Small capitals above the title.</source>
+        <target>Mały napis wersalikami nad tytułem.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.7">
+        <source>A paragraph under the title.</source>
+        <target>Akapit pod tytułem.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.8">
+        <source>Buttons</source>
+        <target>Przyciski</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.9">
+        <source>Without a button the whole card is a link with an arrow.</source>
+        <target>Bez przycisku cała karta jest linkiem ze strzałką.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.10">
+        <source>Second button</source>
+        <target>Drugi przycisk</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.11">
+        <source>Leads where the tile leads: to the department list with the filter ticked.</source>
+        <target>Prowadzi tam, gdzie kafel: na listę działu z zaznaczonym filtrem.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.12">
+        <source>Outlined, next to the first. Empty: no second button.</source>
+        <target>Obramowany, obok pierwszego. Puste pole: bez drugiego przycisku.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.13">
+        <source>Department of the second button</source>
+        <target>Dział drugiego przycisku</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.14">
+        <source>The brand comes from the tile, the features do not. Without a department: all products of that brand.</source>
+        <target>Marka przechodzi z kafla, cechy nie. Bez działu: wszystkie produkty tej marki.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.card.15">
+        <source>Number in brackets</source>
+        <target>Liczba w nawiasie</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

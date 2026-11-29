@@ -150,7 +150,7 @@
             return wynik;
         }
 
-        pojemnik.querySelectorAll('.qc-multilang-row input[type="text"]').forEach(function (wejscie, i) {
+        pojemnik.querySelectorAll('.qc-multilang-row input[type="text"], .qc-multilang-row textarea').forEach(function (wejscie, i) {
             var tekst = wejscie.value.trim();
 
             if (tekst !== '' && jezyki[i] !== undefined) {
@@ -672,6 +672,7 @@
         });
 
         rysujDzialy(kafel);
+        rysujDzialy(kafel, 'w-b2-categories');
 
         /* Wartości cech. Zmiana cechy w wierszu kasuje wartości poprzedniej:
            nie należą do nowej. */
@@ -697,8 +698,8 @@
     }
 
     /** Chipy wybranych działów kafla i lista pozostałych, jak wartości cech. */
-    function rysujDzialy(kafel) {
-        var pojemnik = pole(kafel, 'w-categories');
+    function rysujDzialy(kafel, nazwa) {
+        var pojemnik = pole(kafel, nazwa || 'w-categories');
         var wybrane = JSON.parse(pojemnik.dataset.wybrane || '[]');
 
         pojemnik.textContent = '';
@@ -1072,7 +1073,13 @@
             product: parseInt(pole(kafel, 'w-product').value, 10) || 0,
             product_image: parseInt(pole(kafel, 'w-images').dataset.wybrane, 10) || 0,
             image_url: pole(kafel, 'w-url').value.trim(),
-            specs: linie
+            specs: linie,
+            over: napisyPola(pole(kafel, 'w-over')),
+            lead: napisyPola(pole(kafel, 'w-lead')),
+            button: napisyPola(pole(kafel, 'w-button')),
+            button2: napisyPola(pole(kafel, 'w-button2')),
+            button2_categories: JSON.parse(pole(kafel, 'w-b2-categories').dataset.wybrane || '[]'),
+            button2_count: pole(kafel, 'w-b2-count').querySelector('input[type="checkbox"]').checked
         };
     }
 
@@ -1484,6 +1491,7 @@
                         show_count: pole(kolumna, 'w-showCount').querySelector('input[type="checkbox"]').checked,
                         show_price: pole(kolumna, 'w-showPrice').querySelector('input[type="checkbox"]').checked,
                         image: segment(pole(kolumna, 'w-image')),
+                        layout: segment(pole(kolumna, 'w-layout')),
                         skin: pole(kolumna, 'w-skin').value,
                         skin_from: pole(kolumna, 'w-from').value.trim(),
                         skin_to: pole(kolumna, 'w-to').value.trim(),

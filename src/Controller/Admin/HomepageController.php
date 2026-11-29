@@ -96,6 +96,7 @@ class HomepageController extends QuinceController
             'choiceLists' => $this->choiceLists(),
             'choiceImageSources' => HomepageSettings::CHOICE_IMAGE_SOURCES,
             'choiceImages' => HomepageSettings::CHOICE_IMAGES,
+            'choiceLayouts' => HomepageSettings::CHOICE_LAYOUTS,
             'maxChoiceSpecs' => HomepageSettings::MAX_CHOICE_SPECS,
             'maxChoiceFeatures' => HomepageSettings::MAX_CHOICE_FEATURES,
 

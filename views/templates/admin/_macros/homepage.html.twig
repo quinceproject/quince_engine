@@ -196,9 +196,19 @@
                     <div class="qc-krok-opis">{{ 'The number of products and the price „from” fill in by themselves.'|trans }}</div>
 
                     <div class="qc-uklad">
+                        <div class="qc-uklad-pole" style="flex:1 1 280px" data-pole="w-over" data-tylko-uklad="card">
+                            {{ fields.multilang('', 'Line above the title'|trans, languages, kafel.over|default({})) }}
+                            <span class="qc-hint">{{ 'Small capitals above the title.'|trans }}</span>
+                        </div>
+
                         <div class="qc-uklad-pole" style="flex:1 1 280px" data-pole="w-title">
                             {{ fields.multilang('', 'Title'|trans, languages, kafel.title|default({})) }}
                             <span class="qc-hint">{{ 'Empty: the value of the feature in the first row.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 100%;justify-items:stretch" data-pole="w-lead" data-tylko-uklad="card">
+                            {{ fields.multilangArea('', 'Description'|trans, languages, kafel.lead|default({}), '', '', 3) }}
+                            <span class="qc-hint">{{ 'A paragraph under the title.'|trans }}</span>
                         </div>
 
                         <div class="qc-uklad-pole">
@@ -255,7 +265,7 @@
                                    placeholder="{{ 'https://… or /img/cms/…'|trans }}">
                         </div>
 
-                        <div class="qc-uklad-pole" style="flex:1 1 100%">
+                        <div class="qc-uklad-pole" style="flex:1 1 100%" data-tylko-uklad="tile">
                             <span class="qc-label">{{ 'Parameters'|trans }}</span>
                             <div class="qc-repeater" data-linie-wyboru>
                                 {% for linia in kafel.specs|default([]) %}
@@ -266,6 +276,39 @@
                                 <span class="qc-dodaj-napis" data-linie-licznik></span>
                                 <button type="button" class="qc-btn qc-btn-outline" data-dodaj-linie>{{ 'Add a line'|trans }}</button>
                             </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {# ── krok 3: przyciski karty ── #}
+            <div class="qc-krok qc-krok--gotowy" data-tylko-uklad="card">
+                <span class="qc-krok-numer">3</span>
+                <div>
+                    <div class="qc-krok-tytul">{{ 'Buttons'|trans }}</div>
+                    <div class="qc-krok-opis">{{ 'Without a button the whole card is a link with an arrow.'|trans }}</div>
+
+                    <div class="qc-uklad">
+                        <div class="qc-uklad-pole" style="flex:1 1 280px" data-pole="w-button">
+                            {{ fields.multilang('', 'Button'|trans, languages, kafel.button|default({})) }}
+                            <span class="qc-hint">{{ 'Leads where the tile leads: to the department list with the filter ticked.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 280px" data-pole="w-button2">
+                            {{ fields.multilang('', 'Second button'|trans, languages, kafel.button2|default({})) }}
+                            <span class="qc-hint">{{ 'Outlined, next to the first. Empty: no second button.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 320px;justify-items:stretch">
+                            <span class="qc-label">{{ 'Department of the second button'|trans }}</span>
+                            <div class="qc-tags" data-pole="w-b2-categories"
+                                 data-wybrane="{{ kafel.button2_categories|default([])|json_encode|e('html_attr') }}"></div>
+                            <span class="qc-hint">{{ 'The brand comes from the tile, the features do not. Without a department: all products of that brand.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole">
+                            <span class="qc-label">{{ 'Number in brackets'|trans }}</span>
+                            <span data-pole="w-b2-count">{{ fields.toggle('', kafel.button2_count ?? true, 'Show on the tile'|trans) }}</span>
                         </div>
                     </div>
                 </div>
@@ -626,6 +669,21 @@
         <div class="qc-uklad qc-obszar-pola" data-gdy="choices"{{ rodzaj == 'choices' ? '' : ' hidden' }}>
             {# Liczba w rzędzie pierwsza, jak przy kaflach kategorii: to
                podstawowe ustawienie kolumny. #}
+            {# Układ pierwszy: od niego zależy, które pola mają sens. Pola
+               tylko jednego układu mają `data-tylko-uklad`, a chowa je arkusz
+               panelu po zaznaczonym przycisku, także w kaflach dodanych później.
+               Makieta: widoki/kafle-wyboru-karta.html. #}
+            <div class="qc-uklad-pole" style="flex:1 1 100%">
+                <span class="qc-label">{{ 'Layout'|trans }}</span>
+                <div class="qc-seg qc-seg-wrap" data-pole="w-layout">
+                    {% for wartosc, etykieta in slowniki.choiceLayouts %}
+                        <button type="button" class="qc-seg-btn{{ (rodzaj == 'choices' ? kolumna.layout|default('tile') : 'tile') == wartosc ? ' is-active' }}"
+                                data-wartosc="{{ wartosc }}">{{ etykieta|trans }}</button>
+                    {% endfor %}
+                </div>
+                <span class="qc-hint">{{ 'The fields below depend on the layout. Tile: parameters in lines and an arrow. Card: the photo on the left, a line above the title, a description and buttons.'|trans }}</span>
+            </div>
+
             <div class="qc-uklad-pole" style="flex:1 1 100%">
                 <span class="qc-label">{{ 'Tiles per row'|trans }}</span>
                 <input type="number" class="qc-field-base qc-focusable" data-pole="w-perRow"
@@ -673,7 +731,7 @@
 
             {# Wygląd: te same pola co przy kaflu jednego produktu, bez „pół na
                pół”, które działa tylko przy produkcie jedynym w sekcji. #}
-            <div class="qc-uklad-pole">
+            <div class="qc-uklad-pole" data-tylko-uklad="tile">
                 <span class="qc-label">{{ 'Photo'|trans }}</span>
                 <div class="qc-seg qc-seg-wrap" data-pole="w-image">
                     {% for wartosc, etykieta in slowniki.choiceImages %}

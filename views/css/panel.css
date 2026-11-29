@@ -2881,3 +2881,11 @@ textarea.qc-field-base {
 
 #quince-homepage [data-sekcja] [data-kafel-wyboru] .qc-uklad .qc-rep-row,
 #quince-homepage [data-sekcja] [data-kafel-wyboru] .qc-podglad-pole { background: var(--surface); border-color: transparent; }
+
+/* Kafle wyboru: pola tylko jednego układu (Kafel albo Karta). Arkusz patrzy
+   na zaznaczony przycisk układu w kolumnie, więc działa też w kaflach
+   dodanych po załadowaniu ekranu, bez skryptu. */
+[data-gdy="choices"]:has([data-pole="w-layout"] [data-wartosc="card"].is-active) [data-tylko-uklad="tile"],
+[data-gdy="choices"]:not(:has([data-pole="w-layout"] [data-wartosc="card"].is-active)) [data-tylko-uklad="card"] {
+    display: none;
+}

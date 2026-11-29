@@ -175,6 +175,21 @@ final class HomepageSettings
         'beside' => 'Beside the name',
     ];
 
+    /**
+     * Układ kafli wyboru w kolumnie.
+     *
+     *   tile  kafel: zdjęcie nad nazwą albo obok, parametry w wierszach,
+     *         cały kafel jest linkiem ze strzałką
+     *   card  karta: zdjęcie z lewej, a z prawej nadtytuł, tytuł, opis,
+     *         liczba z ceną „od” i do dwóch przycisków
+     *
+     * @var array<string,string>
+     */
+    public const CHOICE_LAYOUTS = [
+        'tile' => 'Tile layout',
+        'card' => 'Card layout',
+    ];
+
     /** Ile linii parametrów mieści kafel wyboru. */
     public const MAX_CHOICE_SPECS = 3;
 
@@ -771,6 +786,8 @@ final class HomepageSettings
                 'show_count' => !array_key_exists('show_count', $wpis) || !empty($wpis['show_count']),
                 'show_price' => !array_key_exists('show_price', $wpis) || !empty($wpis['show_price']),
                 'image' => isset(self::CHOICE_IMAGES[$wpis['image'] ?? '']) ? (string) $wpis['image'] : 'above',
+                // Zapis sprzed 0.10.29 nie ma układu: to były kafle.
+                'layout' => isset(self::CHOICE_LAYOUTS[$wpis['layout'] ?? '']) ? (string) $wpis['layout'] : 'tile',
             ] + $this->tlo($wpis);
         }
 
@@ -853,6 +870,17 @@ final class HomepageSettings
             // Adres trafia do `src` na froncie: tylko bezpieczne schematy.
             'image_url' => SafeUrl::clean((string) ($kafel['image_url'] ?? '')),
             'specs' => $parametry,
+            // Pola układu „Karta”. Kafel ich nie pokazuje, ale zostają
+            // w zapisie, więc przełączenie układu niczego nie gubi.
+            'over' => $this->sanitizeI18n($kafel['over'] ?? []),
+            'lead' => $this->sanitizeI18n($kafel['lead'] ?? []),
+            'button' => $this->sanitizeI18n($kafel['button'] ?? []),
+            'button2' => $this->sanitizeI18n($kafel['button2'] ?? []),
+            // Drugi przycisk ma własne działy; markę bierze z kafla.
+            'button2_categories' => is_array($kafel['button2_categories'] ?? null)
+                ? array_values(array_unique(array_filter(array_map('intval', $kafel['button2_categories']), static fn (int $id): bool => $id > 0)))
+                : [],
+            'button2_count' => !array_key_exists('button2_count', $kafel) || !empty($kafel['button2_count']),
         ];
     }
 

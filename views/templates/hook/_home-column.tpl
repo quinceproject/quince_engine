@@ -232,6 +232,40 @@
 
     <div class="q-ps__picks" style="--q-picks: {$column.per_row|default:3|intval}">
         {foreach from=$column.tiles item=tile}
+        {if isset($column.layout) && $column.layout == 'card'}
+            {* Karta: makieta `quince/widoki/kafle-wyboru-karta.html` (wygląd
+               z `swstahl-sekcja.html`, część 3). Z przyciskiem karta jest
+               blokiem, a linkami są przyciski; bez przycisków cała karta jest
+               linkiem ze strzałką, jak kafel. *}
+            {assign var=qPrzyciski value=($tile.button != '' || $tile.button2 != '')}
+            <{if $qPrzyciski}div{else}a href="{$tile.url}"{/if} class="q-ps__pick q-ps__pick--card {$smarty.capture.qSkoraWyboru}"
+               {if $smarty.capture.qTloWyboru|trim}style="{$smarty.capture.qTloWyboru|strip|escape:'html':'UTF-8'}"{/if}>
+                <span class="q-ps__pick-media">
+                    {if $tile.image}<img src="{$tile.image|escape:'html':'UTF-8'}" alt="{$tile.name|escape:'html':'UTF-8'}" loading="lazy">{/if}
+                </span>
+                <span class="q-ps__pick-body">
+                    {if $tile.over}<span class="q-ps__pick-over">{$tile.over|escape:'html':'UTF-8'}</span>{/if}
+                    <span class="q-ps__pick-name">{$tile.name|escape:'html':'UTF-8'}</span>
+                    {if $tile.lead}<span class="q-ps__pick-lead">{$tile.lead|escape:'html':'UTF-8'}</span>{/if}
+                    {if $column.show_count || ($column.show_price && $tile.price)}
+                        <span class="q-ps__pick-price">
+                            {if $column.show_count}{$tile.count_text|escape:'html':'UTF-8'}{/if}
+                            {if $column.show_price && $tile.price}{l s='from' d='Modules.Quinceengine.Shop'} <b>{$tile.price|escape:'html':'UTF-8'}</b>{/if}
+                        </span>
+                    {/if}
+                    {if $qPrzyciski}
+                        <span class="q-ps__pick-btns">
+                            {if $tile.button}<a class="q-ps__pick-btn" href="{$tile.url}">{$tile.button|escape:'html':'UTF-8'} ›</a>{/if}
+                            {if $tile.button2}<a class="q-ps__pick-btn q-ps__pick-btn--ghost" href="{$tile.button2_url}">{$tile.button2|escape:'html':'UTF-8'}{if $tile.button2_count} ({$tile.button2_count|intval}){/if} ›</a>{/if}
+                        </span>
+                    {else}
+                        <span class="q-ps__pick-foot">
+                            <span class="q-ps__pick-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                        </span>
+                    {/if}
+                </span>
+            </{if $qPrzyciski}div{else}a{/if}>
+        {else}
             <a class="q-ps__pick q-ps__pick--{if $column.image == 'beside'}side{else}stack{/if} {$smarty.capture.qSkoraWyboru}"
                href="{$tile.url}"
                {if $smarty.capture.qTloWyboru|trim}style="{$smarty.capture.qTloWyboru|strip|escape:'html':'UTF-8'}"{/if}>
@@ -256,6 +290,7 @@
                     </span>
                 </span>
             </a>
+        {/if}
         {/foreach}
     </div>
 

@@ -92,10 +92,53 @@ final class ChoiceTiles
                 'count_text' => $this->countText(count($numery), $slowo),
                 'price' => $this->formattedPrice($this->lowestPrice($numery)),
                 'specs' => $parametry,
-            ];
+                // Układ „Karta”: nadtytuł, opis i przyciski. Pusty tekst
+                // znaczy, że karta tego elementu nie ma.
+                'over' => HomepageSettings::text($kafel['over'] ?? [], $jezyk),
+                'lead' => HomepageSettings::text($kafel['lead'] ?? [], $jezyk),
+                'button' => HomepageSettings::text($kafel['button'] ?? [], $jezyk),
+            ] + $this->secondButton($kafel, $jezyk);
         }
 
         return $gotowe;
+    }
+
+    /**
+     * Drugi przycisk karty: własne działy, marka z kafla, bez cech kafla.
+     *
+     * Prowadzi tam, gdzie kafel z tymi działami i tą marką, i liczy produkty
+     * tak samo. Wybór bez produktów nie dostaje przycisku: prowadziłby do
+     * pustej listy.
+     *
+     * @param array<string,mixed> $kafel
+     *
+     * @return array{button2:string,button2_url:string,button2_count:int}
+     */
+    private function secondButton(array $kafel, int $jezyk): array
+    {
+        $brak = ['button2' => '', 'button2_url' => '', 'button2_count' => 0];
+        $tekst = HomepageSettings::text($kafel['button2'] ?? [], $jezyk);
+
+        if ($tekst === '') {
+            return $brak;
+        }
+
+        $wybor = [
+            'categories' => $kafel['button2_categories'] ?? [],
+            'manufacturer' => (int) ($kafel['manufacturer'] ?? 0),
+            'features' => [],
+        ];
+        $numery = $this->productIds($wybor);
+
+        if ($numery === []) {
+            return $brak;
+        }
+
+        return [
+            'button2' => $tekst,
+            'button2_url' => $this->url($wybor),
+            'button2_count' => !empty($kafel['button2_count']) ? count($numery) : 0,
+        ];
     }
 
     /**
