@@ -2861,3 +2861,23 @@ textarea.qc-field-base {
     background: #0b1730;
     color: #fff;
 }
+
+/* --- Strona główna: poziomy zagnieżdżenia tłem na zmianę ---
+   Sekcja, kolumna, kafel, krok w kaflu i wiersz cechy miały to samo białe
+   tło i tę samą ramkę, więc przy czterech poziomach widać było same kreski.
+   Poziomy idą teraz na zmianę: biały, szary, biały, szary. Ramkę zostawiają
+   tylko wiersze, które się zwijają (sekcja i kafel), i pola formularza.
+   Makieta: widoki/panel-strona-glowna-zagniezdzenia.html. */
+#quince-homepage [data-sekcja] > .qc-rep-body { background: var(--surface-hover); }
+
+#quince-homepage [data-sekcja] .qc-uklad,
+#quince-homepage [data-sekcja] .qc-rep-row .qc-rep-row { background: var(--surface); border-color: transparent; }
+
+#quince-homepage [data-sekcja] .qc-uklad.qc-obszar-pola { background: var(--surface-hover); }
+
+#quince-homepage [data-sekcja] .qc-rep-row [data-kafel-wyboru][data-kafel-wyboru] { border-color: var(--border); }
+
+#quince-homepage [data-sekcja] [data-kafel-wyboru] .qc-uklad { background: var(--surface-hover); }
+
+#quince-homepage [data-sekcja] [data-kafel-wyboru] .qc-uklad .qc-rep-row,
+#quince-homepage [data-sekcja] [data-kafel-wyboru] .qc-podglad-pole { background: var(--surface); border-color: transparent; }

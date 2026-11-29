@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.28] - 2026-11-29
+
+### Changed
+
+- **Home page panel**: nesting levels alternate white and grey (section, its inside,
+  column, tile, tile steps, feature rows), and only the rows that fold (section and tile)
+  keep a border. Four levels no longer read as a stack of lines.
+
 ## [0.10.27] - 2026-11-29
 
 ### Fixed
