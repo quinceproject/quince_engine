@@ -4302,6 +4302,232 @@
         <source>Report a bug or your own idea for development.</source>
         <target>Zgłoś błąd lub własny pomysł na rozwój.</target>
       </trans-unit>
+
+      <!-- Strona główna: kafle wyboru -->
+      <trans-unit id="quince.home.choice.0">
+        <source>Choice tiles</source>
+        <target>Kafle wyboru</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.1">
+        <source>First product of the choice</source>
+        <target>Pierwszy produkt z wyboru</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.2">
+        <source>Chosen product</source>
+        <target>Wybrany produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.3">
+        <source>Own</source>
+        <target>Własne</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.4">
+        <source>Feature</source>
+        <target>Cecha</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.5">
+        <source>Values</source>
+        <target>Wartości</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.6">
+        <source>Which products</source>
+        <target>Które produkty</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.7">
+        <source>The tile leads to the category list with the filter ticked. The number of products and the price „from” come from the same choice, live from the catalogue.</source>
+        <target>Kafel prowadzi do listy działu z zaznaczonym filtrem. Liczba produktów i cena „od” liczą się z tego samego wyboru, na żywo z katalogu.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.8">
+        <source>Department</source>
+        <target>Dział</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.9">
+        <source>(whole shop)</source>
+        <target>(cały sklep)</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.10">
+        <source>With its subcategories. Without a department: all products of the shop.</source>
+        <target>Razem z poddziałami. Bez działu: wszystkie produkty sklepu.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.11">
+        <source>(any)</source>
+        <target>(każda)</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.12">
+        <source>Without a brand: products of every brand.</source>
+        <target>Bez marki: produkty każdej marki.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.13">
+        <source>Add a feature</source>
+        <target>Dodaj cechę</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.14">
+        <source>Several values of one feature: the product has any of them. Several features: the product has all of them. The same as in the list filter.</source>
+        <target>Kilka wartości jednej cechy: produkt ma dowolną z nich. Kilka cech: produkt ma wszystkie. Tak samo jak w filtrze listy.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.15">
+        <source>Result</source>
+        <target>Wynik</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.16">
+        <source>Open the list with the filter</source>
+        <target>Otwórz listę z filtrem</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.17">
+        <source>What stands on the tile</source>
+        <target>Co stoi na kafelku</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.18">
+        <source>The number of products and the price „from” fill in by themselves.</source>
+        <target>Liczba produktów i cena „od” wpisują się same.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.19">
+        <source>Empty: the value of the feature in the first row.</source>
+        <target>Puste pole: wartość cechy z pierwszego wiersza.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.20">
+        <source>Photo from</source>
+        <target>Skąd zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.21">
+        <source>The cover of the product that stands first on the filtered list.</source>
+        <target>Okładka produktu, który stoi pierwszy na liście z filtrem.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.22">
+        <source>Which photo of the product</source>
+        <target>Które zdjęcie produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.23">
+        <source>Photos from the product page, in the same order. Without a choice: the cover.</source>
+        <target>Zdjęcia z karty produktu, w tej samej kolejności. Bez wyboru: okładka.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.24">
+        <source>Own photo</source>
+        <target>Własne zdjęcie</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.25">
+        <source>PNG, JPG or WEBP.</source>
+        <target>PNG, JPG albo WEBP.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.26">
+        <source>or the photo address</source>
+        <target>albo adres zdjęcia</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.27">
+        <source>https://… or /img/cms/…</source>
+        <target>https://… albo /img/cms/…</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.28">
+        <source>Parameters</source>
+        <target>Parametry</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.29">
+        <source>Tiles stand on the page in this order.</source>
+        <target>Kafelki stoją w tej kolejności na stronie.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.30">
+        <source>Add a tile</source>
+        <target>Dodaj kafelek</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.31">
+        <source>Word next to the number</source>
+        <target>Słowo przy liczbie</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.32">
+        <source>product|products|products</source>
+        <target>produkt|produkty|produktów</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.33">
+        <source>Three forms separated by a bar: 1 version, 2 versions, 5 versions. Shared by all tiles of the column.</source>
+        <target>Trzy formy rozdzielone kreską: 1 wersja, 2 wersje, 5 wersji. Wspólne dla wszystkich kafelków kolumny.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.34">
+        <source>Number of products</source>
+        <target>Liczba produktów</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.35">
+        <source>Show on the tile</source>
+        <target>Pokazuj</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.36">
+        <source>Price „from”</source>
+        <target>Cena „od”</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.37">
+        <source>The lowest price of the choice, with discounts, as on the list.</source>
+        <target>Najniższa cena z wyboru, z promocjami, tak jak na liście.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.38">
+        <source>choice tiles</source>
+        <target>kafle wyboru</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.39">
+        <source>from</source>
+        <target>od</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.40">
+        <source>Only active products visible in the shop. The link leads to the list of the department %category% with the feature ticked, and without a department to the list of all products.</source>
+        <target>Tylko aktywne produkty widoczne w sklepie. Link prowadzi na listę działu %category% z zaznaczoną cechą, a bez działu na listę wszystkich produktów.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.41">
+        <source>Only active products visible in the shop. The link leads to the list of all products with the filter ticked.</source>
+        <target>Tylko aktywne produkty widoczne w sklepie. Link prowadzi na listę wszystkich produktów z zaznaczonym filtrem.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.42">
+        <source>The feature %feature% is not in the filters of the department %category%. The list will open, but without the feature ticked. Add the feature to the filter template of this department in the faceted search module.</source>
+        <target>Cechy %feature% nie ma w filtrach działu %category%. Lista otworzy się, ale bez zaznaczonej cechy. Dodaj cechę do szablonu filtrów tego działu w module wyszukiwania fasetowego.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.43">
+        <source>The brand is not in the filters of the department %category%. The list will open, but without the brand ticked. Add the brand to the filter template of this department in the faceted search module.</source>
+        <target>Marki nie ma w filtrach działu %category%. Lista otworzy się, ale bez zaznaczonej marki. Dodaj markę do szablonu filtrów tego działu w module wyszukiwania fasetowego.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.44">
+        <source>add a value</source>
+        <target>dodaj wartość</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.45">
+        <source>Remove the value</source>
+        <target>Usuń wartość</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.46">
+        <source>Photo %n%</source>
+        <target>Zdjęcie %n%</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.47">
+        <source>This product has no photos.</source>
+        <target>Ten produkt nie ma zdjęć.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.48">
+        <source>There is no product with this id.</source>
+        <target>Nie ma produktu o tym identyfikatorze.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.49">
+        <source>%n% of %max%</source>
+        <target>%n% z %max%</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.50">
+        <source>Uploading…</source>
+        <target>Wgrywanie…</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.51">
+        <source>The file could not be uploaded.</source>
+        <target>Nie udało się wgrać pliku.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.52">
+        <source>New tile</source>
+        <target>Nowy kafelek</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.53">
+        <source>The photo must be smaller than 2 MB.</source>
+        <target>Zdjęcie musi mieć mniej niż 2 MB.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.54">
+        <source>Upload the photo as PNG, JPG or WEBP.</source>
+        <target>Wgraj zdjęcie jako PNG, JPG albo WEBP.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.55">
+        <source>The photo could not be saved.</source>
+        <target>Nie udało się zapisać zdjęcia.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

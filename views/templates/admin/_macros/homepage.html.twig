@@ -40,6 +40,245 @@
 {% endmacro %}
 
 
+{# ── kafle wyboru ─────────────────────────────────────────────────────
+   Projekt: `quince/docs/prototyp/kafle-wyboru.html`.
+
+   Pola mają przedrostek `w-`: skrypt szuka pól sekcji w całym jej
+   znaczniku, razem z kolumnami, a pola sekcji (`title`, `skin`, `link`)
+   stoją dopiero za kolumnami. Bez przedrostka tytuł kafla zostałby wzięty
+   za nagłówek sekcji. #}
+
+{# Jedna cecha kafla: lista cech i wartości obok, w jednym wierszu. Wartości
+   rysuje skrypt, bo dociąga je z serwera dopiero dla wybranej cechy. #}
+{% macro cechaWyboru(cecha, slowniki) %}
+    {% import '@Modules/quince_engine/views/templates/admin/_macros/icons.html.twig' as icons %}
+
+    <div class="qc-rep-row" data-cecha-wyboru>
+        <div class="qc-uklad" style="margin:0;border:0;box-shadow:none;background:none;padding:var(--space-2);flex-wrap:nowrap;align-items:flex-start">
+            <div class="qc-uklad-pole" style="flex:none">
+                <span class="qc-label">{{ 'Feature'|trans }}</span>
+                <div class="qc-select-wrap">
+                    <select class="qc-field-base qc-select qc-focusable" data-pole="w-feature">
+                        {% for f in slowniki.choiceLists.features %}
+                            <option value="{{ f.id }}"{{ cecha.feature|default(0) == f.id ? ' selected' : '' }}>{{ f.name }}</option>
+                        {% endfor %}
+                    </select>
+                    {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                </div>
+            </div>
+
+            <div class="qc-uklad-pole" style="flex:1 1 auto;min-inline-size:0;justify-items:stretch">
+                <span class="qc-label">{{ 'Values'|trans }}</span>
+                <div class="qc-tags" data-pole="w-values"
+                     data-wybrane="{{ cecha.values|default([])|json_encode|e('html_attr') }}"></div>
+            </div>
+
+            <button type="button" class="qc-icon-btn qc-danger" data-usun-ceche
+                    style="flex:none;align-self:flex-end;margin-block-end:4px" title="{{ 'Remove'|trans }}">
+                {{ icons.icon('trash', 14) }}
+            </button>
+        </div>
+    </div>
+{% endmacro %}
+
+
+{# Jedna linia parametrów pod nazwą kafla. #}
+{% macro liniaWyboru(linia, languages) %}
+    {% import '@Modules/quince_engine/views/templates/admin/_macros/icons.html.twig' as icons %}
+    {% import '@Modules/quince_engine/views/templates/admin/_macros/fields.html.twig' as fields %}
+
+    <div class="qc-rep-row" data-linia-wyboru>
+        <div class="qc-uklad" style="margin:0;border:0;box-shadow:none;background:none;padding:var(--space-2);align-items:flex-end">
+            <div style="flex:1" data-pole="w-spec">
+                {{ fields.multilang('', '', languages, linia|default({})) }}
+            </div>
+            <button type="button" class="qc-icon-btn qc-danger" data-usun-linie title="{{ 'Remove'|trans }}">
+                {{ icons.icon('trash', 14) }}
+            </button>
+        </div>
+    </div>
+{% endmacro %}
+
+
+{# Jeden kafel wyboru: pasek z nazwą i podsumowaniem, a pod strzałką dwa
+   kroki: które produkty i co stoi na kafelku. #}
+{% macro kafelWyboru(kafel, slowniki, kategorie, languages) %}
+    {% import _self as _self %}
+    {% import '@Modules/quince_engine/views/templates/admin/_macros/icons.html.twig' as icons %}
+    {% import '@Modules/quince_engine/views/templates/admin/_macros/fields.html.twig' as fields %}
+
+    {% set skad = kafel.image_source|default('first') %}
+
+    <div class="qc-rep-row" data-kafel-wyboru>
+        <div class="qc-rep-row-head">
+            <span class="qc-rep-handle" data-uchwyt-kafla title="{{ 'Drag to reorder'|trans }}">{{ icons.icon('drag', 14) }}</span>
+            <span class="qc-rep-name">
+                <span data-kafel-nazwa></span>
+                <span class="qc-rep-sub" data-kafel-opis></span>
+            </span>
+            <div class="qc-rep-actions">
+                <button type="button" class="qc-icon-btn" data-rozwin-kafel title="{{ 'Settings'|trans }}">
+                    {{ icons.icon('chevronDown', 14, 'qc-strzalka') }}
+                </button>
+                <button type="button" class="qc-icon-btn qc-danger" data-usun-kafel title="{{ 'Remove'|trans }}">
+                    {{ icons.icon('trash', 14) }}
+                </button>
+            </div>
+        </div>
+
+        <div class="qc-rep-body" hidden>
+
+            {# ── krok 1: które produkty ── #}
+            <div class="qc-krok qc-krok--gotowy">
+                <span class="qc-krok-numer">1</span>
+                <div>
+                    <div class="qc-krok-tytul">{{ 'Which products'|trans }}</div>
+                    <div class="qc-krok-opis">{{ 'The tile leads to the category list with the filter ticked. The number of products and the price „from” come from the same choice, live from the catalogue.'|trans }}</div>
+
+                    <div class="qc-uklad">
+                        <div class="qc-uklad-pole">
+                            <span class="qc-label">{{ 'Department'|trans }}</span>
+                            <div class="qc-select-wrap">
+                                <select class="qc-field-base qc-select qc-focusable" data-pole="w-category">
+                                    <option value="0">{{ '(whole shop)'|trans }}</option>
+                                    {% for kat in kategorie %}
+                                        <option value="{{ kat.id }}"{{ kafel.category|default(0) == kat.id ? ' selected' : '' }}>{{ kat.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                            </div>
+                            <span class="qc-hint">{{ 'With its subcategories. Without a department: all products of the shop.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole">
+                            <span class="qc-label">{{ 'Brand'|trans }}</span>
+                            <div class="qc-select-wrap">
+                                <select class="qc-field-base qc-select qc-focusable" data-pole="w-brand">
+                                    <option value="0">{{ '(any)'|trans }}</option>
+                                    {% for m in slowniki.choiceLists.manufacturers %}
+                                        <option value="{{ m.id }}"{{ kafel.manufacturer|default(0) == m.id ? ' selected' : '' }}>{{ m.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                            </div>
+                            <span class="qc-hint">{{ 'Without a brand: products of every brand.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 100%;justify-items:stretch">
+                            <span class="qc-label">{{ 'Features'|trans }}</span>
+                            <div class="qc-repeater" data-cechy-wyboru>
+                                {% for cecha in kafel.features|default([]) %}
+                                    {{ _self.cechaWyboru(cecha, slowniki) }}
+                                {% endfor %}
+                            </div>
+                            <div class="qc-dodaj">
+                                <button type="button" class="qc-btn qc-btn-outline" data-dodaj-ceche>{{ 'Add a feature'|trans }}</button>
+                            </div>
+                            <span class="qc-hint">{{ 'Several values of one feature: the product has any of them. Several features: the product has all of them. The same as in the list filter.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole">
+                            <span class="qc-label">{{ 'Result'|trans }}</span>
+                            <span class="qc-wyliczone" data-wynik>…</span>
+                            <span class="qc-hint"><span data-wynik-opis></span> <a href="#" target="_blank" rel="noopener" data-wynik-link hidden>{{ 'Open the list with the filter'|trans }}</a></span>
+                        </div>
+
+                        {# Ostrzeżenia o filtrach, których nie ma w szablonie
+                           filtrów działu. Treść wpisuje skrypt z odpowiedzi
+                           serwera, po jednym zdaniu na brakujący filtr. #}
+                        <div class="qc-uklad-pole" style="flex:1 1 100%" data-wynik-braki hidden></div>
+                    </div>
+                </div>
+            </div>
+
+            {# ── krok 2: co stoi na kafelku ── #}
+            <div class="qc-krok qc-krok--gotowy">
+                <span class="qc-krok-numer">2</span>
+                <div>
+                    <div class="qc-krok-tytul">{{ 'What stands on the tile'|trans }}</div>
+                    <div class="qc-krok-opis">{{ 'The number of products and the price „from” fill in by themselves.'|trans }}</div>
+
+                    <div class="qc-uklad">
+                        <div class="qc-uklad-pole" style="flex:1 1 280px" data-pole="w-title">
+                            {{ fields.multilang('', 'Title'|trans, languages, kafel.title|default({})) }}
+                            <span class="qc-hint">{{ 'Empty: the value of the feature in the first row.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole">
+                            <span class="qc-label">{{ 'Photo from'|trans }}</span>
+                            <div class="qc-seg qc-seg-wrap" data-pole="w-source">
+                                {% for wartosc, etykieta in slowniki.choiceImageSources %}
+                                    <button type="button" class="qc-seg-btn{{ skad == wartosc ? ' is-active' }}"
+                                            data-wartosc="{{ wartosc }}">{{ etykieta|trans }}</button>
+                                {% endfor %}
+                            </div>
+                            <span class="qc-hint" data-gdy-skad="first"{{ skad == 'first' ? '' : ' hidden' }}>{{ 'The cover of the product that stands first on the filtered list.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 100%" data-gdy-skad="product"{{ skad == 'product' ? '' : ' hidden' }}>
+                            <span class="qc-label">{{ 'Product id'|trans }}</span>
+                            <input type="number" class="qc-field-base qc-focusable" data-pole="w-product"
+                                   style="inline-size:120px" value="{{ kafel.product|default(0) > 0 ? kafel.product : '' }}" min="0" step="1">
+                            <span class="qc-hint" data-nazwa-produktu></span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 100%" data-gdy-skad="product"{{ skad == 'product' ? '' : ' hidden' }}>
+                            <span class="qc-label">{{ 'Which photo of the product'|trans }}</span>
+                            <div class="qc-zdjecia" data-pole="w-images" data-wybrane="{{ kafel.product_image|default(0) }}"></div>
+                            <span class="qc-hint">{{ 'Photos from the product page, in the same order. Without a choice: the cover.'|trans }}</span>
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 100%;justify-items:stretch" data-gdy-skad="own"{{ skad == 'own' ? '' : ' hidden' }}>
+                            <span class="qc-label">{{ 'Own photo'|trans }}</span>
+                            <div class="qc-upload">
+                                <span class="qc-upload-thumb" data-plik-podglad>
+                                    {% if kafel.image_url|default('') %}
+                                        <img src="{{ kafel.image_url }}" alt="">
+                                    {% else %}
+                                        {{ icons.icon('upload', 18) }}
+                                    {% endif %}
+                                </span>
+                                <div class="qc-upload-info">
+                                    <div class="qc-upload-name" data-plik-nazwa>{{ 'No file chosen'|trans }}</div>
+                                    <div>{{ 'PNG, JPG or WEBP.'|trans }}</div>
+                                </div>
+                                <div class="qc-upload-actions">
+                                    <button type="button" class="qc-btn qc-btn-outline" data-wybierz-plik>
+                                        {{ icons.icon('upload', 14) }} {{ 'Choose a file'|trans }}
+                                    </button>
+                                </div>
+                                <input type="file" data-plik-kafla hidden accept=".png,.jpg,.jpeg,.webp">
+                            </div>
+                        </div>
+
+                        <div class="qc-uklad-pole" data-gdy-skad="own"{{ skad == 'own' ? '' : ' hidden' }}>
+                            <span class="qc-label">{{ 'or the photo address'|trans }}</span>
+                            <input type="text" class="qc-field-base qc-focusable" data-pole="w-url"
+                                   style="inline-size:420px" value="{{ kafel.image_url|default('') }}"
+                                   placeholder="{{ 'https://… or /img/cms/…'|trans }}">
+                        </div>
+
+                        <div class="qc-uklad-pole" style="flex:1 1 100%">
+                            <span class="qc-label">{{ 'Parameters'|trans }}</span>
+                            <div class="qc-repeater" data-linie-wyboru>
+                                {% for linia in kafel.specs|default([]) %}
+                                    {{ _self.liniaWyboru(linia, languages) }}
+                                {% endfor %}
+                            </div>
+                            <div class="qc-dodaj">
+                                <span class="qc-dodaj-napis" data-linie-licznik></span>
+                                <button type="button" class="qc-btn qc-btn-outline" data-dodaj-linie>{{ 'Add a line'|trans }}</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+{% endmacro %}
+
+
 {% macro kolumna(kolumna, numer, slowniki, kategorie, languages) %}
     {% import _self as _self %}
     {% import '@Modules/quince_engine/views/templates/admin/_macros/icons.html.twig' as icons %}
@@ -379,6 +618,115 @@
                 <span class="qc-label">{{ 'Icon for each category'|trans }}</span>
                 <div data-pole="icons" style="display:grid;gap:6px"></div>
             </div>
+        </div>
+
+        {# ── kafle wyboru ── #}
+        {% set tloWyboru = rodzaj == 'choices' ? kolumna.skin|default('none') : 'none' %}
+        <div class="qc-uklad qc-obszar-pola" data-gdy="choices"{{ rodzaj == 'choices' ? '' : ' hidden' }}>
+            {# Liczba w rzędzie pierwsza, jak przy kaflach kategorii: to
+               podstawowe ustawienie kolumny. #}
+            <div class="qc-uklad-pole" style="flex:1 1 100%">
+                <span class="qc-label">{{ 'Tiles per row'|trans }}</span>
+                <input type="number" class="qc-field-base qc-focusable" data-pole="w-perRow"
+                       style="inline-size:88px;text-align:center"
+                       value="{{ rodzaj == 'choices' and kolumna.tiles_per_row|default(0) > 0 ? kolumna.tiles_per_row : '' }}"
+                       min="1" max="{{ slowniki.gridColumns }}" step="1">
+                <span class="qc-hint">{{ 'Empty: all tiles in one row, at most %n%. Further tiles go to the next row.'|trans({'%n%': slowniki.gridColumns}) }}</span>
+            </div>
+
+            <div class="qc-uklad-pole" style="flex:1 1 100%">
+                <span class="qc-label">{{ 'Tiles'|trans }}</span>
+                {# Własny uchwyt kafla (`data-uchwyt-kafla`), nie `x-sort:handle`:
+                   ten łapie lista sekcji i przeciągałaby całą sekcję. #}
+                <div class="qc-repeater" data-kafle-wyboru x-sort x-sort:config="{ handle: '[data-uchwyt-kafla]' }">
+                    {% if rodzaj == 'choices' %}
+                        {% for kafel in kolumna.tiles|default([]) %}
+                            {{ _self.kafelWyboru(kafel, slowniki, kategorie, languages) }}
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                <div class="qc-dodaj">
+                    <span class="qc-dodaj-napis">{{ 'Tiles stand on the page in this order.'|trans }}</span>
+                    <button type="button" class="qc-btn qc-btn-outline" data-dodaj-kafel>{{ 'Add a tile'|trans }}</button>
+                </div>
+            </div>
+
+            <div class="qc-uklad-pole" style="flex:1 1 280px" data-pole="w-word">
+                {{ fields.multilang('', 'Word next to the number'|trans, languages, rodzaj == 'choices' ? kolumna.count_word|default({}) : {}, 'product|products|products'|trans) }}
+                <span class="qc-hint">{{ 'Three forms separated by a bar: 1 version, 2 versions, 5 versions. Shared by all tiles of the column.'|trans }}</span>
+            </div>
+
+            <div class="qc-uklad-pole">
+                <span class="qc-label">{{ 'Number of products'|trans }}</span>
+                <span data-pole="w-showCount">{{ fields.toggle('', rodzaj != 'choices' or (kolumna.show_count ?? true), 'Show on the tile'|trans) }}</span>
+            </div>
+
+            <div class="qc-uklad-pole">
+                <span class="qc-label">{{ 'Price „from”'|trans }}</span>
+                <span data-pole="w-showPrice">{{ fields.toggle('', rodzaj != 'choices' or (kolumna.show_price ?? true), 'Show on the tile'|trans) }}</span>
+                <span class="qc-hint">{{ 'The lowest price of the choice, with discounts, as on the list.'|trans }}</span>
+            </div>
+
+            {# Wygląd: te same pola co przy kaflu jednego produktu, bez „pół na
+               pół”, które działa tylko przy produkcie jedynym w sekcji. #}
+            <div class="qc-uklad-pole">
+                <span class="qc-label">{{ 'Photo'|trans }}</span>
+                <div class="qc-seg qc-seg-wrap" data-pole="w-image">
+                    {% for wartosc, etykieta in slowniki.choiceImages %}
+                        <button type="button" class="qc-seg-btn{{ (rodzaj == 'choices' ? kolumna.image|default('above') : 'above') == wartosc ? ' is-active' }}"
+                                data-wartosc="{{ wartosc }}">{{ etykieta|trans }}</button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="qc-uklad-pole">
+                <span class="qc-label">{{ 'Tile background'|trans }}</span>
+                <div class="qc-select-wrap">
+                    <select class="qc-field-base qc-select qc-focusable" data-pole="w-skin">
+                        {% for wartosc, etykieta in slowniki.skins %}
+                            <option value="{{ wartosc }}"{{ tloWyboru == wartosc ? ' selected' : '' }}>{{ etykieta|trans }}</option>
+                        {% endfor %}
+                    </select>
+                    {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                </div>
+                <span class="qc-hint">{{ 'Separate from the section background.'|trans }}</span>
+            </div>
+
+            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
+                <span class="qc-label">{{ 'From'|trans }}</span>
+                <input type="text" class="qc-field-base qc-focusable" data-pole="w-from"
+                       style="inline-size:150px" value="{{ rodzaj == 'choices' ? kolumna.skin_from|default('') : '' }}" placeholder="primary-6">
+                <span class="qc-hint">{{ 'A step of the shop palette (neutral, primary, secondary, promo) or a hex code.'|trans }}</span>
+            </div>
+
+            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
+                <span class="qc-label">{{ 'To'|trans }}</span>
+                <input type="text" class="qc-field-base qc-focusable" data-pole="w-to"
+                       style="inline-size:150px" value="{{ rodzaj == 'choices' ? kolumna.skin_to|default('') : '' }}" placeholder="primary-11">
+            </div>
+
+            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
+                <span class="qc-label">{{ 'Angle'|trans }}</span>
+                <input type="number" class="qc-field-base qc-focusable" data-pole="w-angle"
+                       style="inline-size:88px;text-align:center"
+                       value="{{ rodzaj == 'choices' ? kolumna.skin_angle|default(120) : 120 }}" min="0" max="360" step="5">
+            </div>
+
+            <div class="qc-uklad-pole" style="flex:1 1 100%" data-gdy-tlo-wyboru="gradient"{{ tloWyboru == 'gradient' ? '' : ' hidden' }}>
+                <div class="qc-alert qc-alert-warning" data-gradient-ostrzezenie-wyboru hidden>
+                    {{ 'The two colours differ so much that neither light nor dark text will read well on the whole gradient. Pick colours closer in brightness.'|trans }}
+                </div>
+            </div>
+
+            <div class="qc-uklad-pole" data-gdy-tlo-wyboru="photo"{{ tloWyboru == 'photo' ? '' : ' hidden' }}>
+                <span class="qc-label">{{ 'Photo'|trans }}</span>
+                <input type="text" class="qc-field-base qc-focusable" data-pole="w-photo"
+                       style="inline-size:280px" value="{{ rodzaj == 'choices' ? kolumna.skin_image|default('') : '' }}" placeholder="/img/cms/band.jpg">
+            </div>
+
+            {# Wzory nowego kafla, cechy i linii stoją raz na stronie
+               (`homepage.html.twig`), nie w każdej kolumnie: lista działów
+               i cech w dużym katalogu ma setki pozycji. #}
         </div>
         </div>
     </div>

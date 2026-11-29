@@ -235,6 +235,42 @@ quince_homepage_save:
     _legacy_controller: 'AdminQuinceEngine'
     _legacy_link: 'AdminQuince:save'
 
+# Kafle wyboru na stronie głównej: podgląd liczby produktów i ceny „od”,
+# wartości jednej cechy, zdjęcia produktu do wyboru i wgranie własnego zdjęcia.
+# Wartości i zdjęcia pobiera się na żądanie: cecha w dużym katalogu ma setki
+# wartości, a wszystkie naraz zrobiłyby ze strony panelu megabajty.
+quince_homepage_choice_preview:
+  path: quince/homepage/choice-preview
+  methods: [GET]
+  defaults:
+    _controller: Quince\Engine\Controller\Admin\HomepageController::choicePreviewAction
+    _legacy_controller: 'AdminQuinceEngine'
+    _legacy_link: 'AdminQuince'
+
+quince_homepage_feature_values:
+  path: quince/homepage/feature-values
+  methods: [GET]
+  defaults:
+    _controller: Quince\Engine\Controller\Admin\HomepageController::featureValuesAction
+    _legacy_controller: 'AdminQuinceEngine'
+    _legacy_link: 'AdminQuince'
+
+quince_homepage_product_images:
+  path: quince/homepage/product-images
+  methods: [GET]
+  defaults:
+    _controller: Quince\Engine\Controller\Admin\HomepageController::productImagesAction
+    _legacy_controller: 'AdminQuinceEngine'
+    _legacy_link: 'AdminQuince'
+
+quince_homepage_upload:
+  path: quince/homepage/upload
+  methods: [POST]
+  defaults:
+    _controller: Quince\Engine\Controller\Admin\HomepageController::uploadAction
+    _legacy_controller: 'AdminQuinceEngine'
+    _legacy_link: 'AdminQuince:save'
+
 quince_listing:
   path: quince/listing
   methods: [GET]

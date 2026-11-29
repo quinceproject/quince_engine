@@ -35,6 +35,22 @@
     var kategorie = JSON.parse(formularz.dataset.kategorie || '[]');
     var napisy = JSON.parse(formularz.dataset.napisy || '{}');
 
+    // Kafle wyboru: adresy zapytań, sufity i listy do wyboru. Wartości cech
+    // nie stoją w stronie, skrypt dociąga je dla każdej cechy raz.
+    var wybor = {
+        podglad: formularz.dataset.wyborPodglad || '',
+        wartosci: formularz.dataset.wyborWartosci || '',
+        zdjecia: formularz.dataset.wyborZdjecia || '',
+        wgraj: formularz.dataset.wyborWgraj || '',
+        token: formularz.dataset.wyborToken || '',
+        maxLinii: parseInt(formularz.dataset.maxLinii, 10) || 3,
+        maxCech: parseInt(formularz.dataset.maxCech, 10) || 6,
+        marki: JSON.parse(formularz.dataset.marki || '[]'),
+        cechy: JSON.parse(formularz.dataset.cechy || '[]')
+    };
+    var wartosciCech = {};
+    var pobieraneCechy = {};
+
     // ── drobiazgi ────────────────────────────────────────────────────────
 
     function pole(gdzie, nazwa) {
@@ -527,6 +543,478 @@
 
             rysujKategorie(kolumna, naKaflu === 'icon');
         }
+
+        if (rodzaj === 'choices') {
+            odswiezWybory(kolumna);
+        }
+    }
+
+    // ── kafle wyboru ─────────────────────────────────────────────────────
+    // Projekt: `quince/docs/prototyp/kafle-wyboru.html`. Liczba produktów,
+    // cena „od” i adres listy przychodzą z serwera (`choicePreviewAction`),
+    // tej samej klasy, która liczy front.
+
+    /** Adres trasy panelu z dodatkowymi parametrami; trasy 9.2 mają już `_token`. */
+    function adres(baza, parametry) {
+        var url = new URL(baza, window.location.href);
+
+        Object.keys(parametry).forEach(function (klucz) {
+            url.searchParams.set(klucz, parametry[klucz]);
+        });
+
+        return url.toString();
+    }
+
+    /** Liczba z odmienionym słowem, ta sama reguła co `ChoiceTiles::countText()`. */
+    function odmiana(ile, slowo) {
+        var formy = String(slowo || '').split('|').map(function (f) { return f.trim(); })
+            .filter(function (f) { return f !== ''; });
+
+        if (!formy.length) {
+            return String(ile);
+        }
+
+        var forma = formy[0];
+
+        if (formy.length >= 3) {
+            var j = ile % 10;
+            var d = ile % 100;
+
+            forma = ile === 1 ? formy[0] : (j >= 2 && j <= 4 && (d < 12 || d > 14) ? formy[1] : formy[2]);
+        } else if (formy.length === 2) {
+            forma = ile === 1 ? formy[0] : formy[1];
+        }
+
+        return ile + ' ' + forma;
+    }
+
+    function nazwaZListy(lista, id) {
+        for (var i = 0; i < lista.length; i += 1) {
+            if (String(lista[i].id) === String(id)) {
+                return lista[i].name;
+            }
+        }
+
+        return '';
+    }
+
+    /** Pierwszy wypełniony napis z pola wielojęzycznego, w kolejności języków. */
+    function pierwszyNapis(pojemnik) {
+        var wszystkie = napisyPola(pojemnik);
+
+        for (var i = 0; i < jezyki.length; i += 1) {
+            if (wszystkie[jezyki[i]]) {
+                return wszystkie[jezyki[i]];
+            }
+        }
+
+        return '';
+    }
+
+    function wartosciCechy(cecha) {
+        if (wartosciCech[cecha] || pobieraneCechy[cecha] || !wybor.wartosci) {
+            return;
+        }
+
+        pobieraneCechy[cecha] = true;
+
+        fetch(adres(wybor.wartosci, { feature: cecha }), { credentials: 'same-origin' })
+            .then(function (odp) { return odp.json(); })
+            .then(function (lista) {
+                wartosciCech[cecha] = Array.isArray(lista) ? lista : [];
+                formularz.querySelectorAll('[data-sekcja]').forEach(odswiezSekcje);
+            })
+            .catch(function () { pobieraneCechy[cecha] = false; });
+    }
+
+    /** Wybór kafla, z którego serwer liczy produkty: dział, marka, cechy. */
+    function wyborKafla(kafel) {
+        var cechy = [];
+
+        kafel.querySelectorAll('[data-cecha-wyboru]').forEach(function (wiersz) {
+            var wartosci = JSON.parse(pole(wiersz, 'w-values').dataset.wybrane || '[]');
+
+            cechy.push({ feature: parseInt(pole(wiersz, 'w-feature').value, 10) || 0, values: wartosci });
+        });
+
+        return {
+            category: parseInt(pole(kafel, 'w-category').value, 10) || 0,
+            manufacturer: parseInt(pole(kafel, 'w-brand').value, 10) || 0,
+            features: cechy
+        };
+    }
+
+    function odswiezWybory(kolumna) {
+        var tlo = pole(kolumna, 'w-skin').value;
+
+        kolumna.querySelectorAll('[data-gdy-tlo-wyboru]').forEach(function (blok) {
+            blok.hidden = blok.dataset.gdyTloWyboru !== tlo;
+        });
+
+        if (tlo === 'gradient') {
+            kolumna.querySelector('[data-gradient-ostrzezenie-wyboru]').hidden = gradientCzytelny(
+                pole(kolumna, 'w-from').value.trim() || 'neutral-4',
+                pole(kolumna, 'w-to').value.trim() || 'neutral-6'
+            );
+        }
+
+        kolumna.querySelectorAll('[data-kafel-wyboru]').forEach(function (kafel) {
+            odswiezKafel(kolumna, kafel);
+        });
+    }
+
+    function odswiezKafel(kolumna, kafel) {
+        /* Skąd zdjęcie: pola tylko wybranego źródła. */
+        var skad = segment(pole(kafel, 'w-source'));
+
+        kafel.querySelectorAll('[data-gdy-skad]').forEach(function (blok) {
+            blok.hidden = blok.dataset.gdySkad !== skad;
+        });
+
+        /* Wartości cech. Zmiana cechy w wierszu kasuje wartości poprzedniej:
+           nie należą do nowej. */
+        kafel.querySelectorAll('[data-cecha-wyboru]').forEach(rysujWartosci);
+
+        var ileCech = kafel.querySelectorAll('[data-cecha-wyboru]').length;
+
+        kafel.querySelector('[data-dodaj-ceche]').disabled = ileCech >= wybor.maxCech || !wybor.cechy.length;
+
+        /* Linie parametrów: dokładanie gaśnie na suficie. */
+        var ileLinii = kafel.querySelectorAll('[data-linia-wyboru]').length;
+
+        kafel.querySelector('[data-dodaj-linie]').disabled = ileLinii >= wybor.maxLinii;
+        kafel.querySelector('[data-linie-licznik]').textContent =
+            napisy.linesCount.replace('%n%', ileLinii).replace('%max%', wybor.maxLinii);
+
+        if (skad === 'product') {
+            zdjeciaProduktu(kafel);
+        }
+
+        podgladKafla(kafel);
+        opiszKafel(kolumna, kafel);
+    }
+
+    /** Chipy wybranych wartości i lista pozostałych, jak przy kategoriach. */
+    function rysujWartosci(wiersz) {
+        var cecha = pole(wiersz, 'w-feature').value;
+        var pojemnik = pole(wiersz, 'w-values');
+
+        if (pojemnik.dataset.cecha && pojemnik.dataset.cecha !== cecha) {
+            pojemnik.dataset.wybrane = '[]';
+        }
+
+        pojemnik.dataset.cecha = cecha;
+
+        var lista = wartosciCech[cecha];
+
+        if (!lista) {
+            wartosciCechy(cecha);
+
+            return;
+        }
+
+        var wybrane = JSON.parse(pojemnik.dataset.wybrane || '[]');
+
+        pojemnik.textContent = '';
+
+        wybrane.forEach(function (id, idx) {
+            var chip = document.createElement('span');
+
+            chip.className = 'qc-tag';
+            chip.innerHTML = '<span class="qc-tags-name"></span>';
+            chip.firstChild.textContent = nazwaZListy(lista, id) || String(id);
+
+            var x = document.createElement('button');
+
+            x.type = 'button';
+            x.className = 'qc-tag-x';
+            x.title = napisy.removeValue;
+            x.textContent = '×';
+            x.addEventListener('click', function () {
+                wybrane.splice(idx, 1);
+                pojemnik.dataset.wybrane = JSON.stringify(wybrane);
+                odswiezSekcje(wiersz.closest('[data-sekcja]'));
+            });
+
+            chip.appendChild(x);
+            pojemnik.appendChild(chip);
+        });
+
+        var pozostale = lista.filter(function (w) { return wybrane.indexOf(w.id) === -1; });
+
+        if (!pozostale.length) {
+            return;
+        }
+
+        var wrap = document.createElement('div');
+        var select = document.createElement('select');
+
+        wrap.className = 'qc-select-wrap';
+        select.className = 'qc-field-base qc-select qc-focusable';
+        select.appendChild(new Option('(' + napisy.addValue + ')', ''));
+        pozostale.forEach(function (w) { select.appendChild(new Option(w.name, w.id)); });
+
+        select.addEventListener('change', function () {
+            if (!select.value) {
+                return;
+            }
+
+            wybrane.push(parseInt(select.value, 10));
+            pojemnik.dataset.wybrane = JSON.stringify(wybrane);
+            odswiezSekcje(wiersz.closest('[data-sekcja]'));
+        });
+
+        wrap.appendChild(select);
+        pojemnik.appendChild(wrap);
+    }
+
+    /**
+     * „Wynik”: liczba produktów, cena „od”, adres listy i ostrzeżenia
+     * o brakujących filtrach. Zapytanie idzie dopiero, gdy wybór się zmienił,
+     * i z opóźnieniem, żeby klikanie po liście nie strzelało seriami.
+     */
+    function podgladKafla(kafel) {
+        var wybrany = wyborKafla(kafel);
+        var klucz = JSON.stringify(wybrany);
+
+        if (kafel.dataset.podgladKlucz === klucz || !wybor.podglad) {
+            return;
+        }
+
+        kafel.dataset.podgladKlucz = klucz;
+        clearTimeout(kafel._podgladCzas);
+
+        kafel._podgladCzas = setTimeout(function () {
+            fetch(adres(wybor.podglad, { tile: klucz }), { credentials: 'same-origin' })
+                .then(function (odp) { return odp.json(); })
+                .then(function (wynik) {
+                    // Odpowiedź na wybór, który w międzyczasie się zmienił, odpada.
+                    if (kafel.dataset.podgladKlucz !== klucz) {
+                        return;
+                    }
+
+                    kafel._wynik = wynik;
+                    pokazWynik(kafel, wynik);
+                    opiszKafel(kafel.closest('[data-kolumna]'), kafel);
+                });
+        }, 350);
+    }
+
+    function pokazWynik(kafel, wynik) {
+        var liczba = odmiana(wynik.count, napisy.productForms);
+        var pole_ = kafel.querySelector('[data-wynik]');
+
+        pole_.textContent = '';
+
+        var b = document.createElement('b');
+
+        b.textContent = liczba;
+        pole_.appendChild(b);
+
+        if (wynik.price) {
+            pole_.appendChild(document.createTextNode(' · ' + napisy.priceFrom + ' ' + wynik.price));
+        }
+
+        var maDzial = (parseInt(pole(kafel, 'w-category').value, 10) || 0) > 0;
+
+        kafel.querySelector('[data-wynik-opis]').textContent = maDzial
+            ? napisy.resultHint.replace('%category%', wynik.category)
+            : napisy.resultHintAll;
+
+        var link = kafel.querySelector('[data-wynik-link]');
+
+        link.href = wynik.url || '#';
+        link.hidden = !wynik.url || !wynik.count;
+
+        var braki = kafel.querySelector('[data-wynik-braki]');
+
+        braki.textContent = '';
+        (wynik.missing || []).forEach(function (brak) {
+            var alert = document.createElement('div');
+
+            alert.className = 'qc-alert qc-alert-warning';
+            alert.textContent = (brak.type === 'manufacturer' ? napisy.missingBrand : napisy.missingFeature)
+                .replace('%feature%', brak.name)
+                .replace('%category%', wynik.category);
+            braki.appendChild(alert);
+        });
+        braki.hidden = !braki.children.length;
+
+        /* Puste pole tytułu podpowiada nazwę, która stanie na kaflu. */
+        pole(kafel, 'w-title').querySelectorAll('.qc-multilang-row input[type="text"]').forEach(function (wejscie) {
+            wejscie.placeholder = wynik.title || '';
+        });
+    }
+
+    /** Miniatury zdjęć wskazanego produktu; zapytanie przy zmianie numeru. */
+    function zdjeciaProduktu(kafel) {
+        var id = parseInt(pole(kafel, 'w-product').value, 10) || 0;
+        var siatkaZdjec = pole(kafel, 'w-images');
+        var podpis = kafel.querySelector('[data-nazwa-produktu]');
+
+        if (String(id) === kafel.dataset.produktKlucz) {
+            rysujZdjecia(kafel);
+
+            return;
+        }
+
+        kafel.dataset.produktKlucz = String(id);
+        kafel._zdjecia = null;
+        siatkaZdjec.textContent = '';
+        podpis.textContent = '';
+        clearTimeout(kafel._zdjeciaCzas);
+
+        if (!id || !wybor.zdjecia) {
+            return;
+        }
+
+        kafel._zdjeciaCzas = setTimeout(function () {
+            fetch(adres(wybor.zdjecia, { product: id }), { credentials: 'same-origin' })
+                .then(function (odp) { return odp.json(); })
+                .then(function (wynik) {
+                    if (kafel.dataset.produktKlucz !== String(id)) {
+                        return;
+                    }
+
+                    kafel._zdjecia = wynik;
+                    rysujZdjecia(kafel);
+                });
+        }, 350);
+    }
+
+    function rysujZdjecia(kafel) {
+        var wynik = kafel._zdjecia;
+        var siatkaZdjec = pole(kafel, 'w-images');
+        var podpis = kafel.querySelector('[data-nazwa-produktu]');
+
+        if (!wynik) {
+            return;
+        }
+
+        podpis.textContent = wynik.name
+            ? (wynik.images.length ? wynik.name : wynik.name + '. ' + napisy.noPhotos)
+            : napisy.noSuchProduct;
+
+        var wybrane = siatkaZdjec.dataset.wybrane || '0';
+
+        siatkaZdjec.textContent = '';
+
+        wynik.images.forEach(function (zdjecie, i) {
+            var przycisk = document.createElement('button');
+            var img = document.createElement('img');
+
+            przycisk.type = 'button';
+            przycisk.className = 'qc-upload-thumb' + (String(zdjecie.id) === wybrane ? ' is-active' : '');
+            przycisk.title = napisy.photoNumber.replace('%n%', i + 1);
+            przycisk.dataset.zdjecie = String(zdjecie.id);
+            img.src = zdjecie.url;
+            img.alt = '';
+            przycisk.appendChild(img);
+            siatkaZdjec.appendChild(przycisk);
+        });
+    }
+
+    /** Pasek kafla: nazwa i jedno zdanie o wyborze, jak pasek sekcji. */
+    function opiszKafel(kolumna, kafel) {
+        var wybrany = wyborKafla(kafel);
+        var wynik = kafel._wynik;
+        var czesci = [];
+
+        if (wybrany.category) {
+            czesci.push(wybranyNapis(pole(kafel, 'w-category')).replace(/^(-\s)+/, ''));
+        }
+
+        if (wybrany.manufacturer) {
+            czesci.push(nazwaZListy(wybor.marki, wybrany.manufacturer));
+        }
+
+        wybrany.features.forEach(function (cecha) {
+            var lista = wartosciCech[cecha.feature] || [];
+            var nazwy = cecha.values.map(function (id) { return nazwaZListy(lista, id) || String(id); });
+
+            if (nazwy.length) {
+                czesci.push(nazwaZListy(wybor.cechy, cecha.feature) + ': ' + nazwy.join(', '));
+            }
+        });
+
+        if (wynik) {
+            czesci.push(odmiana(wynik.count, napisy.productForms));
+
+            if (wynik.price) {
+                czesci.push(napisy.priceFrom + ' ' + wynik.price);
+            }
+        }
+
+        kafel.querySelector('[data-kafel-nazwa]').textContent =
+            pierwszyNapis(pole(kafel, 'w-title')) || (wynik && wynik.title) || napisy.newTile;
+        kafel.querySelector('[data-kafel-opis]').textContent = czesci.join(' · ');
+    }
+
+    /** Wgranie własnego zdjęcia: adres pliku trafia w pole adresu. */
+    function wgrajZdjecie(wejscie) {
+        var kafel = wejscie.closest('[data-kafel-wyboru]');
+        var plik = wejscie.files && wejscie.files[0];
+        var nazwa = kafel.querySelector('[data-plik-nazwa]');
+
+        if (!plik || !wybor.wgraj) {
+            return;
+        }
+
+        var dane = new FormData();
+
+        dane.append('image', plik);
+        dane.append('_csrf_token', wybor.token);
+        nazwa.textContent = napisy.uploading;
+
+        fetch(wybor.wgraj, { method: 'POST', body: dane, credentials: 'same-origin' })
+            .then(function (odp) { return odp.json(); })
+            .then(function (wynik) {
+                if (!wynik.url) {
+                    nazwa.textContent = wynik.error || napisy.uploadFailed;
+
+                    return;
+                }
+
+                pole(kafel, 'w-url').value = wynik.url;
+                nazwa.textContent = plik.name;
+
+                var podglad = kafel.querySelector('[data-plik-podglad]');
+                var img = document.createElement('img');
+
+                img.src = wynik.url;
+                img.alt = '';
+                podglad.textContent = '';
+                podglad.appendChild(img);
+                odswiezSekcje(kafel.closest('[data-sekcja]'));
+            })
+            .catch(function () { nazwa.textContent = napisy.uploadFailed; })
+            .then(function () { wejscie.value = ''; });
+    }
+
+    /** Kafel do zapisu: wszystko, co niesie pole SECTIONS. */
+    function spiszKafel(kafel) {
+        var wybrany = wyborKafla(kafel);
+        var linie = [];
+
+        kafel.querySelectorAll('[data-linia-wyboru]').forEach(function (wiersz) {
+            var tresc = napisyPola(pole(wiersz, 'w-spec'));
+
+            if (Object.keys(tresc).length) {
+                linie.push(tresc);
+            }
+        });
+
+        return {
+            category: wybrany.category,
+            manufacturer: wybrany.manufacturer,
+            features: wybrany.features,
+            title: napisyPola(pole(kafel, 'w-title')),
+            image_source: segment(pole(kafel, 'w-source')),
+            product: parseInt(pole(kafel, 'w-product').value, 10) || 0,
+            product_image: parseInt(pole(kafel, 'w-images').dataset.wybrane, 10) || 0,
+            image_url: pole(kafel, 'w-url').value.trim(),
+            specs: linie
+        };
     }
 
     /**
@@ -667,6 +1155,8 @@
 
                 czesciOpisu.push(napisy.bigTile + ': ' + (id > 0 ? '#' + id : napisy.noProduct)
                     + (ileZapewnien ? ', ' + ileZapewnien + ' ' + napisy.claims : ''));
+            } else if (rodzaj === 'choices') {
+                czesciOpisu.push(kolumna.querySelectorAll('[data-kafel-wyboru]').length + ' ' + napisy.choiceTiles);
             } else {
                 var wybrane = JSON.parse(pole(kolumna, 'categories').dataset.wybrane || '[]');
 
@@ -759,8 +1249,91 @@
         if (cel.hasAttribute('data-usun-sekcje')) {
             sekcja.remove();
             odswiezWszystko();
+
+            return;
+        }
+
+        /* Kafle wyboru: dokładanie i kasowanie kafli, cech i linii,
+           rozwijanie kafla, wybór zdjęcia produktu i pliku. Nowe pozycje
+           z wzorów raz na stronę. */
+        var kafel = cel.closest('[data-kafel-wyboru]');
+
+        if (cel.hasAttribute('data-dodaj-kafel')) {
+            var nowy = formularz.querySelector('[data-wzor-kafla]').content.firstElementChild.cloneNode(true);
+
+            cel.closest('[data-kolumna]').querySelector('[data-kafle-wyboru]').appendChild(nowy);
+            rozwinKafel(nowy);
+            odswiezSekcje(sekcja);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-rozwin-kafel')) {
+            rozwinKafel(kafel);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-usun-kafel')) {
+            kafel.remove();
+            odswiezSekcje(sekcja);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-dodaj-ceche')) {
+            kafel.querySelector('[data-cechy-wyboru]').appendChild(
+                formularz.querySelector('[data-wzor-cechy]').content.firstElementChild.cloneNode(true)
+            );
+            odswiezSekcje(sekcja);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-usun-ceche')) {
+            cel.closest('[data-cecha-wyboru]').remove();
+            odswiezSekcje(sekcja);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-dodaj-linie')) {
+            kafel.querySelector('[data-linie-wyboru]').appendChild(
+                formularz.querySelector('[data-wzor-linii]').content.firstElementChild.cloneNode(true)
+            );
+            odswiezSekcje(sekcja);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-usun-linie')) {
+            cel.closest('[data-linia-wyboru]').remove();
+            odswiezSekcje(sekcja);
+
+            return;
+        }
+
+        if (cel.hasAttribute('data-wybierz-plik')) {
+            kafel.querySelector('[data-plik-kafla]').click();
+
+            return;
+        }
+
+        /* Zdjęcie produktu: klik wybiera, klik w wybrane wraca do okładki. */
+        if (cel.dataset.zdjecie !== undefined) {
+            var siatkaZdjec = pole(kafel, 'w-images');
+
+            siatkaZdjec.dataset.wybrane = siatkaZdjec.dataset.wybrane === cel.dataset.zdjecie ? '0' : cel.dataset.zdjecie;
+            rysujZdjecia(kafel);
         }
     });
+
+    function rozwinKafel(kafel) {
+        var body = kafel.querySelector(':scope > .qc-rep-body');
+
+        body.hidden = !body.hidden;
+        kafel.classList.toggle('qc-rep-row--otwarty', !body.hidden);
+    }
 
     function rozwin(sekcja) {
         /* Ciało sekcji to pierwsze `qc-rep-body` W NIEJ, a nie w jej kolumnach:
@@ -795,6 +1368,12 @@
     }
 
     formularz.addEventListener('change', function (zdarzenie) {
+        if (zdarzenie.target.matches('[data-plik-kafla]')) {
+            wgrajZdjecie(zdarzenie.target);
+
+            return;
+        }
+
         odswiezSekcje(zdarzenie.target.closest('[data-sekcja]'));
     });
 
@@ -827,6 +1406,31 @@
 
                 if (rodzaj === 'hook') {
                     kolumny.push({ type: 'hook', hook: pole(kolumna, 'hook').value.trim() });
+
+                    return;
+                }
+
+                if (rodzaj === 'choices') {
+                    var kafle = [];
+
+                    kolumna.querySelectorAll('[data-kafel-wyboru]').forEach(function (kafel) {
+                        kafle.push(spiszKafel(kafel));
+                    });
+
+                    kolumny.push({
+                        type: 'choices',
+                        tiles_per_row: parseInt(pole(kolumna, 'w-perRow').value, 10) || 0,
+                        tiles: kafle,
+                        count_word: napisyPola(pole(kolumna, 'w-word')),
+                        show_count: pole(kolumna, 'w-showCount').querySelector('input[type="checkbox"]').checked,
+                        show_price: pole(kolumna, 'w-showPrice').querySelector('input[type="checkbox"]').checked,
+                        image: segment(pole(kolumna, 'w-image')),
+                        skin: pole(kolumna, 'w-skin').value,
+                        skin_from: pole(kolumna, 'w-from').value.trim(),
+                        skin_to: pole(kolumna, 'w-to').value.trim(),
+                        skin_angle: parseInt(pole(kolumna, 'w-angle').value, 10) || 0,
+                        skin_image: pole(kolumna, 'w-photo').value.trim()
+                    });
 
                     return;
                 }

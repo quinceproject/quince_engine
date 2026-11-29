@@ -19,9 +19,11 @@ use Db;
 use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Quince\Engine\Appearance\MetricsGenerator;
 use Quince\Engine\Appearance\PaletteGenerator;
+use Quince\Engine\Products\ChoiceTiles;
 use Quince\Engine\Settings\AppearanceSettings;
 use Quince\Engine\Settings\HomepageSettings;
 use Quince\Engine\Ui\IconLibrary;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -89,6 +91,14 @@ class HomepageController extends QuinceController
             'categories' => $this->categories(),
             'languages' => $this->languages(),
 
+            // Kafle wyboru: listy cech i marek, skąd zdjęcie, ile linii
+            // parametrów. Wartości cech dociąga skrypt na żądanie.
+            'choiceLists' => $this->choiceLists(),
+            'choiceImageSources' => HomepageSettings::CHOICE_IMAGE_SOURCES,
+            'choiceImages' => HomepageSettings::CHOICE_IMAGES,
+            'maxChoiceSpecs' => HomepageSettings::MAX_CHOICE_SPECS,
+            'maxChoiceFeatures' => HomepageSettings::MAX_CHOICE_FEATURES,
+
             'shopsWithOwnSettings' => $this->settings->shopsWithOwnSettings(),
         ]);
     }
@@ -106,6 +116,81 @@ class HomepageController extends QuinceController
         $this->addFlash('success', $this->trans('Settings saved.', 'Modules.Quinceengine.Admin'));
 
         return $this->redirectToRoute('quince_homepage');
+    }
+
+    /**
+     * Podgląd kafla wyboru: liczba produktów, cena „od”, adres listy
+     * i filtry, których brakuje w szablonie filtrów działu.
+     *
+     * Wybór przechodzi przez to samo czyszczenie co zapis, a liczy go ta sama
+     * klasa co front, więc panel pokazuje to, co zobaczy odwiedzający
+     * niezalogowany (grupa gościa, waluta domyślna).
+     */
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to view this.')]
+    public function choicePreviewAction(Request $request): JsonResponse
+    {
+        $dane = json_decode((string) $request->query->get('tile', ''), true);
+        $kafel = $this->settings->sanitizeChoiceTile(is_array($dane) ? $dane : []);
+
+        return new JsonResponse((new ChoiceTiles($this->getContext()))->summary($kafel));
+    }
+
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to view this.')]
+    public function featureValuesAction(Request $request): JsonResponse
+    {
+        $cecha = (int) $request->query->get('feature', 0);
+
+        return new JsonResponse($cecha > 0 ? (new ChoiceTiles($this->getContext()))->featureValues($cecha) : []);
+    }
+
+    #[AdminSecurity("is_granted('read', request.get('_legacy_controller'))", message: 'You do not have permission to view this.')]
+    public function productImagesAction(Request $request): JsonResponse
+    {
+        $produkt = (int) $request->query->get('product', 0);
+
+        return new JsonResponse(
+            $produkt > 0
+                ? (new ChoiceTiles($this->getContext()))->productImages($produkt)
+                : ['name' => '', 'images' => []]
+        );
+    }
+
+    /**
+     * Wgranie własnego zdjęcia kafla. Odpowiada adresem pliku, który panel
+     * wpisuje w pole adresu: zapis strony niesie już tylko adres.
+     */
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to change this.')]
+    public function uploadAction(Request $request): JsonResponse
+    {
+        if (!$this->isCsrfTokenValid('quince_homepage_upload', $request->request->get('_csrf_token'))) {
+            return new JsonResponse(['error' => $this->trans('Invalid security token, please try again.', 'Modules.Quinceengine.Admin')], 403);
+        }
+
+        $plik = $request->files->get('image');
+
+        if ($plik === null || !$plik->isValid()) {
+            return new JsonResponse(['error' => $this->trans('The file could not be uploaded.', 'Modules.Quinceengine.Admin')], 400);
+        }
+
+        try {
+            $adres = $this->settings->storeTileImage((string) $plik->getPathname(), (int) $plik->getSize());
+        } catch (\RuntimeException $e) {
+            return new JsonResponse(['error' => $this->trans($e->getMessage(), 'Modules.Quinceengine.Admin')], 400);
+        }
+
+        return new JsonResponse(['url' => $adres]);
+    }
+
+    /**
+     * Cechy i marki do list przy kaflach wyboru.
+     *
+     * @return array{features:array<int,array{id:int,name:string}>,manufacturers:array<int,array{id:int,name:string}>}
+     */
+    private function choiceLists(): array
+    {
+        $wybory = new ChoiceTiles($this->getContext());
+
+        return ['features' => $wybory->features(), 'manufacturers' => $wybory->manufacturers()];
     }
 
     /**

@@ -138,13 +138,61 @@ final class HomepageSettings
     /** Kolumna pokazuje kafle kategorii. */
     public const COLUMN_CATEGORIES = 'categories';
 
+    /**
+     * Kolumna pokazuje kafle wyboru: każdy prowadzi do listy działu
+     * z zaznaczonym filtrem (marka, cechy), a liczbę produktów i cenę „od”
+     * liczy z katalogu na żywo.
+     */
+    public const COLUMN_CHOICES = 'choices';
+
     /** @var array<string,string> */
     public const COLUMN_TYPES = [
         self::COLUMN_HOOK => 'Module block',
         self::COLUMN_PRODUCTS => 'Product tiles',
         self::COLUMN_PRODUCT => 'Single product tile',
         self::COLUMN_CATEGORIES => 'Category tiles',
+        self::COLUMN_CHOICES => 'Choice tiles',
     ];
+
+    /**
+     * Skąd kafel wyboru bierze zdjęcie.
+     *
+     *   first    okładka produktu, który stoi pierwszy w wyborze
+     *   product  wskazany produkt i wskazane jego zdjęcie
+     *   own      plik wgrany w panelu albo adres wpisany ręcznie
+     *
+     * @var array<string,string>
+     */
+    public const CHOICE_IMAGE_SOURCES = [
+        'first' => 'First product of the choice',
+        'product' => 'Chosen product',
+        'own' => 'Own',
+    ];
+
+    /** Ułożenie kafla wyboru: te same dwa, co przy kaflu jednego produktu. */
+    public const CHOICE_IMAGES = [
+        'above' => 'Above the name',
+        'beside' => 'Beside the name',
+    ];
+
+    /** Ile linii parametrów mieści kafel wyboru. */
+    public const MAX_CHOICE_SPECS = 3;
+
+    /** Ile kafli może mieć jedna kolumna wyboru. */
+    public const MAX_CHOICE_TILES = 24;
+
+    /** Ile cech może zawęzić jeden kafel. */
+    public const MAX_CHOICE_FEATURES = 6;
+
+    /** Typy wgrywanego zdjęcia kafla. Bez SVG: plik otwarty wprost z adresu
+     *  mógłby wykonać skrypt. */
+    private const TILE_IMAGE_TYPES = [
+        'image/png' => 'png',
+        'image/jpeg' => 'jpg',
+        'image/webp' => 'webp',
+    ];
+
+    private const TILE_IMAGE_MAX_BYTES = 2097152;
 
     /**
      * Skąd biorą się produkty w kolumnie.
@@ -420,6 +468,43 @@ final class HomepageSettings
     }
 
     /**
+     * Zapisuje wgrane zdjęcie kafla wyboru i oddaje jego adres.
+     *
+     * Tak samo jak logo nagłówka (`HeaderSettings::storeStuckLogo()`): typ
+     * sprawdzany po zawartości, bez SVG, a nazwa ze skrótu zawartości, więc
+     * ten sam plik wgrany drugi raz nie zostawia kopii.
+     *
+     * @throws \RuntimeException z komunikatem do pokazania w panelu
+     */
+    public function storeTileImage(string $tmpPath, int $size): string
+    {
+        if ($size <= 0 || $size > self::TILE_IMAGE_MAX_BYTES) {
+            throw new \RuntimeException('The photo must be smaller than 2 MB.');
+        }
+
+        $info = @getimagesize($tmpPath);
+        $ext = is_array($info) ? (self::TILE_IMAGE_TYPES[$info['mime'] ?? ''] ?? null) : null;
+
+        if ($ext === null) {
+            throw new \RuntimeException('Upload the photo as PNG, JPG or WEBP.');
+        }
+
+        $dir = _PS_IMG_DIR_ . 'quince/home/';
+
+        if (!is_dir($dir) && !@mkdir($dir, 0775, true)) {
+            throw new \RuntimeException('The photo could not be saved.');
+        }
+
+        $name = 'tile-' . substr((string) hash_file('sha256', $tmpPath), 0, 16) . '.' . $ext;
+
+        if (!is_file($dir . $name) && !@copy($tmpPath, $dir . $name)) {
+            throw new \RuntimeException('The photo could not be saved.');
+        }
+
+        return _PS_IMG_ . 'quince/home/' . $name;
+    }
+
+    /**
      * Sekcje z wysyłki, obcięte do tego, co silnik potrafi postawić.
      *
      * @param array<int,mixed> $dane
@@ -662,6 +747,33 @@ final class HomepageSettings
             ];
         }
 
+        if ($rodzaj === self::COLUMN_CHOICES) {
+            $kafle = [];
+
+            if (is_array($wpis['tiles'] ?? null)) {
+                foreach (array_slice(array_values($wpis['tiles']), 0, self::MAX_CHOICE_TILES) as $kafel) {
+                    if (is_array($kafel)) {
+                        $kafle[] = $this->sanitizeChoiceTile($kafel);
+                    }
+                }
+            }
+
+            return [
+                'type' => $rodzaj,
+                // Tak samo jak przy kaflach kategorii: zero znaczy „wszystkie
+                // w jednym rzędzie, najwyżej tyle, ile ma siatka”.
+                'tiles_per_row' => max(0, min((int) ($wpis['tiles_per_row'] ?? 0), self::MAX_COLUMNS)),
+                'tiles' => $kafle,
+                // Trzy formy słowa przy liczbie, rozdzielone kreską
+                // („wersja|wersje|wersji”). Puste: „produkt” z tłumaczenia.
+                'count_word' => $this->sanitizeI18n($wpis['count_word'] ?? []),
+                // Brak klucza znaczy „pokazuj”: obie rzeczy są sensem kafla.
+                'show_count' => !array_key_exists('show_count', $wpis) || !empty($wpis['show_count']),
+                'show_price' => !array_key_exists('show_price', $wpis) || !empty($wpis['show_price']),
+                'image' => isset(self::CHOICE_IMAGES[$wpis['image'] ?? '']) ? (string) $wpis['image'] : 'above',
+            ] + $this->tlo($wpis);
+        }
+
         return [
             'type' => self::COLUMN_PRODUCTS,
             'source' => isset(self::SOURCES[$wpis['source'] ?? '']) ? (string) $wpis['source'] : 'newest',
@@ -671,6 +783,69 @@ final class HomepageSettings
             'manual' => is_array($wpis['manual'] ?? null)
                 ? array_values(array_filter(array_map('intval', $wpis['manual'])))
                 : [],
+        ];
+    }
+
+    /**
+     * Jeden kafel wyboru: które produkty, co stoi na kaflu, skąd zdjęcie.
+     *
+     * Cecha bez wybranej wartości odpada: niczego nie zawęża, a w adresie
+     * filtra nie miałaby czego zaznaczyć.
+     *
+     * @param array<string,mixed> $kafel
+     *
+     * @return array<string,mixed>
+     */
+    public function sanitizeChoiceTile(array $kafel): array
+    {
+        $cechy = [];
+
+        if (is_array($kafel['features'] ?? null)) {
+            foreach ($kafel['features'] as $cecha) {
+                if (!is_array($cecha) || (int) ($cecha['feature'] ?? 0) <= 0) {
+                    continue;
+                }
+
+                $wartosci = is_array($cecha['values'] ?? null)
+                    ? array_values(array_unique(array_filter(array_map('intval', $cecha['values']))))
+                    : [];
+
+                if ($wartosci !== []) {
+                    $cechy[] = ['feature' => (int) $cecha['feature'], 'values' => $wartosci];
+                }
+
+                if (count($cechy) >= self::MAX_CHOICE_FEATURES) {
+                    break;
+                }
+            }
+        }
+
+        $parametry = [];
+
+        if (is_array($kafel['specs'] ?? null)) {
+            foreach (array_slice(array_values($kafel['specs']), 0, self::MAX_CHOICE_SPECS) as $linia) {
+                $tresc = $this->sanitizeI18n($linia);
+
+                if ($tresc !== []) {
+                    $parametry[] = $tresc;
+                }
+            }
+        }
+
+        return [
+            'category' => max(0, (int) ($kafel['category'] ?? 0)),
+            'manufacturer' => max(0, (int) ($kafel['manufacturer'] ?? 0)),
+            'features' => $cechy,
+            'title' => $this->sanitizeI18n($kafel['title'] ?? []),
+            'image_source' => isset(self::CHOICE_IMAGE_SOURCES[$kafel['image_source'] ?? ''])
+                ? (string) $kafel['image_source']
+                : 'first',
+            'product' => max(0, (int) ($kafel['product'] ?? 0)),
+            // Numer zdjęcia z katalogu; zero znaczy okładkę.
+            'product_image' => max(0, (int) ($kafel['product_image'] ?? 0)),
+            // Adres trafia do `src` na froncie: tylko bezpieczne schematy.
+            'image_url' => SafeUrl::clean((string) ($kafel['image_url'] ?? '')),
+            'specs' => $parametry,
         ];
     }
 

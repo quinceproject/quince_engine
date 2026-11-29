@@ -211,4 +211,51 @@
         {/foreach}
     </div>
 
+{elseif $column.type == 'choices' && isset($column.tiles) && $column.tiles|@count}
+
+    {* Kafel wyboru: wejście do listy działu z zaznaczonym filtrem. Znaczniki
+       z makiety `quince/widoki/swstahl-sekcja.html` (tam `qb-sws__*`).
+       Liczbę, cenę i adres policzył silnik (`Products\ChoiceTiles`). Tło
+       kafla jak przy kaflu jednego produktu: te same rodzaje i zmienne. *}
+    {capture name=qTloWyboru}
+        {if $column.skin == 'gradient'}
+            {if $column.skin_from}--q-ps-from: {if $column.skin_from|substr:0:1 == '#'}{$column.skin_from}{else}var(--q-{$column.skin_from}){/if};{/if}
+            {if $column.skin_to}--q-ps-to: {if $column.skin_to|substr:0:1 == '#'}{$column.skin_to}{else}var(--q-{$column.skin_to}){/if};{/if}
+            --q-ps-angle: {$column.skin_angle|intval}deg;
+        {elseif $column.skin == 'photo' && $column.skin_image}
+            --q-ps-photo: url('{$column.skin_image|escape:'html':'UTF-8'}');
+        {/if}
+        {if $column.title_hover}--q-ps-title-hover: {$column.title_hover};{/if}
+    {/capture}
+    {capture name=qSkoraWyboru}q-ps--{$column.skin|escape:'html':'UTF-8'}{if $column.text_light} q-ps--light{/if}{/capture}
+
+    <div class="q-ps__picks" style="--q-picks: {$column.per_row|default:3|intval}">
+        {foreach from=$column.tiles item=tile}
+            <a class="q-ps__pick q-ps__pick--{if $column.image == 'beside'}side{else}stack{/if} {$smarty.capture.qSkoraWyboru}"
+               href="{$tile.url}"
+               {if $smarty.capture.qTloWyboru|trim}style="{$smarty.capture.qTloWyboru|strip|escape:'html':'UTF-8'}"{/if}>
+                <span class="q-ps__pick-media">
+                    {if $tile.image}<img src="{$tile.image|escape:'html':'UTF-8'}" alt="{$tile.name|escape:'html':'UTF-8'}" loading="lazy">{/if}
+                </span>
+                <span class="q-ps__pick-body">
+                    <span class="q-ps__pick-top">
+                        <span class="q-ps__pick-name">{$tile.name|escape:'html':'UTF-8'}</span>
+                        {if $column.show_count}<span class="q-ps__pick-count">{$tile.count_text|escape:'html':'UTF-8'}</span>{/if}
+                    </span>
+                    {if $tile.specs|@count}
+                        <ul class="q-ps__pick-specs">
+                            {foreach from=$tile.specs item=qLinia}<li>{$qLinia|escape:'html':'UTF-8'}</li>{/foreach}
+                        </ul>
+                    {/if}
+                    <span class="q-ps__pick-foot">
+                        {if $column.show_price && $tile.price}
+                            <span class="q-ps__pick-price">{l s='from' d='Modules.Quinceengine.Shop'} <b>{$tile.price|escape:'html':'UTF-8'}</b></span>
+                        {/if}
+                        <span class="q-ps__pick-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+                    </span>
+                </span>
+            </a>
+        {/foreach}
+    </div>
+
 {/if}

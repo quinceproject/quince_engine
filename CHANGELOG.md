@@ -4,6 +4,22 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.23] - 2026-11-29
+
+### Added
+
+- **Home page, choice tiles**: a new column type. Each tile leads to a category list with
+  the filter ticked (category with its subcategories, brand, one or more features with
+  one or more values each). The number of products and the lowest price ("from") are
+  counted live from the catalogue, the same way the list counts them.
+- The panel shows the result of every tile (count, price, link to the filtered list) and
+  warns when a feature or the brand is missing from the filter template of the category.
+- Tile photo: the cover of the first product, a chosen photo of a chosen product, or an
+  own photo (upload or address). Up to three lines of parameters, a word next to the
+  number with three forms ("version|versions|versions"), tiles per row, photo above or
+  beside the name and the tile background, as for the single product tile.
+- Requires theme 0.1.39 for the look of the tiles.
+
 ## [0.10.22] - 2026-11-28
 
 ### Changed

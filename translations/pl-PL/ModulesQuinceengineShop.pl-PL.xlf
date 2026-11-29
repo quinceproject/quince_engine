@@ -94,6 +94,15 @@
         <target>Otrzymuj ekskluzywne kody rabatowe i powiadomienia o promocjach.</target>
       </trans-unit>
 
+      <!-- Strona główna: kafle wyboru -->
+      <trans-unit id="quince.home.choice.0">
+        <source>from</source>
+        <target>od</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.1">
+        <source>product|products|products</source>
+        <target>produkt|produkty|produktów</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

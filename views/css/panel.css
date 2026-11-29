@@ -2335,6 +2335,14 @@ textarea.qc-field-base {
 
 .qc-dodaj-napis { font-size: var(--text-xs); color: var(--fg-3); align-self: center; }
 
+/* Wybór jednego zdjęcia produktu (kafle wyboru na stronie głównej). Miniatura
+   to istniejący `qc-upload-thumb`; dołożony jest tylko rząd i stan wybrany.
+   Projekt: `quince/docs/prototyp/kafle-wyboru.html`. */
+.qc-zdjecia { display: flex; flex-wrap: wrap; gap: 8px; }
+.qc-zdjecia .qc-upload-thumb { padding: 0; border: 2px solid var(--border); background: #fff; cursor: pointer; }
+.qc-zdjecia .qc-upload-thumb img { object-fit: contain; }
+.qc-zdjecia .qc-upload-thumb.is-active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus-ring); }
+
 /* Puste miejsce w nowym wierszu: czeka na element, hook albo przycisk. */
 /* Miejsce w trakcie nazywania: pole na nazwę hooka z zatwierdzeniem obok.
    Kreskowana ramka mówi, że to jeszcze nie jest miejsce, tylko jego zapowiedź. */

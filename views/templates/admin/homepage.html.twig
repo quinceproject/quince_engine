@@ -41,7 +41,10 @@
     'extraStyles': extraStyles,
     'maxExtras': maxExtras,
     'gridColumns': gridColumns,
-    'iconsRoute': iconsRoute
+    'iconsRoute': iconsRoute,
+    'choiceLists': choiceLists,
+    'choiceImageSources': choiceImageSources,
+    'choiceImages': choiceImages
 } %}
 
 <form id="quince-homepage" method="post" action="{{ path('quince_homepage_save') }}" x-data
@@ -52,6 +55,15 @@
       data-max-zapewnien="{{ maxExtras }}"
       data-languages="{{ languages|map(l => l.id_lang)|json_encode|e('html_attr') }}"
       data-kategorie="{{ categories|json_encode|e('html_attr') }}"
+      data-wybor-podglad="{{ path('quince_homepage_choice_preview') }}"
+      data-wybor-wartosci="{{ path('quince_homepage_feature_values') }}"
+      data-wybor-zdjecia="{{ path('quince_homepage_product_images') }}"
+      data-wybor-wgraj="{{ path('quince_homepage_upload') }}"
+      data-wybor-token="{{ csrf_token('quince_homepage_upload') }}"
+      data-max-linii="{{ maxChoiceSpecs }}"
+      data-max-cech="{{ maxChoiceFeatures }}"
+      data-marki="{{ choiceLists.manufacturers|json_encode|e('html_attr') }}"
+      data-cechy="{{ choiceLists.features|json_encode|e('html_attr') }}"
       data-napisy="{{ {
           visibleGrid: 'As many as the column is wide.'|trans,
           visiblePercent: 'That is how many whole grid fields fit in this width.'|trans,
@@ -88,7 +100,23 @@
           extrasBlocks: 'A highlight and a line under it, for example „42” over „connectors in the set”.'|trans,
           background: 'background'|trans,
           widthFull: 'full width'|trans,
-          widthBoxed: 'page width'|trans
+          widthBoxed: 'page width'|trans,
+          choiceTiles: 'choice tiles'|trans,
+          productForms: 'product|products|products'|trans,
+          priceFrom: 'from'|trans,
+          resultHint: 'Only active products visible in the shop. The link leads to the list of the department %category% with the feature ticked, and without a department to the list of all products.'|trans,
+          resultHintAll: 'Only active products visible in the shop. The link leads to the list of all products with the filter ticked.'|trans,
+          missingFeature: 'The feature %feature% is not in the filters of the department %category%. The list will open, but without the feature ticked. Add the feature to the filter template of this department in the faceted search module.'|trans,
+          missingBrand: 'The brand is not in the filters of the department %category%. The list will open, but without the brand ticked. Add the brand to the filter template of this department in the faceted search module.'|trans,
+          addValue: 'add a value'|trans,
+          removeValue: 'Remove the value'|trans,
+          photoNumber: 'Photo %n%'|trans,
+          noPhotos: 'This product has no photos.'|trans,
+          noSuchProduct: 'There is no product with this id.'|trans,
+          linesCount: '%n% of %max%'|trans,
+          uploading: 'Uploading…'|trans,
+          uploadFailed: 'The file could not be uploaded.'|trans,
+          newTile: 'New tile'|trans
       }|json_encode|e('html_attr') }}">
 
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('quince_homepage_save') }}">
@@ -150,6 +178,18 @@
             'link_label': {},
             'columns': []
         }, slowniki, languages, categories, gridColumns, 0) }}
+    </template>
+
+    {# Wzory pozycji kafli wyboru: nowy kafel, nowa cecha, nowa linia
+       parametrów. Raz na stronę, nie w każdej kolumnie. #}
+    <template data-wzor-kafla>
+        {{ strona.kafelWyboru({}, slowniki, categories, languages) }}
+    </template>
+    <template data-wzor-cechy>
+        {{ strona.cechaWyboru({}, slowniki) }}
+    </template>
+    <template data-wzor-linii>
+        {{ strona.liniaWyboru({}, languages) }}
     </template>
 </form>
 {% endblock %}

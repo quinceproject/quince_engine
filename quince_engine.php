@@ -38,7 +38,7 @@ class Quince_Engine extends Module
     {
         $this->name = 'quince_engine';
         $this->tab = 'front_office_features';
-        $this->version = '0.10.22';
+        $this->version = '0.10.23';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => '9.99.99'];
@@ -1304,6 +1304,7 @@ class Quince_Engine extends Module
         // motyw. Pobranie idzie tutaj, a nie w szablonie: szablon ma ustawiac,
         // a nie odpytywac bazy.
         $produkty = new \Quince\Engine\Products\HomeProducts($this->context);
+        $wybory = null;
 
         foreach ($sekcje as $i => $sekcja) {
             foreach ($sekcja['columns'] as $j => $kolumna) {
@@ -1359,6 +1360,35 @@ class Quince_Engine extends Module
                     $sekcje[$i]['columns'][$j]['per_row'] = $wRzedzie > 0
                         ? min($wRzedzie, $siatka)
                         : min(count($kafle), $siatka);
+                } elseif ($rodzaj === 'choices') {
+                    // Kafle wyboru: liczba produktów, cena „od” i adres listy
+                    // z filtrem liczone przy każdym wyświetleniu, z katalogu.
+                    $wybory ??= new \Quince\Engine\Products\ChoiceTiles($this->context);
+                    $kafle = $wybory->present($kolumna);
+
+                    $sekcje[$i]['columns'][$j]['tiles'] = $kafle;
+
+                    // Rząd kafli liczony jak przy kaflach kategorii.
+                    $siatka = \Quince\Engine\Settings\HomepageSettings::gridColumns();
+                    $wRzedzie = (int) ($kolumna['tiles_per_row'] ?? 0);
+                    $sekcje[$i]['columns'][$j]['per_row'] = $wRzedzie > 0
+                        ? min($wRzedzie, $siatka)
+                        : min(max(1, count($kafle)), $siatka);
+
+                    // Tło kafla: jasny tekst i nazwa pod kursorem tak samo
+                    // jak przy kaflu jednego produktu.
+                    $sekcje[$i]['columns'][$j]['text_light'] = false;
+                    $sekcje[$i]['columns'][$j]['title_hover'] = '';
+
+                    if (in_array($kolumna['skin'] ?? 'none', ['ink', 'photo', 'gradient'], true)) {
+                        $paleta ??= (new \Quince\Engine\Settings\AppearanceSettings(
+                            new \Quince\Engine\Appearance\PaletteGenerator(),
+                            new \Quince\Engine\Appearance\MetricsGenerator()
+                        ))->palette();
+                        $ton = \Quince\Engine\Settings\HomepageSettings::sectionTone($kolumna, $paleta);
+                        $sekcje[$i]['columns'][$j]['text_light'] = $ton['light'];
+                        $sekcje[$i]['columns'][$j]['title_hover'] = $ton['hover'];
+                    }
                 }
             }
         }
@@ -1381,7 +1411,7 @@ class Quince_Engine extends Module
                     return true;
                 }
 
-                if ($rodzaj === 'categories' && ($kolumna['tiles'] ?? []) !== []) {
+                if (in_array($rodzaj, ['categories', 'choices'], true) && ($kolumna['tiles'] ?? []) !== []) {
                     return true;
                 }
             }
