@@ -832,8 +832,15 @@ final class HomepageSettings
             }
         }
 
+        // Kilka działów naraz: produkt z któregokolwiek z nich. Zapis z 0.10.23
+        // ma jeden dział pod `category`; przechodzi jako jedyny na liście.
+        $dzialy = is_array($kafel['categories'] ?? null)
+            ? $kafel['categories']
+            : [(int) ($kafel['category'] ?? 0)];
+        $dzialy = array_values(array_unique(array_filter(array_map('intval', $dzialy), static fn (int $id): bool => $id > 0)));
+
         return [
-            'category' => max(0, (int) ($kafel['category'] ?? 0)),
+            'categories' => $dzialy,
             'manufacturer' => max(0, (int) ($kafel['manufacturer'] ?? 0)),
             'features' => $cechy,
             'title' => $this->sanitizeI18n($kafel['title'] ?? []),

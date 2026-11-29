@@ -136,18 +136,15 @@
                     <div class="qc-krok-opis">{{ 'The tile leads to the category list with the filter ticked. The number of products and the price „from” come from the same choice, live from the catalogue.'|trans }}</div>
 
                     <div class="qc-uklad">
-                        <div class="qc-uklad-pole">
+                        {# Kilka działów naraz (seria wózków stoi w wózkach
+                           pustych i z wyposażeniem). Chipy rysuje skrypt, jak
+                           wartości cech; lista działów jest w `data-kategorie`
+                           formularza, raz na stronę. #}
+                        <div class="qc-uklad-pole" style="flex:1 1 320px;justify-items:stretch">
                             <span class="qc-label">{{ 'Department'|trans }}</span>
-                            <div class="qc-select-wrap">
-                                <select class="qc-field-base qc-select qc-focusable" data-pole="w-category">
-                                    <option value="0">{{ '(whole shop)'|trans }}</option>
-                                    {% for kat in kategorie %}
-                                        <option value="{{ kat.id }}"{{ kafel.category|default(0) == kat.id ? ' selected' : '' }}>{{ kat.name }}</option>
-                                    {% endfor %}
-                                </select>
-                                {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
-                            </div>
-                            <span class="qc-hint">{{ 'With its subcategories. Without a department: all products of the shop.'|trans }}</span>
+                            <div class="qc-tags" data-pole="w-categories"
+                                 data-wybrane="{{ kafel.categories|default(kafel.category|default(0) > 0 ? [kafel.category] : [])|json_encode|e('html_attr') }}"></div>
+                            <span class="qc-hint">{{ 'With its subcategories. Without a department: all products of the shop. Several departments: the tile leads to the department that holds them all, with the departments ticked in its filters.'|trans }}</span>
                         </div>
 
                         <div class="qc-uklad-pole">

@@ -116,7 +116,10 @@
           linesCount: '%n% of %max%'|trans,
           uploading: 'Uploading…'|trans,
           uploadFailed: 'The file could not be uploaded.'|trans,
-          newTile: 'New tile'|trans
+          newTile: 'New tile'|trans,
+          addDepartment: 'add a department'|trans,
+          wholeShop: '(whole shop)'|trans,
+          missingCategories: 'The department %category% has no „Categories” filter. The list will open, but without the departments ticked. Add the „Categories” filter to the filter template of this department in the faceted search module.'|trans
       }|json_encode|e('html_attr') }}">
 
     <input type="hidden" name="_csrf_token" value="{{ csrf_token('quince_homepage_save') }}">

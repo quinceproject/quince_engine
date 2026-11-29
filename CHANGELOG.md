@@ -4,6 +4,16 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.24] - 2026-11-29
+
+### Added
+
+- **Home page, choice tiles**: a tile can take several departments. The number of
+  products and the price "from" cover all of them, each with its subcategories. The link
+  leads to the department that holds them all, with the chosen departments ticked in its
+  "Categories" filter, and the panel warns when that filter is missing from its template.
+  A tile saved with one department keeps it.
+
 ## [0.10.23] - 2026-11-29
 
 ### Added

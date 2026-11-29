@@ -117,9 +117,7 @@ final class ChoiceTiles
             'title' => $this->defaultTitle($kafel),
             // Dział, do którego prowadzi kafel: bez wybranego to dział
             // główny, bo tam stoi lista wszystkich produktów i jej filtry.
-            'category' => $this->categoryName(
-                (int) ($kafel['category'] ?? 0) ?: (int) Configuration::get('PS_HOME_CATEGORY')
-            ),
+            'category' => $this->categoryName($this->listCategory($kafel)),
             'missing' => $this->missingFilters($kafel),
             'image' => $numery !== [] ? $this->coverUrl($numery[0]) : '',
         ];
@@ -140,7 +138,7 @@ final class ChoiceTiles
     public function productIds(array $kafel): array
     {
         $klucz = md5((string) json_encode([
-            $kafel['category'] ?? 0,
+            $kafel['categories'] ?? [],
             $kafel['manufacturer'] ?? 0,
             $kafel['features'] ?? [],
         ]));
@@ -151,7 +149,7 @@ final class ChoiceTiles
 
         $p = _DB_PREFIX_;
         $sklep = (int) $this->context->shop->id;
-        $dzial = (int) ($kafel['category'] ?? 0);
+        $dzialy = self::categoryIds($kafel);
         $marka = (int) ($kafel['manufacturer'] ?? 0);
 
         $warunki = ['ps.active = 1', "ps.visibility IN ('both', 'catalog')"];
@@ -162,27 +160,34 @@ final class ChoiceTiles
             $warunki[] = 'p.id_manufacturer = ' . $marka;
         }
 
-        if ($dzial > 0) {
-            $kategoria = new Category($dzial);
+        if ($dzialy !== []) {
+            // Kilka działów: produkt z któregokolwiek z nich. Pełne drzewo
+            // tak, jak liczy je lista z filtrami (`PS_LAYERED_FULL_TREE`).
+            $zakresy = [];
 
-            if (!Validate::isLoadedObject($kategoria)) {
+            foreach ($dzialy as $dzial) {
+                $kategoria = new Category($dzial);
+
+                if (Validate::isLoadedObject($kategoria)) {
+                    $zakresy[] = Configuration::get('PS_LAYERED_FULL_TREE')
+                        ? '(c.nleft >= ' . (int) $kategoria->nleft . ' AND c.nright <= ' . (int) $kategoria->nright . ')'
+                        : '(c.id_category = ' . $dzial . ')';
+                }
+            }
+
+            if ($zakresy === []) {
                 return $this->numery[$klucz] = [];
             }
 
-            $warunki[] = Configuration::get('PS_LAYERED_FULL_TREE')
-                ? 'EXISTS (SELECT 1 FROM ' . $p . 'category_product cp
-                     JOIN ' . $p . 'category c ON c.id_category = cp.id_category
-                    WHERE cp.id_product = p.id_product
-                      AND c.nleft >= ' . (int) $kategoria->nleft . '
-                      AND c.nright <= ' . (int) $kategoria->nright . ')'
-                : 'EXISTS (SELECT 1 FROM ' . $p . 'category_product cp
-                    WHERE cp.id_product = p.id_product AND cp.id_category = ' . $dzial . ')';
+            $warunki[] = 'EXISTS (SELECT 1 FROM ' . $p . 'category_product cp
+                 JOIN ' . $p . 'category c ON c.id_category = cp.id_category
+                WHERE cp.id_product = p.id_product AND (' . implode(' OR ', $zakresy) . '))';
 
-            // Pierwszy na liście jest produkt z najniższą pozycją w samym
-            // dziale; produkty z poddziałów nie mają w nim pozycji i idą
-            // za nimi, po numerze.
+            // Pierwszy na liście jest produkt z najniższą pozycją w pierwszym
+            // dziale; produkty spoza niego nie mają w nim pozycji i idą za
+            // nimi, po numerze.
             $polaczenie = ' LEFT JOIN ' . $p . 'category_product cp0
-                              ON cp0.id_product = p.id_product AND cp0.id_category = ' . $dzial;
+                              ON cp0.id_product = p.id_product AND cp0.id_category = ' . $dzialy[0];
             $kolejnosc = 'cp0.position IS NULL, cp0.position ASC, p.id_product ASC';
         }
 
@@ -243,7 +248,9 @@ final class ChoiceTiles
      * Adres listy z zaznaczonym filtrem.
      *
      * Bez działu kafel prowadzi do działu głównego sklepu, czyli listy
-     * wszystkich produktów. Filtr dokładamy tylko przy włączonym
+     * wszystkich produktów. Przy kilku działach prowadzi do ich wspólnego
+     * działu nadrzędnego z zaznaczonym filtrem „Kategorie” na wybranych
+     * (`listCategory()`). Filtr dokładamy tylko przy włączonym
      * ps_facetedsearch: bez niego `q` w adresie nic nie znaczy.
      *
      * Zapis `q` jest ten sam co w `URLSerializer` modułu: grupa to nazwa
@@ -255,15 +262,26 @@ final class ChoiceTiles
     public function url(array $kafel): string
     {
         $jezyk = (int) $this->context->language->id;
-        $dzial = (int) ($kafel['category'] ?? 0);
-        $dzial = $dzial > 0 ? $dzial : (int) Configuration::get('PS_HOME_CATEGORY');
-        $adres = $this->context->link->getCategoryLink($dzial, null, $jezyk);
+        $adres = $this->context->link->getCategoryLink($this->listCategory($kafel), null, $jezyk);
 
         if (!Module::isEnabled('ps_facetedsearch')) {
             return $adres;
         }
 
         $grupy = [];
+        $dzialy = self::categoryIds($kafel);
+
+        // Filtr „Kategorie” rozpoznaje działy po nazwie w języku listy.
+        if (count($dzialy) > 1) {
+            $nazwy = array_values(array_filter(array_map(fn (int $id): string => $this->categoryName($id), $dzialy)));
+
+            if ($nazwy !== []) {
+                $grupy[] = array_merge(
+                    [$this->context->getTranslator()->trans('Categories', [], 'Modules.Facetedsearch.Shop')],
+                    $nazwy
+                );
+            }
+        }
         $marka = (int) ($kafel['manufacturer'] ?? 0);
 
         if ($marka > 0) {
@@ -318,8 +336,7 @@ final class ChoiceTiles
             return [];
         }
 
-        $dzial = (int) ($kafel['category'] ?? 0);
-        $dzial = $dzial > 0 ? $dzial : (int) Configuration::get('PS_HOME_CATEGORY');
+        $dzial = $this->listCategory($kafel);
         $jezyk = (int) $this->context->language->id;
 
         $wiersze = Db::getInstance()->executeS(
@@ -329,17 +346,24 @@ final class ChoiceTiles
         ) ?: [];
 
         $marki = false;
+        $kategorie = false;
         $cechy = [];
 
         foreach ($wiersze as $wiersz) {
             if ($wiersz['type'] === 'manufacturer') {
                 $marki = true;
+            } elseif ($wiersz['type'] === 'category') {
+                $kategorie = true;
             } elseif ($wiersz['type'] === 'id_feature') {
                 $cechy[] = (int) $wiersz['id_value'];
             }
         }
 
         $brak = [];
+
+        if (count(self::categoryIds($kafel)) > 1 && !$kategorie) {
+            $brak[] = ['type' => 'category', 'name' => ''];
+        }
 
         if ((int) ($kafel['manufacturer'] ?? 0) > 0 && !$marki) {
             $brak[] = ['type' => 'manufacturer', 'name' => ''];
@@ -525,7 +549,62 @@ final class ChoiceTiles
             }
         }
 
-        return $this->categoryName((int) ($kafel['category'] ?? 0));
+        return $this->categoryName(self::categoryIds($kafel)[0] ?? 0);
+    }
+
+    /**
+     * Działy kafla, bez powtórzeń i pustych wpisów.
+     *
+     * @param array<string,mixed> $kafel
+     *
+     * @return int[]
+     */
+    private static function categoryIds(array $kafel): array
+    {
+        $dzialy = is_array($kafel['categories'] ?? null) ? $kafel['categories'] : [];
+
+        return array_values(array_unique(array_filter(array_map('intval', $dzialy), static fn (int $id): bool => $id > 0)));
+    }
+
+    /**
+     * Dział, do którego listy prowadzi kafel.
+     *
+     * Jeden dział: on sam. Bez działu: dział główny sklepu. Kilka działów:
+     * najgłębszy dział, który zawiera je wszystkie (wózki puste i wózki
+     * z wyposażeniem prowadzą do „Wózków warsztatowych”), bo lista sklepu
+     * pokazuje jeden dział naraz, a wybrane zaznacza filtr „Kategorie”.
+     *
+     * @param array<string,mixed> $kafel
+     */
+    private function listCategory(array $kafel): int
+    {
+        $dzialy = self::categoryIds($kafel);
+        $glowny = (int) Configuration::get('PS_HOME_CATEGORY');
+
+        if ($dzialy === []) {
+            return $glowny;
+        }
+
+        if (count($dzialy) === 1) {
+            return $dzialy[0];
+        }
+
+        $zakres = Db::getInstance()->getRow(
+            'SELECT MIN(nleft) AS l, MAX(nright) AS r FROM ' . _DB_PREFIX_ . 'category
+              WHERE id_category IN (' . implode(',', $dzialy) . ')'
+        );
+
+        if (!$zakres || $zakres['l'] === null) {
+            return $glowny;
+        }
+
+        $wspolny = (int) Db::getInstance()->getValue(
+            'SELECT id_category FROM ' . _DB_PREFIX_ . 'category
+              WHERE nleft <= ' . (int) $zakres['l'] . ' AND nright >= ' . (int) $zakres['r'] . '
+              ORDER BY level_depth DESC'
+        );
+
+        return $wspolny > 0 ? $wspolny : $glowny;
     }
 
     /**

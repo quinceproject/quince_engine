@@ -638,7 +638,7 @@
         });
 
         return {
-            category: parseInt(pole(kafel, 'w-category').value, 10) || 0,
+            categories: JSON.parse(pole(kafel, 'w-categories').dataset.wybrane || '[]'),
             manufacturer: parseInt(pole(kafel, 'w-brand').value, 10) || 0,
             features: cechy
         };
@@ -671,6 +671,8 @@
             blok.hidden = blok.dataset.gdySkad !== skad;
         });
 
+        rysujDzialy(kafel);
+
         /* Wartości cech. Zmiana cechy w wierszu kasuje wartości poprzedniej:
            nie należą do nowej. */
         kafel.querySelectorAll('[data-cecha-wyboru]').forEach(rysujWartosci);
@@ -692,6 +694,62 @@
 
         podgladKafla(kafel);
         opiszKafel(kolumna, kafel);
+    }
+
+    /** Chipy wybranych działów kafla i lista pozostałych, jak wartości cech. */
+    function rysujDzialy(kafel) {
+        var pojemnik = pole(kafel, 'w-categories');
+        var wybrane = JSON.parse(pojemnik.dataset.wybrane || '[]');
+
+        pojemnik.textContent = '';
+
+        wybrane.forEach(function (id, idx) {
+            var chip = document.createElement('span');
+
+            chip.className = 'qc-tag';
+            chip.innerHTML = '<span class="qc-tags-name"></span>';
+            chip.firstChild.textContent = nazwaKategorii(id).replace(/^(-\s)+/, '');
+
+            var x = document.createElement('button');
+
+            x.type = 'button';
+            x.className = 'qc-tag-x';
+            x.title = napisy.removeCategory;
+            x.textContent = '×';
+            x.addEventListener('click', function () {
+                wybrane.splice(idx, 1);
+                pojemnik.dataset.wybrane = JSON.stringify(wybrane);
+                odswiezSekcje(kafel.closest('[data-sekcja]'));
+            });
+
+            chip.appendChild(x);
+            pojemnik.appendChild(chip);
+        });
+
+        var wrap = document.createElement('div');
+        var select = document.createElement('select');
+
+        wrap.className = 'qc-select-wrap';
+        select.className = 'qc-field-base qc-select qc-focusable';
+        select.appendChild(new Option(wybrane.length ? '(' + napisy.addDepartment + ')' : napisy.wholeShop, ''));
+        kategorie.forEach(function (k) {
+            if (wybrane.indexOf(k.id) === -1) {
+                select.appendChild(new Option(k.name, k.id));
+            }
+        });
+
+        select.addEventListener('change', function () {
+            if (!select.value) {
+                return;
+            }
+
+            wybrane.push(parseInt(select.value, 10));
+            pojemnik.dataset.wybrane = JSON.stringify(wybrane);
+            odswiezSekcje(kafel.closest('[data-sekcja]'));
+        });
+
+        wrap.appendChild(select);
+        pojemnik.appendChild(wrap);
     }
 
     /** Chipy wybranych wartości i lista pozostałych, jak przy kategoriach. */
@@ -815,7 +873,7 @@
             pole_.appendChild(document.createTextNode(' · ' + napisy.priceFrom + ' ' + wynik.price));
         }
 
-        var maDzial = (parseInt(pole(kafel, 'w-category').value, 10) || 0) > 0;
+        var maDzial = wyborKafla(kafel).categories.length > 0;
 
         kafel.querySelector('[data-wynik-opis]').textContent = maDzial
             ? napisy.resultHint.replace('%category%', wynik.category)
@@ -833,7 +891,8 @@
             var alert = document.createElement('div');
 
             alert.className = 'qc-alert qc-alert-warning';
-            alert.textContent = (brak.type === 'manufacturer' ? napisy.missingBrand : napisy.missingFeature)
+            alert.textContent = (brak.type === 'manufacturer' ? napisy.missingBrand
+                : (brak.type === 'category' ? napisy.missingCategories : napisy.missingFeature))
                 .replace('%feature%', brak.name)
                 .replace('%category%', wynik.category);
             braki.appendChild(alert);
@@ -920,9 +979,9 @@
         var wynik = kafel._wynik;
         var czesci = [];
 
-        if (wybrany.category) {
-            czesci.push(wybranyNapis(pole(kafel, 'w-category')).replace(/^(-\s)+/, ''));
-        }
+        wybrany.categories.forEach(function (id) {
+            czesci.push(nazwaKategorii(id).replace(/^(-\s)+/, ''));
+        });
 
         if (wybrany.manufacturer) {
             czesci.push(nazwaZListy(wybor.marki, wybrany.manufacturer));
@@ -1005,7 +1064,7 @@
         });
 
         return {
-            category: wybrany.category,
+            categories: wybrany.categories,
             manufacturer: wybrany.manufacturer,
             features: wybrany.features,
             title: napisyPola(pole(kafel, 'w-title')),

@@ -4528,6 +4528,20 @@
         <source>The photo could not be saved.</source>
         <target>Nie udało się zapisać zdjęcia.</target>
       </trans-unit>
+
+      <!-- Strona główna: kafle wyboru, kilka działów -->
+      <trans-unit id="quince.home.choice2.0">
+        <source>add a department</source>
+        <target>dodaj dział</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice2.1">
+        <source>With its subcategories. Without a department: all products of the shop. Several departments: the tile leads to the department that holds them all, with the departments ticked in its filters.</source>
+        <target>Razem z poddziałami. Bez działu: wszystkie produkty sklepu. Kilka działów: kafel prowadzi do działu, który je wszystkie obejmuje, z zaznaczonymi działami w filtrach.</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice2.2">
+        <source>The department %category% has no „Categories” filter. The list will open, but without the departments ticked. Add the „Categories” filter to the filter template of this department in the faceted search module.</source>
+        <target>Dział %category% nie ma filtra „Kategorie”. Lista otworzy się, ale bez zaznaczonych działów. Dodaj filtr „Kategorie” do szablonu filtrów tego działu w module wyszukiwania fasetowego.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
