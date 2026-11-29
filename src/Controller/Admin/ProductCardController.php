@@ -47,6 +47,7 @@ class ProductCardController extends QuinceController
             'variants' => $this->settings->variants(),
             'catalogue' => $this->settings->catalogue(),
             'badgeKinds' => $this->settings->badgeKinds(),
+            'hoverEffects' => $this->settings->hoverEffects(),
             'values' => $ustawienia,
             'layoutTitle' => 'Product card',
             'quinceRoute' => 'quince_card',

@@ -160,6 +160,19 @@ final class ProductCardSettings
     ];
 
     /**
+     * Efekt pod kursorem, tylko dla kafla. „Obramowanie” to kreska w barwie
+     * marki (tak było zawsze). „Ciemna treść” dokłada część z tekstem na
+     * atramencie z białymi napisami, jak kafle wyboru na stronie głównej;
+     * zdjęcie i przycisk zakupu zostają bez zmian. Wiersz ma tylko kreskę.
+     *
+     * @var array<string,string>
+     */
+    private const HOVER_EFFECTS = [
+        'border' => 'Outline',
+        'ink' => 'Dark content',
+    ];
+
+    /**
      * Elementy obecne w obu rodzajach zajawki. Ten sam znacznik służy kaflowi
      * i rzędowi, a widok przełącza się bez przeładowania strony, więc
      * wyłączenie w jednym rodzaju robi klasa na karcie, nie szablon.
@@ -215,6 +228,12 @@ final class ProductCardSettings
     public function badgeKinds(): array
     {
         return self::BADGE_KINDS;
+    }
+
+    /** @return array<string,string> */
+    public function hoverEffects(): array
+    {
+        return self::HOVER_EFFECTS;
     }
 
     /** Czy element występuje w tym rodzaju zajawki. */
@@ -273,6 +292,11 @@ final class ProductCardSettings
             $wynik['badge_kinds'][$rodzaj] = (bool) ($rodzaje[$rodzaj] ?? true);
         }
 
+        if ($variant === self::TILE) {
+            $efekt = (string) ($zapisane['hover'] ?? 'border');
+            $wynik['hover'] = isset(self::HOVER_EFFECTS[$efekt]) ? $efekt : 'border';
+        }
+
         return $wynik;
     }
 
@@ -306,6 +330,10 @@ final class ProductCardSettings
                 if (array_key_exists($id, $zestaw) && !$zestaw[$id]) {
                     $klasy[] = 'q-pcard--' . $variant . '-no-' . $id;
                 }
+            }
+
+            if (($zestaw['hover'] ?? 'border') !== 'border') {
+                $klasy[] = 'q-pcard--' . $variant . '-hover-' . $zestaw['hover'];
             }
 
             $wynik[$variant] = $zestaw;
@@ -353,6 +381,11 @@ final class ProductCardSettings
 
             foreach (array_keys(self::BADGE_KINDS) as $rodzaj) {
                 $czyste['badge_kinds'][$rodzaj] = !empty($rodzaje[$rodzaj]);
+            }
+
+            if ($variant === self::TILE) {
+                $efekt = (string) ($wyslane['hover'] ?? 'border');
+                $czyste['hover'] = isset(self::HOVER_EFFECTS[$efekt]) ? $efekt : 'border';
             }
 
             ConfigStore::set(self::PREFIX . strtoupper($variant), (string) json_encode($czyste), true);

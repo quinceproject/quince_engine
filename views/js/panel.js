@@ -307,3 +307,30 @@
         }
     });
 })();
+
+/**
+ * Koło zębate wyglądu na ekranach bez układania, np. Karta produktu.
+ *
+ * Panel wyglądu leży w nagłówku karty obok koła. Ekrany z przeciąganiem
+ * obsługuje arrangement.js, więc tu je pomijamy, jak przy szczegółach.
+ */
+(function () {
+    'use strict';
+
+    document.addEventListener('click', function (event) {
+        var button = event.target.closest('.qc-zebatka');
+
+        if (!button || button.closest('[data-quince-uklad]')) {
+            return;
+        }
+
+        var head = button.closest('.qc-karta-glowa');
+        var panel = head && head.querySelector('.qc-wyglad');
+
+        if (panel) {
+            panel.hidden = !panel.hidden;
+            button.classList.toggle('is-active', !panel.hidden);
+            button.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+        }
+    });
+})();

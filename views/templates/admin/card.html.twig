@@ -28,6 +28,29 @@
                 <div class="qc-karta-glowa">
                     <span class="qc-karta-nazwa">{{ opis.label|trans }}</span>
                     <span class="qc-licznik">{{ opis.note|trans }}</span>
+
+                    {# Wygląd kafla spod koła zębatego, ten sam wzór co wygląd
+                       stref na listingu i stronie produktu. Wiersz go nie ma. #}
+                    {% if values[variant].hover is defined %}
+                        <button type="button" class="qc-zebatka" aria-expanded="false"
+                                title="{{ 'Appearance'|trans }}" aria-label="{{ 'Appearance'|trans }}">
+                            {{ icons.icon('settings', 15) }}
+                        </button>
+
+                        <div class="qc-wyglad" hidden>
+                            <div class="qc-wyglad-pole">
+                                <span class="qc-label">{{ 'Hover effect'|trans }}</span>
+                                <div class="qc-select-wrap">
+                                    <select class="qc-field-base qc-select qc-focusable" name="{{ variant }}[hover]">
+                                        {% for wartosc, etykieta in hoverEffects %}
+                                            <option value="{{ wartosc }}"{{ values[variant].hover == wartosc ? ' selected' }}>{{ etykieta|trans }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    {{ icons.icon('chevronDown', 14, 'qc-select-chevron') }}
+                                </div>
+                            </div>
+                        </div>
+                    {% endif %}
                 </div>
 
                 <div class="qc-karta-cialo">

@@ -4542,6 +4542,18 @@
         <source>The department %category% has no „Categories” filter. The list will open, but without the departments ticked. Add the „Categories” filter to the filter template of this department in the faceted search module.</source>
         <target>Dział %category% nie ma filtra „Kategorie”. Lista otworzy się, ale bez zaznaczonych działów. Dodaj filtr „Kategorie” do szablonu filtrów tego działu w module wyszukiwania fasetowego.</target>
       </trans-unit>
+      <trans-unit id="quince.card.hover.1">
+        <source>Hover effect</source>
+        <target>Efekt po najechaniu</target>
+      </trans-unit>
+      <trans-unit id="quince.card.hover.2">
+        <source>Outline</source>
+        <target>Obramowanie</target>
+      </trans-unit>
+      <trans-unit id="quince.card.hover.3">
+        <source>Dark content</source>
+        <target>Ciemna treść</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.26] - 2026-11-29
+
+### Added
+
+- **Product card, tile**: a cog next to "Tile" opens the hover effect: "Outline" (as before)
+  or "Dark content", where the text part turns ink with white text, as the choice tiles on
+  the home page. The photo and the buy button stay as they are. Needs the Quince theme
+  0.1.43. The row is unchanged.
+
 ## [0.10.25] - 2026-11-29
 
 ### Changed
