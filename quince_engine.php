@@ -38,7 +38,7 @@ class Quince_Engine extends Module
     {
         $this->name = 'quince_engine';
         $this->tab = 'front_office_features';
-        $this->version = '0.10.29';
+        $this->version = '0.10.30';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => '9.99.99'];
@@ -1229,14 +1229,15 @@ class Quince_Engine extends Module
      *
      * Nakładka na blockwishlist: jego tabele i model zostają, podmieniamy warstwę
      * widoczną, bo jego własny frontend jest aplikacją Vue, której nie da się
-     * czysto ostylować. Zgłaszamy się tylko wtedy, gdy on w sklepie jest: bez
-     * jego tabel nie ma gdzie zapisywać produktów.
+     * czysto ostylować. Zgłaszamy się tylko wtedy, gdy on w sklepie jest i jest
+     * włączony: bez jego tabel nie ma gdzie zapisywać produktów, a wyłączony
+     * nie obsłuży strony list, więc ikona w nagłówku prowadziłaby na 404.
      *
      * @return array<int,array<string,string>>
      */
     public function hookActionQuinceRegisterFeature(): array
     {
-        if (!Module::isInstalled('blockwishlist')) {
+        if (!Module::isInstalled('blockwishlist') || !Module::isEnabled('blockwishlist')) {
             return [];
         }
 
