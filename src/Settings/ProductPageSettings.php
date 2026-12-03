@@ -140,7 +140,7 @@ final class ProductPageSettings
             'fixed' => true,
             'options' => [
                 'counter' => true,   // licznik zdjęć 1 / 8 na kadrze
-                'thumbs' => true,    // pas miniatur pod kadrem, kropki na telefonie
+                'thumbs' => true,    // pas miniatur pod kadrem
                 'video' => true,     // film z plakatem wśród zdjęć
                 'video_first' => false, // film przed zdjęciami, nie za nimi
                 'zoom' => true,      // powiększenie na wierzchu po kliknięciu
@@ -516,7 +516,7 @@ final class ProductPageSettings
      */
     private const OPTION_LABELS = [
         'counter' => 'Photo counter (1 / 8)',
-        'thumbs' => 'Thumbnail strip, dots on a phone',
+        'thumbs' => 'Thumbnail strip',
         'video' => 'Video with a poster frame',
         'video_first' => 'Film first, before the photos',
         'zoom' => 'Zoom on click',

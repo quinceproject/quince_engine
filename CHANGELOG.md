@@ -4,6 +4,13 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.31] - 2026-12-03
+
+### Changed
+
+- **Product page, gallery**: the thumbnail option is called "Thumbnail strip". Phones no
+  longer show dots under the photo, so the old name described something that is gone.
+
 ## [0.10.30] - 2026-12-02
 
 ### Fixed
