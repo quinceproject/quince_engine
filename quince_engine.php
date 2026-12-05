@@ -38,7 +38,7 @@ class Quince_Engine extends Module
     {
         $this->name = 'quince_engine';
         $this->tab = 'front_office_features';
-        $this->version = '0.10.31';
+        $this->version = '0.10.32';
         $this->author = 'Quince Project';
         $this->need_instance = 0;
         $this->ps_versions_compliancy = ['min' => '9.0.0', 'max' => '9.99.99'];
@@ -915,6 +915,11 @@ class Quince_Engine extends Module
             // zamówienia): zawsze z naszych czterech tokenów, nigdy
             // z dowolnego koloru wpisanego w panelu przy statusie.
             'qstatustone' => [\Quince\Engine\Feature\OrderStatusTone::class, 'forState'],
+
+            // Sekcja „Najczęstsze pytania” w opisie kategorii jako akordeon.
+            // Opis nie przyjmie <details>, więc zamiana dzieje się przy
+            // wyświetlaniu.
+            'qfaq' => [\Quince\Engine\Catalog\DescriptionFaq::class, 'render'],
         ];
 
         $smarty = $this->context->smarty;

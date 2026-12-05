@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.32] - 2026-12-05
+
+### Added
+
+- **Category description, FAQ**: a "Frequently asked questions" section in a category
+  description (an `<h2>` heading followed by questions in `<h3>`) is shown as a collapsible
+  accordion, the same as the FAQ under a blog post. The answers stay in the page HTML.
+  Descriptions without such a section are shown unchanged. Needs Quince theme 0.1.66.
+
 ## [0.10.31] - 2026-12-03
 
 ### Changed
