@@ -28,6 +28,9 @@ screens and gives them shared services.
   shows the chosen main categories with icons, opens them in the chosen shape and
   depth, and takes links of the shop's own. The footer has company details, link
   columns, social links, a bottom bar with payment methods and a back to top button.
+- **Video links on the product.** A field in the product form for YouTube and Vimeo
+  addresses, per language, shown in the product gallery next to the photos. It is read
+  and written through the native product Admin API, see [API.md](API.md).
 - **Home page from sections.** The home page is a list of sections, each split into
   columns, each column with its own content. Sections are reordered by dragging.
 - **Product page, product card and product lists.** Each screen mirrors the page it
