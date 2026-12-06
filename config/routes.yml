@@ -69,18 +69,23 @@ quince_modules:
     _legacy_link: 'AdminQuince'
 
 # Instalacja albo aktualizacja modułu lub motywu z listy wydań Quince.
+# GET tylko przenosi na listę (powrót po zalogowaniu po wygaśnięciu sesji),
+# jak przy `quince_modules_refresh`.
 quince_modules_install:
   path: quince/modules/install
-  methods: [POST]
+  methods: [GET, POST]
   defaults:
     _controller: Quince\Engine\Controller\Admin\ModulesController::installAction
     _legacy_controller: 'AdminQuinceEngine'
     _legacy_link: 'AdminQuince'
 
 # Pobranie listy wydań od nowa, z pominięciem dobowego cache.
+# GET tylko przenosi na listę: przeglądarka wraca pod ten adres zwykłym GET
+# po ponownym zalogowaniu (wygasła sesja), z historii albo przy przywracaniu
+# karty, a sama trasa z [POST] dawała wtedy błąd 405.
 quince_modules_refresh:
   path: quince/modules/refresh
-  methods: [POST]
+  methods: [GET, POST]
   defaults:
     _controller: Quince\Engine\Controller\Admin\ModulesController::refreshAction
     _legacy_controller: 'AdminQuinceEngine'

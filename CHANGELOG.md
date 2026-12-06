@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.33] - 2026-12-06
+
+### Fixed
+
+- **Quince modules screen**: after the back office session expired, logging in again
+  brought the browser back to the refresh or install address with a plain GET and showed
+  a "405 Method Not Allowed" error page. Such a visit now opens the module list without
+  refreshing or installing anything.
+
 ## [0.10.32] - 2026-12-05
 
 ### Added

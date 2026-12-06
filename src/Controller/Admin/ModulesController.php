@@ -61,6 +61,12 @@ class ModulesController extends QuinceController
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to change this.')]
     public function installAction(Request $request): RedirectResponse
     {
+        // Wejście GET (powrót po zalogowaniu po wygaśnięciu sesji) niczego
+        // nie instaluje, tylko pokazuje listę.
+        if (!$request->isMethod('POST')) {
+            return $this->redirectToRoute('quince_modules');
+        }
+
         if (!$this->isCsrfTokenValid('quince_modules_install', $request->request->get('_csrf_token'))) {
             $this->addFlash('error', $this->trans('Invalid security token, please try again.', 'Modules.Quinceengine.Admin'));
 
@@ -102,6 +108,13 @@ class ModulesController extends QuinceController
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to change this.')]
     public function refreshAction(Request $request): RedirectResponse
     {
+        // Wejście GET (powrót po zalogowaniu, historia przeglądarki) niczego
+        // nie odświeża, tylko pokazuje listę. Odświeżenie zostaje za POST
+        // z tokenem formularza.
+        if (!$request->isMethod('POST')) {
+            return $this->redirectToRoute('quince_modules');
+        }
+
         if (!$this->isCsrfTokenValid('quince_modules_refresh', $request->request->get('_csrf_token'))) {
             $this->addFlash('error', $this->trans('Invalid security token, please try again.', 'Modules.Quinceengine.Admin'));
 
