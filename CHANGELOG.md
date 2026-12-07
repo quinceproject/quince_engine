@@ -4,6 +4,17 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.34] - 2026-12-07
+
+### Fixed
+
+- **Main menu, "Categories in the menu"**: the categories can be dragged into order, as
+  the card says. Before, the rows had no handle and the order could not be changed.
+- **Main menu, nothing chosen yet**: the switches of all categories show as on, because
+  with no choice saved the menu shows the whole catalogue. Before, all switches showed
+  off while the menu showed every category. Switching one off and saving keeps the rest
+  as the chosen list.
+
 ## [0.10.33] - 2026-12-06
 
 ### Fixed

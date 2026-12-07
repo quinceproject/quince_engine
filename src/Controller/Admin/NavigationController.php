@@ -141,7 +141,12 @@ class NavigationController extends QuinceController
             $uzyte[$id] = true;
         }
 
-        // Reszta katalogu, niezaznaczona.
+        // Pusty wybór znaczy w sklepie „cały katalog”, więc panel pokazuje
+        // wtedy wszystkie kategorie włączone, tak jak widać je w menu.
+        // Wyłączenie jednej i zapis utrwala resztę jako jawną listę.
+        $wszystkie = $this->settings->categories() === [];
+
+        // Reszta katalogu, niezaznaczona (albo cała włączona, gdy wyboru brak).
         foreach ($nazwy as $id => $nazwa) {
             if (isset($uzyte[$id])) {
                 continue;
@@ -152,7 +157,7 @@ class NavigationController extends QuinceController
                 'name' => $nazwa,
                 'icon' => '',
                 'svg' => '',
-                'visible' => false,
+                'visible' => $wszystkie,
             ];
         }
 

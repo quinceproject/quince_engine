@@ -208,10 +208,12 @@
 
                Kolejność zapisuje się sama: PHP buduje tablicę w kolejności, w jakiej
                pola przychodzą w żądaniu, a ta idzie za układem elementów na stronie. #}
-            <div class="qc-repeater">
+            <div class="qc-repeater" x-sort>
                 {% for category in categories %}
-                    <div class="qc-rep-row">
+                    <div class="qc-rep-row" x-sort:item="'{{ category.id }}'">
                         <div class="qc-rep-row-head">
+                            <span class="qc-rep-handle" x-sort:handle title="{{ 'Drag to reorder'|trans }}">{{ icons.icon('drag', 14) }}</span>
+
                             <input type="hidden" name="category[{{ loop.index0 }}][id]" value="{{ category.id }}">
 
                             <span class="qc-rep-name">{{ category.name }}</span>
