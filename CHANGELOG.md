@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.35] - 2026-12-08
+
+### Added
+
+- **Main menu, own links**: each link has an "Open in a new tab" switch, for links that
+  lead to another website. Off by default, so saved links keep opening in the same tab.
+  The shop shows it with Quince theme 0.1.72.
+
 ## [0.10.34] - 2026-12-07
 
 ### Fixed

@@ -1888,6 +1888,14 @@
         <source>Highlighted</source>
         <target>Wyróżniony</target>
       </trans-unit>
+      <trans-unit id="quince.nav.tab">
+        <source>Tab</source>
+        <target>Karta</target>
+      </trans-unit>
+      <trans-unit id="quince.nav.new_tab">
+        <source>Open in a new tab</source>
+        <target>Otwieraj w nowej karcie</target>
+      </trans-unit>
       <trans-unit id="quince.nav.no_links">
         <source>No links yet. The bar will show categories only.</source>
         <target>Brak odnośników. Pasek pokaże same kategorie.</target>

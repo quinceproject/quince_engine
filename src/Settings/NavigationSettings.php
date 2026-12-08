@@ -268,7 +268,7 @@ final class NavigationSettings
      * Starszy zapis ma jeden adres (`url`); traktujemy go jako adres języka
      * domyślnego, a translateArray() podaje go też pozostałym językom.
      *
-     * @return array<int,array{labels:array<int,string>,urls:array<int,string>,icon:string,style:string}>
+     * @return array<int,array{labels:array<int,string>,urls:array<int,string>,icon:string,style:string,newTab:bool}>
      */
     public function links(): array
     {
@@ -294,6 +294,8 @@ final class NavigationSettings
                 'urls' => $urls,
                 'icon' => (string) ($link['icon'] ?? ''),
                 'style' => in_array($style, self::LINK_STYLES, true) ? $style : 'normal',
+                // Starszy zapis nie ma tego pola: wtedy odnośnik otwiera się w tej samej karcie.
+                'newTab' => !empty($link['newTab']),
             ];
         }
 
@@ -304,7 +306,7 @@ final class NavigationSettings
      * Odnośniki gotowe dla sklepu: nazwa rozwiązana dla języka, ikona jako SVG.
      * Odnośnik bez nazwy albo bez adresu wypada.
      *
-     * @return array<int,array{label:string,url:string,icon:string,style:string}>
+     * @return array<int,array{label:string,url:string,icon:string,style:string,newTab:bool}>
      */
     public function linksFor(int $idLang): array
     {
@@ -323,6 +325,7 @@ final class NavigationSettings
                 'url' => $url,
                 'icon' => IconLibrary::svg($link['icon']),
                 'style' => $link['style'],
+                'newTab' => $link['newTab'],
             ];
         }
 
@@ -484,6 +487,7 @@ final class NavigationSettings
                 'urls' => $urls,
                 'icon' => (string) ($row['icon'] ?? ''),
                 'style' => in_array($style, self::LINK_STYLES, true) ? $style : 'normal',
+                'newTab' => !empty($row['newTab']),
             ];
         }
 

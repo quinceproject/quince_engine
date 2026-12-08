@@ -358,6 +358,19 @@
                                         "'link[' + index + '][icon]'", 'link.icon', 'link.iconSvg'
                                     ) }}
                                 </div>
+
+                                {# Odnośnik do innej witryny zwykle otwiera się w nowej karcie,
+                                   żeby klient nie tracił sklepu. Pole ukryte niesie wartość,
+                                   bo nazwa zawiera numer wiersza i zmienia się przy przeciąganiu. #}
+                                <div class="qc-field">
+                                    <label class="qc-label">{{ 'Tab'|trans }}</label>
+                                    <label class="qc-toggle">
+                                        <input type="hidden" :name="'link[' + index + '][newTab]'" :value="link.newTab ? 1 : 0">
+                                        <input type="checkbox" x-model="link.newTab">
+                                        <span class="qc-toggle-track"></span>
+                                        <span class="qc-toggle-text">{{ 'Open in a new tab'|trans }}</span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -394,6 +407,7 @@ function quinceNav() {
         iconSvg: link.iconSvg || '',
         iconOpen: false,
         style: link.style || 'normal',
+        newTab: !!link.newTab,
         open: false,
         lang: LANGUAGES[0].id,
         langOpen: false,
