@@ -45,6 +45,8 @@ final class GuardedEndpoint
         'quince_review',
         'register',
         'checkout',
+        'login',
+        'password',
     ];
 
     /**
@@ -74,8 +76,33 @@ final class GuardedEndpoint
             return null;
         }
 
-        if (strtolower(get_class($controller)) === 'productcommentspostcommentmodulefrontcontroller') {
-            return 'quince_review';
+        switch (strtolower(get_class($controller))) {
+            case 'productcommentspostcommentmodulefrontcontroller':
+                return 'quince_review';
+
+            case 'ps_emailsubscriptionsubscriptionmodulefrontcontroller':
+                // Ten kontroler zapisuje (albo wypisuje) adres także bez przycisku,
+                // gdy żądanie ma `ajax` (rdzeń patrzy na samą obecność pola, więc
+                // `ajax=0` też się liczy). Motyw z niego nie korzysta, ale adres stoi
+                // w zmiennych JS każdej strony, więc to najprostsza droga dla bota.
+                return Tools::isSubmit('submitNewsletter') || Tools::isSubmit('ajax') ? 'newsletter' : self::SKIP;
+
+            case 'ps_emailalertsactionsmodulefrontcontroller':
+                // Tylko zapis na powiadomienie. Sprawdzenie i usunięcie powiadomienia
+                // nie wysyłają maili i nie mają pól strażnika.
+                return Tools::getValue('process') === 'add' ? 'notify' : null;
+        }
+
+        // Formularz newslettera wysyła się na bieżącą stronę i obsługuje go widżet
+        // modułu, więc może przyjść do każdego kontrolera.
+        if (Tools::isSubmit('submitNewsletter')) {
+            return 'newsletter';
+        }
+
+        // Tylko strona kontaktu: ten sam przycisk `submitMessage` ma formularz
+        // wiadomości w szczegółach zamówienia, który pól strażnika nie ma.
+        if ($controller instanceof \ContactControllerCore && Tools::isSubmit('submitMessage')) {
+            return 'contact';
         }
 
         if ($controller instanceof \RegistrationControllerCore && Tools::isSubmit('submitCreate')) {
@@ -84,6 +111,18 @@ final class GuardedEndpoint
 
         if ($controller instanceof \OrderControllerCore && Tools::isSubmit('submitCreate')) {
             return 'checkout';
+        }
+
+        // Logowanie na stronie logowania i w kasie (szuflada „Zaloguj się”).
+        if (($controller instanceof \AuthControllerCore || $controller instanceof \OrderControllerCore)
+            && Tools::isSubmit('submitLogin')) {
+            return 'login';
+        }
+
+        // Prośba o link do zmiany hasła. Drugi krok (nowe hasło) ma jednorazowy
+        // znacznik z maila i pola strażnika nie potrzebuje.
+        if ($controller instanceof \PasswordControllerCore && Tools::isSubmit('email')) {
+            return 'password';
         }
 
         return null;

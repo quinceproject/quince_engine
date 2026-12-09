@@ -4,6 +4,22 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.36] - 2026-12-09
+
+### Security
+
+- **Form guard**: the newsletter, "Notify me when available" and contact forms of the
+  Quince theme accept a submission only with the guard fields, like the register and
+  checkout forms. Before, a request without them skipped the guard, the repeat limit and
+  reCAPTCHA. This covers the newsletter module's own `subscription` address too, which
+  takes a subscription or unsubscription without any button. The order detail message
+  form, which uses the same button name as the contact form, is not affected.
+- **Form guard, sign in and password reset**: the sign in form (login page and the
+  checkout drawer) and the "Forgot your password?" form go through the guard: repeat
+  limit and reCAPTCHA. PrestaShop itself has no limit on sign in attempts.
+  **Requires the Quince theme version that adds the guard fields to these forms.** With
+  an older theme, signing in is rejected, so update the theme first.
+
 ## [0.10.35] - 2026-12-08
 
 ### Added
