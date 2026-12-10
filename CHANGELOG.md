@@ -4,6 +4,18 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.37] - 2026-12-10
+
+### Added
+
+- **Translations in nine languages**: French, Spanish, Italian, German, Czech, Portuguese
+  (Portugal), Ukrainian, Lithuanian and Slovak, in `translations/<locale>/`.
+
+### Fixed
+
+- **Listing screen**: the hint about promotion slots had Polish as its source text, so the
+  panel in English and every other language showed it in Polish.
+
 ## [0.10.36] - 2026-12-09
 
 ### Security

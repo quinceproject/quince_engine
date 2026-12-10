@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="lt-LT" datatype="plaintext" original="translations">
+    <body>
+
+      <trans-unit id="quince.formularz.odrzucony">
+        <source>We could not accept this form. Please reload the page and try again.</source>
+        <target>Nepavyko priimti šios formos. Perkraukite puslapį ir bandykite dar kartą.</target>
+      </trans-unit>
+
+      <!-- Zakup na firmę: przycisk „Pobierz dane” w polu NIP. -->
+      <trans-unit id="quince.checkout.pobierz">
+        <source>Fetch details</source>
+        <target>Gauti duomenis</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pobieram">
+        <source>Fetching…</source>
+        <target>Gaunama…</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.blad">
+        <source>We could not reach the register. Fill the details in by hand.</source>
+        <target>Nepavyko susisiekti su registru. Įveskite duomenis ranka.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.cyfra">
+        <source>This VAT number has a wrong check digit. Look for a typo.</source>
+        <target>Šio PVM mokėtojo kodo kontrolinis skaitmuo neteisingas. Patikrinkite, ar nėra rašybos klaidos.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pelny">
+        <source>Enter the full VAT number.</source>
+        <target>Įveskite visą PVM mokėtojo kodą.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.rejestr">
+        <source>The register did not answer. Fill the company details in by hand.</source>
+        <target>Registras neatsakė. Įmonės duomenis įveskite ranka.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.brak">
+        <source>We could not find this number. Fill the company details in by hand.</source>
+        <target>Šio kodo rasti nepavyko. Įmonės duomenis įveskite ranka.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.zbytczesto">
+        <source>Too many lookups in a short time. Fill the company details in by hand or try again in a few minutes.</source>
+        <target>Per daug užklausų per trumpą laiką. Įmonės duomenis įveskite ranka arba bandykite dar kartą po kelių minučių.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.znaleziony">
+        <source>Company name and registered address taken from VIES. Check them.</source>
+        <target>Įmonės pavadinimas ir registracijos adresas paimti iš VIES. Patikrinkite juos.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.niepoprawny">
+        <source>This VAT number is not correct. Check it for a typo.</source>
+        <target>Šis PVM mokėtojo kodas neteisingas. Patikrinkite, ar nėra rašybos klaidos.</target>
+      </trans-unit>
+
+      <!-- Strona główna: sekcje -->
+      <trans-unit id="quince.home.shop.see_section">
+        <source>See section</source>
+        <target>Žiūrėti skyrių</target>
+      </trans-unit>
+      <trans-unit id="quince.home.shop.see_all">
+        <source>See all</source>
+        <target>Žiūrėti viską</target>
+      </trans-unit>
+
+      <!-- Domyślne korzyści z konta obok formularza logowania i rejestracji. -->
+      <trans-unit id="quince.auth.order_tracking">
+        <source>Order tracking</source>
+        <target>Užsakymų sekimas</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.order_tracking.text">
+        <source>Track the status of your orders and your purchase history in one place.</source>
+        <target>Sekite savo užsakymų būseną ir pirkimų istoriją vienoje vietoje.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster">
+        <source>Faster checkout</source>
+        <target>Greitesnis atsiskaitymas</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster.text">
+        <source>Saved addresses and details: buy in a few clicks without typing everything again.</source>
+        <target>Išsaugoti adresai ir duomenys: pirkite keliais paspaudimais, neįvesdami visko iš naujo.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist">
+        <source>Wishlist</source>
+        <target>Norų sąrašas</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist.text">
+        <source>Save products to compare and buy them later, when you are ready.</source>
+        <target>Išsaugokite prekes, kad galėtumėte palyginti ir nusipirkti vėliau, kai būsite pasiruošę.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts">
+        <source>Discounts and offers</source>
+        <target>Nuolaidos ir pasiūlymai</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts.text">
+        <source>Get exclusive discount codes and promotion alerts.</source>
+        <target>Gaukite išskirtinius nuolaidų kodus ir pranešimus apie akcijas.</target>
+      </trans-unit>
+
+      <!-- Strona główna: kafle wyboru -->
+      <trans-unit id="quince.home.choice.0">
+        <source>from</source>
+        <target>nuo</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.1">
+        <source>product|products|products</source>
+        <target>prekė|prekės|prekių</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="it-IT" datatype="plaintext" original="translations">
+    <body>
+
+      <trans-unit id="quince.formularz.odrzucony">
+        <source>We could not accept this form. Please reload the page and try again.</source>
+        <target>Non è stato possibile accettare questo modulo. Ricarica la pagina e riprova.</target>
+      </trans-unit>
+
+      <!-- Zakup na firmę: przycisk „Pobierz dane” w polu NIP. -->
+      <trans-unit id="quince.checkout.pobierz">
+        <source>Fetch details</source>
+        <target>Recupera dati</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pobieram">
+        <source>Fetching…</source>
+        <target>Recupero in corso…</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.blad">
+        <source>We could not reach the register. Fill the details in by hand.</source>
+        <target>Non è stato possibile raggiungere il registro. Inserisci i dati a mano.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.cyfra">
+        <source>This VAT number has a wrong check digit. Look for a typo.</source>
+        <target>Questa partita IVA ha una cifra di controllo errata. Verifica che non ci siano errori di battitura.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pelny">
+        <source>Enter the full VAT number.</source>
+        <target>Inserisci la partita IVA completa.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.rejestr">
+        <source>The register did not answer. Fill the company details in by hand.</source>
+        <target>Il registro non ha risposto. Inserisci i dati aziendali a mano.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.brak">
+        <source>We could not find this number. Fill the company details in by hand.</source>
+        <target>Non abbiamo trovato questo numero. Inserisci i dati aziendali a mano.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.zbytczesto">
+        <source>Too many lookups in a short time. Fill the company details in by hand or try again in a few minutes.</source>
+        <target>Troppe ricerche in poco tempo. Inserisci i dati aziendali a mano o riprova tra qualche minuto.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.znaleziony">
+        <source>Company name and registered address taken from VIES. Check them.</source>
+        <target>Ragione sociale e sede legale recuperate da VIES. Verificale.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.niepoprawny">
+        <source>This VAT number is not correct. Check it for a typo.</source>
+        <target>Questa partita IVA non è corretta. Verifica che non ci siano errori di battitura.</target>
+      </trans-unit>
+
+      <!-- Strona główna: sekcje -->
+      <trans-unit id="quince.home.shop.see_section">
+        <source>See section</source>
+        <target>Vedi il reparto</target>
+      </trans-unit>
+      <trans-unit id="quince.home.shop.see_all">
+        <source>See all</source>
+        <target>Vedi tutti</target>
+      </trans-unit>
+
+      <!-- Domyślne korzyści z konta obok formularza logowania i rejestracji. -->
+      <trans-unit id="quince.auth.order_tracking">
+        <source>Order tracking</source>
+        <target>Tracciamento degli ordini</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.order_tracking.text">
+        <source>Track the status of your orders and your purchase history in one place.</source>
+        <target>Segui lo stato dei tuoi ordini e lo storico degli acquisti in un unico posto.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster">
+        <source>Faster checkout</source>
+        <target>Checkout più veloce</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster.text">
+        <source>Saved addresses and details: buy in a few clicks without typing everything again.</source>
+        <target>Indirizzi e dati salvati: acquista in pochi clic senza dover inserire tutto di nuovo.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist">
+        <source>Wishlist</source>
+        <target>Lista dei desideri</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist.text">
+        <source>Save products to compare and buy them later, when you are ready.</source>
+        <target>Salva i prodotti per confrontarli e acquistarli più tardi, quando sei pronto.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts">
+        <source>Discounts and offers</source>
+        <target>Sconti e offerte</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts.text">
+        <source>Get exclusive discount codes and promotion alerts.</source>
+        <target>Ricevi codici sconto esclusivi e avvisi sulle promozioni.</target>
+      </trans-unit>
+
+      <!-- Strona główna: kafle wyboru -->
+      <trans-unit id="quince.home.choice.0">
+        <source>from</source>
+        <target>da</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.1">
+        <source>product|products|products</source>
+        <target>prodotto|prodotti|prodotti</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

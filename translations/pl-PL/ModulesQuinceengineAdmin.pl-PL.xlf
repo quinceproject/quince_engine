@@ -2835,7 +2835,7 @@
         <target>Miejsca promocyjne w siatce</target>
       </trans-unit>
       <trans-unit id="quince.listing.slots_note">
-        <source>Wskaz, po której zajawce ma stanąć: zero znaczy przed pierwszą, dwa po drugiej. Miejsce, w którym moduł nic nie wyświetli, nie zostawia pustki.</source>
+        <source>Choose the teaser it goes after: zero means before the first one, two means after the second. A slot where the module shows nothing leaves no gap.</source>
         <target>Wskaż, po której zajawce ma stanąć: zero znaczy przed pierwszą, dwa po drugiej. Miejsce, w którym moduł nic nie wyświetli, nie zostawia pustki.</target>
       </trans-unit>
       <trans-unit id="quince.listing.slot_after_row">

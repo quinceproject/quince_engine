@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="sk-SK" datatype="plaintext" original="translations">
+    <body>
+
+      <trans-unit id="quince.formularz.odrzucony">
+        <source>We could not accept this form. Please reload the page and try again.</source>
+        <target>Tento formulár sme nemohli prijať. Obnovte stránku a skúste to znova.</target>
+      </trans-unit>
+
+      <!-- Zakup na firmę: przycisk „Pobierz dane” w polu NIP. -->
+      <trans-unit id="quince.checkout.pobierz">
+        <source>Fetch details</source>
+        <target>Načítať údaje</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pobieram">
+        <source>Fetching…</source>
+        <target>Načítava sa…</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.blad">
+        <source>We could not reach the register. Fill the details in by hand.</source>
+        <target>Nepodarilo sa spojiť s registrom. Vyplňte údaje ručne.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.cyfra">
+        <source>This VAT number has a wrong check digit. Look for a typo.</source>
+        <target>Toto IČ DPH má nesprávnu kontrolnú číslicu. Skontrolujte, či v ňom nie je preklep.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pelny">
+        <source>Enter the full VAT number.</source>
+        <target>Zadajte celé IČ DPH.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.rejestr">
+        <source>The register did not answer. Fill the company details in by hand.</source>
+        <target>Register neodpovedal. Vyplňte údaje firmy ručne.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.brak">
+        <source>We could not find this number. Fill the company details in by hand.</source>
+        <target>Toto číslo sme nenašli. Vyplňte údaje firmy ručne.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.zbytczesto">
+        <source>Too many lookups in a short time. Fill the company details in by hand or try again in a few minutes.</source>
+        <target>Príliš veľa vyhľadávaní v krátkom čase. Vyplňte údaje firmy ručne alebo to skúste znova o niekoľko minút.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.znaleziony">
+        <source>Company name and registered address taken from VIES. Check them.</source>
+        <target>Názov firmy a adresa sídla boli prevzaté z VIES. Skontrolujte ich.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.niepoprawny">
+        <source>This VAT number is not correct. Check it for a typo.</source>
+        <target>Toto IČ DPH nie je správne. Skontrolujte, či v ňom nie je preklep.</target>
+      </trans-unit>
+
+      <!-- Strona główna: sekcje -->
+      <trans-unit id="quince.home.shop.see_section">
+        <source>See section</source>
+        <target>Zobraziť sekciu</target>
+      </trans-unit>
+      <trans-unit id="quince.home.shop.see_all">
+        <source>See all</source>
+        <target>Zobraziť všetko</target>
+      </trans-unit>
+
+      <!-- Domyślne korzyści z konta obok formularza logowania i rejestracji. -->
+      <trans-unit id="quince.auth.order_tracking">
+        <source>Order tracking</source>
+        <target>Sledovanie objednávok</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.order_tracking.text">
+        <source>Track the status of your orders and your purchase history in one place.</source>
+        <target>Sledujte stav svojich objednávok a históriu nákupov na jednom mieste.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster">
+        <source>Faster checkout</source>
+        <target>Rýchlejší nákup</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster.text">
+        <source>Saved addresses and details: buy in a few clicks without typing everything again.</source>
+        <target>Uložené adresy a údaje: nakúpte niekoľkými kliknutiami bez opätovného vypĺňania.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist">
+        <source>Wishlist</source>
+        <target>Zoznam želaní</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist.text">
+        <source>Save products to compare and buy them later, when you are ready.</source>
+        <target>Ukladajte si produkty na porovnanie a kúpte ich neskôr, keď budete pripravení.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts">
+        <source>Discounts and offers</source>
+        <target>Zľavy a ponuky</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts.text">
+        <source>Get exclusive discount codes and promotion alerts.</source>
+        <target>Získajte exkluzívne zľavové kódy a upozornenia na akcie.</target>
+      </trans-unit>
+
+      <!-- Strona główna: kafle wyboru -->
+      <trans-unit id="quince.home.choice.0">
+        <source>from</source>
+        <target>od</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.1">
+        <source>product|products|products</source>
+        <target>produkt|produkty|produktov</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
