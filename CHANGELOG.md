@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.40] - 2026-12-14
+
+### Changed
+
+- **"Update all" asks in the panel's own dialog** instead of the browser's confirm box. The dialog
+  is translated into every Quince language, opens with the focus on Cancel, and closes with Esc
+  or a click outside it. Without maintenance mode it shows the warning and a link to the
+  maintenance page.
+
 ## [0.10.39] - 2026-12-14
 
 ### Added

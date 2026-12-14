@@ -5092,6 +5092,30 @@
         <source>Product feeds for AI shopping assistants. Starts with ChatGPT.</source>
         <target>Produktové feedy pro nákupní asistenty s AI. Začíná se ChatGPT.</target>
       </trans-unit>
+      <!-- Okno potwierdzenia „Aktualizuj wszystkie” (modules.html.twig). -->
+      <trans-unit id="quince.modules.dialog_title">
+        <source>Update modules (%count%)?</source>
+        <target>Aktualizovat moduly (%count%)?</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.dialog_body">
+        <source>They are updated one after another. Keep this page open until the list finishes.</source>
+        <target>Aktualizují se postupně. Nechte tuto stránku otevřenou, dokud seznam neskončí.</target>
+      </trans-unit>
+      <!-- Ostrzeżenie o trybie serwisowym i przyciski okna. Brzmią jak w Module
+           Managerze PrestaShopa, ale są tutaj: paczki rdzenia nie mają ich we
+           wszystkich językach. -->
+      <trans-unit id="quince.modules.maintenance_advice">
+        <source>We strongly advise you to update the modules on maintenance mode to avoid any cache issues.</source>
+        <target>Důrazně doporučujeme aktualizovat moduly v režimu údržby, aby nevznikly problémy s mezipamětí.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.maintenance_link">
+        <source>Go to maintenance page</source>
+        <target>Přejít na stránku údržby</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_anyway">
+        <source>Update anyway</source>
+        <target>Přesto aktualizovat</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

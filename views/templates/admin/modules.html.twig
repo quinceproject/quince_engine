@@ -71,15 +71,16 @@
             <div>{{ 'The release list could not be downloaded, so installing and updating is not available right now.'|trans }}</div>
         </div>
     {% endif %}
-    {# To samo ostrzeżenie i te same słowa co w Module Managerze PrestaShopa
-       (teksty rdzenia, przetłumaczone w każdym języku sklepu): aktualizacja
-       najlepiej w trybie serwisowym. Tylko gdy jest co aktualizować. #}
+    {# To samo ostrzeżenie co w Module Managerze PrestaShopa: aktualizacja
+       najlepiej w trybie serwisowym. Tylko gdy jest co aktualizować. Tekst
+       w domenie silnika, nie rdzenia: paczki językowe PrestaShopa nie mają
+       go we wszystkich językach (np. de-DE bez „Update anyway”). #}
     {% if updateQueue is not empty and not maintenance %}
         <div class="qc-alert qc-alert-warning">
             {{ icons.icon('info', 18, 'qc-alert-icon') }}
             <div>
-                {{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans({}, 'Admin.Modules.Notification') }}
-                <a href="{{ maintenanceUrl }}">{{ 'Go to maintenance page'|trans({}, 'Admin.Actions') }}</a>
+                {{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans }}
+                <a href="{{ maintenanceUrl }}">{{ 'Go to maintenance page'|trans }}</a>
             </div>
         </div>
     {% endif %}
@@ -161,6 +162,38 @@
 </div>
 
 {% if updateQueue is not empty %}
+{# Okno potwierdzenia przed „Aktualizuj wszystkie”. Jak w Module Managerze
+   PrestaShopa: poza trybem serwisowym ostrzeżenie i przejście do strony
+   konserwacji, a przycisk mówi „Aktualizuj mimo to”. Wszystkie teksty
+   w domenie silnika, przetłumaczone w każdym języku Quince. #}
+<div class="qc-dialog-backdrop" data-quince-update-dialog hidden>
+    <div class="qc-dialog" role="dialog" aria-modal="true" aria-labelledby="quince-update-dialog-title">
+        <div class="qc-dialog-head">
+            <h3 class="qc-dialog-title" id="quince-update-dialog-title">{{ 'Update modules (%count%)?'|trans({'%count%': updateQueue|length}) }}</h3>
+        </div>
+        <div class="qc-dialog-body">
+            {{ 'They are updated one after another. Keep this page open until the list finishes.'|trans }}
+            {% if not maintenance %}
+                <div class="qc-alert qc-alert-warning">
+                    {{ icons.icon('info', 18, 'qc-alert-icon') }}
+                    <div>{{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans }}</div>
+                </div>
+            {% endif %}
+        </div>
+        <div class="qc-dialog-foot">
+            {# „Anuluj” z rdzenia (Admin.Actions): w domenie silnika „Cancel” to
+               „Poniechaj” z innych ekranów, a okno ma mówić jak PrestaShop. #}
+            <button type="button" class="qc-btn qc-btn-outline" data-quince-update-cancel>{{ 'Cancel'|trans({}, 'Admin.Actions') }}</button>
+            {% if not maintenance %}
+                <a class="qc-btn qc-btn-outline" href="{{ maintenanceUrl }}">{{ 'Go to maintenance page'|trans }}</a>
+                <button type="button" class="qc-btn qc-btn-primary" data-quince-update-go>{{ 'Update anyway'|trans }}</button>
+            {% else %}
+                <button type="button" class="qc-btn qc-btn-primary" data-quince-update-go>{{ 'Update'|trans }}</button>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
 {# „Aktualizuj wszystkie”: moduły po kolei, każdy osobnym żądaniem (limit czasu
    serwera), silnik na końcu (kolejność ustala kontroler). Błąd jednego modułu
    nie zatrzymuje kolejki. Po zakończeniu podsumowanie i odświeżenie listy na
@@ -173,10 +206,8 @@
     var queue = {{ updateQueue|json_encode|raw }};
     var url = {{ path('quince_modules_update_one')|json_encode|raw }};
     var token = {{ csrf_token('quince_modules_update_all')|json_encode|raw }};
-    var maintenance = {{ maintenance ? 'true' : 'false' }};
+    var dialog = document.querySelector('[data-quince-update-dialog]');
     var t = {
-        confirm: {{ 'Update %count% modules now? Each one is updated in turn; keep this page open until the list finishes.'|trans({'%count%': updateQueue|length})|json_encode|raw }},
-        advice: {{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans({}, 'Admin.Modules.Notification')|json_encode|raw }},
         updating: {{ 'Updating…'|trans|json_encode|raw }},
         waiting: {{ 'Waiting…'|trans|json_encode|raw }},
         failed: {{ 'Update failed.'|trans|json_encode|raw }},
@@ -192,10 +223,31 @@
         el.style.color = isError ? 'var(--danger, #b42318)' : '';
     }
 
+    function closeDialog() {
+        dialog.hidden = true;
+        document.removeEventListener('keydown', onKey);
+        btn.focus();
+    }
+
+    function onKey(event) {
+        if (event.key === 'Escape') { closeDialog(); }
+    }
+
+    // Przycisk tylko otwiera okno; kolejka rusza dopiero z „Aktualizuj”.
     btn.addEventListener('click', function () {
-        if (!window.confirm(maintenance ? t.confirm : t.confirm + '\n\n' + t.advice)) {
-            return;
-        }
+        dialog.hidden = false;
+        document.addEventListener('keydown', onKey);
+        dialog.querySelector('[data-quince-update-cancel]').focus();
+    });
+
+    dialog.querySelector('[data-quince-update-cancel]').addEventListener('click', closeDialog);
+    dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) { closeDialog(); }
+    });
+
+    dialog.querySelector('[data-quince-update-go]').addEventListener('click', function () {
+        dialog.hidden = true;
+        document.removeEventListener('keydown', onKey);
 
         // Żadnych równoległych instalacji: przyciski pojedynczej aktualizacji
         // też gasną, jak przy zwykłym kliknięciu „Aktualizuj”.

@@ -1666,6 +1666,64 @@
     padding-block: 14px;
 }
 
+/* Okno potwierdzenia panelu, zamiast `window.confirm()` przeglądarki.
+   Zatwierdzone na podglądzie widoki/panel-okno-aktualizacji.html. Przyciski
+   po prawej; przy otwarciu ognisko na „Anuluj”, żeby Enter niczego nie
+   uruchomił przypadkiem. */
+.qc-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(17, 17, 17, .45);
+}
+
+.qc-dialog-backdrop[hidden] {
+    display: none;
+}
+
+.qc-dialog {
+    width: 100%;
+    max-width: 520px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg, 12px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .18);
+}
+
+.qc-dialog-head {
+    padding: 18px 22px 0;
+}
+
+.qc-dialog-title {
+    margin: 0;
+    font-size: var(--text-lg, 18px);
+    font-weight: var(--weight-bold, 700);
+    color: var(--fg-1);
+}
+
+.qc-dialog-body {
+    padding: 10px 22px 4px;
+    font-size: var(--text-sm, 14px);
+    line-height: 1.5;
+    color: var(--fg-2);
+}
+
+.qc-dialog-body .qc-alert {
+    margin-top: 14px;
+}
+
+.qc-dialog-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 18px 22px 20px;
+}
+
 /* Pole wielolinijkowe.
 
    Paczka opisuje `qc-field-base` jako kontrolkę o stałej wysokości 36 px. To jest
