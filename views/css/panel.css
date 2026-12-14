@@ -1670,7 +1670,13 @@
    Zatwierdzone na podglądzie widoki/panel-okno-aktualizacji.html. Przyciski
    po prawej; przy otwarciu ognisko na „Anuluj”, żeby Enter niczego nie
    uruchomił przypadkiem. */
+/* Okno siedzi bezpośrednio w <body> (skrypt przenosi je tam przy starcie): wewnątrz
+   kontenera PS przyciemnienie nie obejmowało nagłówka i prawego brzegu. Poza .qc-root
+   trzeba więc samemu nadać font, kolor i box-sizing. */
 .qc-dialog-backdrop {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    color: var(--fg-1);
     position: fixed;
     inset: 0;
     z-index: 1100;
@@ -1683,6 +1689,16 @@
 
 .qc-dialog-backdrop[hidden] {
     display: none;
+}
+
+.qc-dialog-backdrop *,
+.qc-dialog-backdrop *::before,
+.qc-dialog-backdrop *::after {
+    box-sizing: border-box;
+}
+
+.qc-dialog-backdrop button {
+    font-family: inherit;
 }
 
 .qc-dialog {

@@ -207,6 +207,8 @@
     var url = {{ path('quince_modules_update_one')|json_encode|raw }};
     var token = {{ csrf_token('quince_modules_update_all')|json_encode|raw }};
     var dialog = document.querySelector('[data-quince-update-dialog]');
+    // Do <body>: w kontenerze PS przyciemnienie nie zakrywało nagłówka panelu.
+    document.body.appendChild(dialog);
     var t = {
         updating: {{ 'Updating…'|trans|json_encode|raw }},
         waiting: {{ 'Waiting…'|trans|json_encode|raw }},

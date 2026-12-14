@@ -4,6 +4,14 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.41] - 2026-12-14
+
+### Fixed
+
+- **The "Update all" dialog dims the whole panel.** The dimmed background used to stop short of
+  the panel header and the right edge of the window; the dialog now sits directly in the page
+  body.
+
 ## [0.10.40] - 2026-12-14
 
 ### Changed
