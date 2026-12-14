@@ -4,6 +4,15 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.42] - 2026-12-14
+
+### Fixed
+
+- **"Update all" shows its progress at the top.** While the queue runs, a line under the buttons
+  says which module is being updated, for example "Updating 3 of 14: Search". Before, the
+  progress showed only on the module cards further down the page, so nothing seemed to happen.
+  Translated into every Quince language.
+
 ## [0.10.41] - 2026-12-14
 
 ### Fixed

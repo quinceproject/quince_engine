@@ -5063,6 +5063,10 @@
         <source>Waiting…</source>
         <target>Очікує в черзі…</target>
       </trans-unit>
+      <trans-unit id="quince.modules.progress">
+        <source>Updating %current% of %total%: %module%</source>
+        <target>Оновлення %current% з %total%: %module%</target>
+      </trans-unit>
       <trans-unit id="quince.modules.update_failed">
         <source>Update failed.</source>
         <target>Не вдалося оновити.</target>

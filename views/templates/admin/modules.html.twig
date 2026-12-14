@@ -212,6 +212,7 @@
     var t = {
         updating: {{ 'Updating…'|trans|json_encode|raw }},
         waiting: {{ 'Waiting…'|trans|json_encode|raw }},
+        progress: {{ 'Updating %current% of %total%: %module%'|trans|json_encode|raw }},
         failed: {{ 'Update failed.'|trans|json_encode|raw }},
         summary: {{ 'Updates finished: %ok% updated, %failed% failed.'|trans|json_encode|raw }},
         reload: {{ 'Reload the list'|trans|json_encode|raw }}
@@ -257,12 +258,21 @@
         document.querySelectorAll('form[data-quince-install] button').forEach(function (b) { b.disabled = true; });
         queue.forEach(function (name) { note(name, t.waiting, false); });
 
+        // Postęp u góry, pod przyciskami: karty modułów w kolejce bywają
+        // daleko w dół strony i bez tej linii nie widać, że coś się dzieje.
+        var box = document.querySelector('[data-quince-update-summary]');
+        box.hidden = false;
+
+        function label(name) {
+            var el = document.querySelector('[data-quince-update-note="' + name + '"]');
+            var title = el && (el.parentElement.querySelector('.qc-card-title') || el.closest('.qc-card').querySelector('.qc-card-title'));
+            return title ? title.textContent.trim() : name;
+        }
+
         var ok = 0, failed = 0;
 
         function next(i) {
             if (i >= queue.length) {
-                var box = document.querySelector('[data-quince-update-summary]');
-                box.hidden = false;
                 box.innerHTML = '';
                 var p = document.createElement('div');
                 p.textContent = t.summary.replace('%ok%', ok).replace('%failed%', failed);
@@ -278,6 +288,7 @@
 
             var name = queue[i];
             note(name, t.updating, false);
+            box.textContent = t.progress.replace('%current%', i + 1).replace('%total%', queue.length).replace('%module%', label(name));
 
             var body = new URLSearchParams();
             body.append('_csrf_token', token);
