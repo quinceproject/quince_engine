@@ -41,6 +41,7 @@ final class ModuleCatalogue
      * @var array<string,array{0:string,1:string}>
      */
     private const OTHER_LABELS = [
+        'quince_aifeed' => ['AI Feed', 'Product feeds for AI shopping assistants. Starts with ChatGPT.'],
         'quince_api' => ['API', 'Admin API endpoints for PrestaShop data the native API does not expose.'],
         'quince_block' => ['Blocks', 'Content blocks with display rules, a schedule and A/B tests, shown in hooks of your own.'],
         'quince_cmp' => ['Consents and cookies', 'Consents, cookies and terms in one place.'],
@@ -59,6 +60,7 @@ final class ModuleCatalogue
      * @var array<string,string>
      */
     private const OTHER_ICONS = [
+        'quince_aifeed' => 'upload',
         'quince_api' => 'plug',
         'quince_block' => 'blocks',
         'quince_cmp' => 'cookie',

@@ -5037,6 +5037,61 @@
         <source>This archive is not the "%package%" package.</source>
         <target>Šis archyvas nėra paketas „%package%“.</target>
       </trans-unit>
+
+      <!-- Ekran „Moduły Quince”: włączenie modułu i aktualizacja wszystkich naraz. -->
+      <trans-unit id="quince.modules.switched_on">
+        <source>Switched on</source>
+        <target>Įjungtas</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.switched_off">
+        <source>Switched off</source>
+        <target>Išjungtas</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all">
+        <source>Update all (%count%)</source>
+        <target>Atnaujinti visus (%count%)</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all_confirm">
+        <source>Update %count% modules now? Each one is updated in turn; keep this page open until the list finishes.</source>
+        <target>Atnaujinti modulius dabar (%count%)? Jie atnaujinami paeiliui; neuždarykite šio puslapio, kol sąrašas nebus baigtas.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updating">
+        <source>Updating…</source>
+        <target>Atnaujinama…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.waiting">
+        <source>Waiting…</source>
+        <target>Laukia eilėje…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_failed">
+        <source>Update failed.</source>
+        <target>Atnaujinti nepavyko.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_summary">
+        <source>Updates finished: %ok% updated, %failed% failed.</source>
+        <target>Atnaujinimai baigti. Atnaujinta: %ok%, su klaida: %failed%.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.reload">
+        <source>Reload the list</source>
+        <target>Atnaujinti sąrašą</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.no_update">
+        <source>This module has no update waiting.</source>
+        <target>Šis modulis neturi laukiančio atnaujinimo.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updated_to">
+        <source>Updated to %version%.</source>
+        <target>Atnaujinta iki %version%.</target>
+      </trans-unit>
+      <!-- Katalog modułów: AI Feed (ModuleCatalogue::OTHER_LABELS). -->
+      <trans-unit id="quince.catalogue.aifeed">
+        <source>AI Feed</source>
+        <target>AI Feed</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.aifeed_desc">
+        <source>Product feeds for AI shopping assistants. Starts with ChatGPT.</source>
+        <target>Prekių srautai DI pirkimo asistentams. Pradedama nuo ChatGPT.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

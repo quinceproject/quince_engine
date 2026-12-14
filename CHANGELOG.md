@@ -4,6 +4,24 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.39] - 2026-12-14
+
+### Added
+
+- **Update all.** The Quince modules screen has an "Update all" button that updates every module
+  with a new release one after another, each in its own request so the server time limit is not
+  hit, with progress and the result next to each module. One failed module does not stop the
+  rest; the engine is updated last. The theme keeps its own button.
+- **Maintenance mode advice**, as in the PrestaShop Module Manager: while the shop is not in
+  maintenance mode and updates are waiting, the screen shows the PrestaShop warning with a link to
+  the maintenance page, and the confirmation before "Update all" repeats it.
+- **Switched on / Switched off** next to every installed module, separate from the version state.
+  Before, a switched-off module showed only "Update available" when it had an update.
+
+### Fixed
+
+- **AI Feed** has its name and description on the Quince modules screen instead of "Aifeed".
+
 ## [0.10.38] - 2026-12-14
 
 ### Added

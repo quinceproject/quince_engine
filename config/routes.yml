@@ -79,6 +79,16 @@ quince_modules_install:
     _legacy_controller: 'AdminQuinceEngine'
     _legacy_link: 'AdminQuince'
 
+# Aktualizacja jednego modułu z kolejki przycisku „Aktualizuj wszystkie”.
+# Odpowiedź JSON; przycisk woła ją po kolei dla każdego modułu.
+quince_modules_update_one:
+  path: quince/modules/update-one
+  methods: [POST]
+  defaults:
+    _controller: Quince\Engine\Controller\Admin\ModulesController::updateOneAction
+    _legacy_controller: 'AdminQuinceEngine'
+    _legacy_link: 'AdminQuince'
+
 # Pobranie listy wydań od nowa, z pominięciem dobowego cache.
 # GET tylko przenosi na listę: przeglądarka wraca pod ten adres zwykłym GET
 # po ponownym zalogowaniu (wygasła sesja), z historii albo przy przywracaniu

@@ -20,6 +20,7 @@ use PrestaShopBundle\Security\Attribute\AdminSecurity;
 use Quince\Engine\Distribution\PackageInstaller;
 use Quince\Engine\Distribution\ReleaseManifest;
 use Quince\Engine\Feature\ModuleCatalogue;
+use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -51,11 +52,79 @@ class ModulesController extends QuinceController
             'engine' => $rows['engine'],
             'theme' => $rows['theme'],
             'modules' => $rows['modules'],
+            'updateQueue' => $this->updateQueue($rows),
+            // Tak jak Module Manager PrestaShopa: przed aktualizacją ostrzegamy,
+            // gdy sklep nie jest w trybie serwisowym.
+            'maintenance' => !(bool) \Configuration::get('PS_SHOP_ENABLE'),
+            'maintenanceUrl' => $this->generateUrl('admin_maintenance'),
             'manifestError' => $this->manifest->error(),
             'manifestFetchedAt' => $this->manifest->fetchedAt(),
             'layoutTitle' => $this->trans('Quince modules', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_modules',
         ]);
+    }
+
+    /**
+     * Aktualizacja jednego modułu na prośbę przycisku „Aktualizuj wszystkie”.
+     *
+     * Przycisk woła tę trasę osobno dla każdego modułu, po kolei, zamiast
+     * jednego żądania na wszystkie: pojedyncza aktualizacja trwa kilka do
+     * kilkunastu sekund, a dwadzieścia w jednym żądaniu przekroczyłoby limit
+     * czasu serwera. Odpowiedź JSON, bo strona zostaje na miejscu i pokazuje
+     * postęp przy każdym module.
+     */
+    #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to change this.')]
+    public function updateOneAction(Request $request): JsonResponse
+    {
+        if (!$this->isCsrfTokenValid('quince_modules_update_all', $request->request->get('_csrf_token'))) {
+            return new JsonResponse(['ok' => false, 'message' => $this->trans('Invalid security token, please try again.', 'Modules.Quinceengine.Admin')], 400);
+        }
+
+        $name = (string) $request->request->get('module', '');
+
+        // Tylko moduł, który na tej liście czeka na aktualizację: trasa nie
+        // instaluje niczego nowego i nie przyjmuje dowolnej nazwy.
+        if (!in_array($name, $this->updateQueue($this->rows()), true)) {
+            return new JsonResponse(['ok' => false, 'message' => $this->trans('This module has no update waiting.', 'Modules.Quinceengine.Admin')], 400);
+        }
+
+        try {
+            $version = $this->installer->installModule($name);
+
+            return new JsonResponse([
+                'ok' => true,
+                'message' => $this->trans('Updated to %version%.', 'Modules.Quinceengine.Admin', ['%version%' => $version]),
+            ]);
+        } catch (\Throwable $e) {
+            return new JsonResponse(['ok' => false, 'message' => $this->trans($e->getMessage(), 'Modules.Quinceengine.Admin')]);
+        }
+    }
+
+    /**
+     * Moduły z dostępną aktualizacją, w kolejności, w jakiej je aktualizujemy.
+     *
+     * Silnik na końcu: jego aktualizacja podmienia kod ekranu, z którego
+     * startuje kolejka. Motyw nie wchodzi do kolejki, ma swój przycisk.
+     *
+     * @param array{engine:array<string,mixed>,theme:array<string,mixed>,modules:array<int,array<string,mixed>>} $rows
+     *
+     * @return string[]
+     */
+    private function updateQueue(array $rows): array
+    {
+        $queue = [];
+
+        foreach ($rows['modules'] as $row) {
+            if (($row['action'] ?? null) === 'update' && $row['name'] !== 'quince_engine') {
+                $queue[] = (string) $row['name'];
+            }
+        }
+
+        if (($rows['engine']['action'] ?? null) === 'update') {
+            $queue[] = 'quince_engine';
+        }
+
+        return $queue;
     }
 
     #[AdminSecurity("is_granted('update', request.get('_legacy_controller'))", message: 'You do not have permission to change this.')]
@@ -195,12 +264,13 @@ class ModulesController extends QuinceController
     {
         $latest = $release['version'] ?? null;
 
+        // Stan mówi o wersji. Włączenie modułu niesie osobne pole `active`
+        // (osobna plakietka „Włączony / Wyłączony”), bo dawny stan
+        // „zainstalowany, wyłączony” znikał, gdy moduł miał aktualizację.
         if (!$installed) {
             $state = 'not_installed';
         } elseif ($latest !== null && $version !== null && version_compare($latest, $version, '>')) {
             $state = 'update';
-        } elseif (!$active) {
-            $state = 'disabled';
         } elseif ($latest === null) {
             $state = 'unknown';
         } else {
@@ -221,6 +291,8 @@ class ModulesController extends QuinceController
             'version' => $installed ? $version : null,
             'latest' => $latest,
             'state' => $state,
+            'installed' => $installed,
+            'active' => $installed && $active,
             'action' => $action,
         ];
     }

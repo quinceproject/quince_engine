@@ -8,13 +8,24 @@
     {% if row.state == 'current' %}
         <span class="qc-mod-state qc-mod-state--on">{{ 'Up to date'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
     {% elseif row.state == 'update' %}
-        <span class="qc-mod-state qc-mod-state--off">{{ 'Update available'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
-    {% elseif row.state == 'disabled' %}
-        <span class="qc-mod-state qc-mod-state--off">{{ 'Installed, switched off'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
+        <span class="qc-mod-state qc-mod-state--off" data-quince-update-state="{{ row.name }}">{{ 'Update available'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
     {% elseif row.state == 'unknown' %}
         <span class="qc-mod-state qc-mod-state--on">{{ 'Installed'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
     {% else %}
         <span class="qc-mod-state">{{ 'Not installed'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
+    {% endif %}
+{% endmacro %}
+
+{# Włączenie modułu, osobno od stanu wersji: moduł z dostępną aktualizacją
+   też może być wyłączony, a jedno słowo na pakiet tego nie mówiło. Tylko dla
+   zainstalowanych; niezainstalowany nie jest ani włączony, ani wyłączony. #}
+{% macro active(row) %}
+    {% if row.installed %}
+        {% if row.active %}
+            <span class="qc-mod-state qc-mod-state--on">{{ 'Switched on'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
+        {% else %}
+            <span class="qc-mod-state qc-mod-state--off">{{ 'Switched off'|trans({}, 'Modules.Quinceengine.Admin') }}</span>
+        {% endif %}
     {% endif %}
 {% endmacro %}
 
@@ -60,6 +71,18 @@
             <div>{{ 'The release list could not be downloaded, so installing and updating is not available right now.'|trans }}</div>
         </div>
     {% endif %}
+    {# To samo ostrzeżenie i te same słowa co w Module Managerze PrestaShopa
+       (teksty rdzenia, przetłumaczone w każdym języku sklepu): aktualizacja
+       najlepiej w trybie serwisowym. Tylko gdy jest co aktualizować. #}
+    {% if updateQueue is not empty and not maintenance %}
+        <div class="qc-alert qc-alert-warning">
+            {{ icons.icon('info', 18, 'qc-alert-icon') }}
+            <div>
+                {{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans({}, 'Admin.Modules.Notification') }}
+                <a href="{{ maintenanceUrl }}">{{ 'Go to maintenance page'|trans({}, 'Admin.Actions') }}</a>
+            </div>
+        </div>
+    {% endif %}
 {% endblock %}
 
 {% block quince_body %}
@@ -78,11 +101,19 @@
                     {% endif %}
                 </div>
             </div>
-            <form method="post" action="{{ path('quince_modules_refresh') }}">
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('quince_modules_refresh') }}">
-                <button type="submit" class="qc-btn qc-btn-outline">{{ icons.icon('refresh', 14) }} {{ 'Check for updates'|trans }}</button>
-            </form>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+                <form method="post" action="{{ path('quince_modules_refresh') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('quince_modules_refresh') }}">
+                    <button type="submit" class="qc-btn qc-btn-outline">{{ icons.icon('refresh', 14) }} {{ 'Check for updates'|trans }}</button>
+                </form>
+                {% if updateQueue is not empty %}
+                    <button type="button" class="qc-btn qc-btn-primary" data-quince-update-all>
+                        {{ icons.icon('refresh', 14) }} {{ 'Update all (%count%)'|trans({'%count%': updateQueue|length}) }}
+                    </button>
+                {% endif %}
+            </div>
         </div>
+        <div class="qc-card-body" data-quince-update-summary hidden></div>
 
         {% for row in [engine, theme] %}
             <div class="qc-card-body qc-mod-body" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
@@ -94,6 +125,7 @@
                     {{ pkg.state(row) }}
                     {{ pkg.action(row) }}
                 </div>
+                <div class="qc-hint" data-quince-update-note="{{ row.name }}" hidden style="flex-basis:100%"></div>
             </div>
         {% endfor %}
     </div>
@@ -108,7 +140,10 @@
                         {% if module.description %}<div class="qc-card-desc">{{ module.description|trans }}</div>{% endif %}
                     </div>
                 </div>
-                {{ pkg.state(module) }}
+                <div style="display:flex; gap:8px; align-items:center">
+                    {{ pkg.active(module) }}
+                    {{ pkg.state(module) }}
+                </div>
             </div>
 
             <div class="qc-card-body qc-mod-body" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
@@ -119,8 +154,104 @@
                     {% endif %}
                     {{ pkg.action(module) }}
                 </div>
+                <div class="qc-hint" data-quince-update-note="{{ module.name }}" hidden style="flex-basis:100%"></div>
             </div>
         </div>
     {% endfor %}
 </div>
+
+{% if updateQueue is not empty %}
+{# „Aktualizuj wszystkie”: moduły po kolei, każdy osobnym żądaniem (limit czasu
+   serwera), silnik na końcu (kolejność ustala kontroler). Błąd jednego modułu
+   nie zatrzymuje kolejki. Po zakończeniu podsumowanie i odświeżenie listy na
+   żądanie, żeby wyniki zostały na ekranie. #}
+<script>
+(function () {
+    var btn = document.querySelector('[data-quince-update-all]');
+    if (!btn) { return; }
+
+    var queue = {{ updateQueue|json_encode|raw }};
+    var url = {{ path('quince_modules_update_one')|json_encode|raw }};
+    var token = {{ csrf_token('quince_modules_update_all')|json_encode|raw }};
+    var maintenance = {{ maintenance ? 'true' : 'false' }};
+    var t = {
+        confirm: {{ 'Update %count% modules now? Each one is updated in turn; keep this page open until the list finishes.'|trans({'%count%': updateQueue|length})|json_encode|raw }},
+        advice: {{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans({}, 'Admin.Modules.Notification')|json_encode|raw }},
+        updating: {{ 'Updating…'|trans|json_encode|raw }},
+        waiting: {{ 'Waiting…'|trans|json_encode|raw }},
+        failed: {{ 'Update failed.'|trans|json_encode|raw }},
+        summary: {{ 'Updates finished: %ok% updated, %failed% failed.'|trans|json_encode|raw }},
+        reload: {{ 'Reload the list'|trans|json_encode|raw }}
+    };
+
+    function note(name, text, isError) {
+        var el = document.querySelector('[data-quince-update-note="' + name + '"]');
+        if (!el) { return; }
+        el.hidden = false;
+        el.textContent = text;
+        el.style.color = isError ? 'var(--danger, #b42318)' : '';
+    }
+
+    btn.addEventListener('click', function () {
+        if (!window.confirm(maintenance ? t.confirm : t.confirm + '\n\n' + t.advice)) {
+            return;
+        }
+
+        // Żadnych równoległych instalacji: przyciski pojedynczej aktualizacji
+        // też gasną, jak przy zwykłym kliknięciu „Aktualizuj”.
+        btn.disabled = true;
+        document.querySelectorAll('form[data-quince-install] button').forEach(function (b) { b.disabled = true; });
+        queue.forEach(function (name) { note(name, t.waiting, false); });
+
+        var ok = 0, failed = 0;
+
+        function next(i) {
+            if (i >= queue.length) {
+                var box = document.querySelector('[data-quince-update-summary]');
+                box.hidden = false;
+                box.innerHTML = '';
+                var p = document.createElement('div');
+                p.textContent = t.summary.replace('%ok%', ok).replace('%failed%', failed);
+                var again = document.createElement('a');
+                again.href = window.location.href;
+                again.className = 'qc-btn qc-btn-outline';
+                again.style.marginTop = '8px';
+                again.textContent = t.reload;
+                box.appendChild(p);
+                box.appendChild(again);
+                return;
+            }
+
+            var name = queue[i];
+            note(name, t.updating, false);
+
+            var body = new URLSearchParams();
+            body.append('_csrf_token', token);
+            body.append('module', name);
+
+            fetch(url, { method: 'POST', body: body, credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (r) { return r.json(); })
+                .then(function (data) {
+                    if (data && data.ok) {
+                        ok++;
+                        note(name, data.message, false);
+                        var state = document.querySelector('[data-quince-update-state="' + name + '"]');
+                        if (state) { state.className = 'qc-mod-state qc-mod-state--on'; state.textContent = data.message; }
+                    } else {
+                        failed++;
+                        note(name, (data && data.message) || t.failed, true);
+                    }
+                })
+                .catch(function () {
+                    failed++;
+                    note(name, t.failed, true);
+                })
+                .then(function () { next(i + 1); });
+        }
+
+        next(0);
+    });
+})();
+</script>
+{% endif %}
 {% endblock %}

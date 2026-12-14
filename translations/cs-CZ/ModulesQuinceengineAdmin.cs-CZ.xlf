@@ -5037,6 +5037,61 @@
         <source>This archive is not the "%package%" package.</source>
         <target>Tento archiv není balíček „%package%“.</target>
       </trans-unit>
+
+      <!-- Ekran „Moduły Quince”: włączenie modułu i aktualizacja wszystkich naraz. -->
+      <trans-unit id="quince.modules.switched_on">
+        <source>Switched on</source>
+        <target>Zapnutý</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.switched_off">
+        <source>Switched off</source>
+        <target>Vypnutý</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all">
+        <source>Update all (%count%)</source>
+        <target>Aktualizovat vše (%count%)</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all_confirm">
+        <source>Update %count% modules now? Each one is updated in turn; keep this page open until the list finishes.</source>
+        <target>Aktualizovat nyní moduly (%count%)? Aktualizují se postupně; nechte tuto stránku otevřenou, dokud seznam neskončí.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updating">
+        <source>Updating…</source>
+        <target>Aktualizuji…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.waiting">
+        <source>Waiting…</source>
+        <target>Čeká ve frontě…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_failed">
+        <source>Update failed.</source>
+        <target>Aktualizace se nezdařila.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_summary">
+        <source>Updates finished: %ok% updated, %failed% failed.</source>
+        <target>Aktualizace dokončeny. Aktualizováno: %ok%, s chybou: %failed%.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.reload">
+        <source>Reload the list</source>
+        <target>Obnovit seznam</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.no_update">
+        <source>This module has no update waiting.</source>
+        <target>Tento modul nemá žádnou čekající aktualizaci.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updated_to">
+        <source>Updated to %version%.</source>
+        <target>Aktualizováno na %version%.</target>
+      </trans-unit>
+      <!-- Katalog modułów: AI Feed (ModuleCatalogue::OTHER_LABELS). -->
+      <trans-unit id="quince.catalogue.aifeed">
+        <source>AI Feed</source>
+        <target>AI Feed</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.aifeed_desc">
+        <source>Product feeds for AI shopping assistants. Starts with ChatGPT.</source>
+        <target>Produktové feedy pro nákupní asistenty s AI. Začíná se ChatGPT.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

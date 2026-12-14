@@ -5037,6 +5037,61 @@
         <source>This archive is not the "%package%" package.</source>
         <target>Цей архів не є пакетом «%package%».</target>
       </trans-unit>
+
+      <!-- Ekran „Moduły Quince”: włączenie modułu i aktualizacja wszystkich naraz. -->
+      <trans-unit id="quince.modules.switched_on">
+        <source>Switched on</source>
+        <target>Увімкнено</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.switched_off">
+        <source>Switched off</source>
+        <target>Вимкнено</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all">
+        <source>Update all (%count%)</source>
+        <target>Оновити всі (%count%)</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all_confirm">
+        <source>Update %count% modules now? Each one is updated in turn; keep this page open until the list finishes.</source>
+        <target>Оновити зараз модулі (%count%)? Вони оновлюються по черзі; не закривайте цю сторінку, доки список не завершиться.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updating">
+        <source>Updating…</source>
+        <target>Оновлюю…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.waiting">
+        <source>Waiting…</source>
+        <target>Очікує в черзі…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_failed">
+        <source>Update failed.</source>
+        <target>Не вдалося оновити.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_summary">
+        <source>Updates finished: %ok% updated, %failed% failed.</source>
+        <target>Оновлення завершено. Оновлено: %ok%, з помилкою: %failed%.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.reload">
+        <source>Reload the list</source>
+        <target>Оновити список</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.no_update">
+        <source>This module has no update waiting.</source>
+        <target>Для цього модуля немає оновлення в черзі.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updated_to">
+        <source>Updated to %version%.</source>
+        <target>Оновлено до %version%.</target>
+      </trans-unit>
+      <!-- Katalog modułów: AI Feed (ModuleCatalogue::OTHER_LABELS). -->
+      <trans-unit id="quince.catalogue.aifeed">
+        <source>AI Feed</source>
+        <target>AI Feed</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.aifeed_desc">
+        <source>Product feeds for AI shopping assistants. Starts with ChatGPT.</source>
+        <target>Фіди товарів для ШІ-асистентів із покупок. Почнемо з ChatGPT.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

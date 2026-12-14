@@ -5037,6 +5037,61 @@
         <source>This archive is not the "%package%" package.</source>
         <target>See arhiiv ei ole pakett „%package%”.</target>
       </trans-unit>
+
+      <!-- Ekran „Moduły Quince”: włączenie modułu i aktualizacja wszystkich naraz. -->
+      <trans-unit id="quince.modules.switched_on">
+        <source>Switched on</source>
+        <target>Sisse lülitatud</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.switched_off">
+        <source>Switched off</source>
+        <target>Välja lülitatud</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all">
+        <source>Update all (%count%)</source>
+        <target>Uuenda kõik (%count%)</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_all_confirm">
+        <source>Update %count% modules now? Each one is updated in turn; keep this page open until the list finishes.</source>
+        <target>Kas uuendada moodulid kohe (%count%)? Neid uuendatakse ükshaaval; hoidke see leht avatuna, kuni loend on lõpetatud.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updating">
+        <source>Updating…</source>
+        <target>Uuendan…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.waiting">
+        <source>Waiting…</source>
+        <target>Ootab järjekorras…</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_failed">
+        <source>Update failed.</source>
+        <target>Uuendamine ebaõnnestus.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.update_summary">
+        <source>Updates finished: %ok% updated, %failed% failed.</source>
+        <target>Uuendused lõpetatud. Uuendatud: %ok%, veaga: %failed%.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.reload">
+        <source>Reload the list</source>
+        <target>Laadi loend uuesti</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.no_update">
+        <source>This module has no update waiting.</source>
+        <target>Sellel moodulil pole ootel uuendust.</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updated_to">
+        <source>Updated to %version%.</source>
+        <target>Uuendatud versioonile %version%.</target>
+      </trans-unit>
+      <!-- Katalog modułów: AI Feed (ModuleCatalogue::OTHER_LABELS). -->
+      <trans-unit id="quince.catalogue.aifeed">
+        <source>AI Feed</source>
+        <target>AI Feed</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.aifeed_desc">
+        <source>Product feeds for AI shopping assistants. Starts with ChatGPT.</source>
+        <target>Tootevood tehisintellektiga ostuabilistele. Alustuseks ChatGPT.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
