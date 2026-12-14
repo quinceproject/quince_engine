@@ -114,7 +114,6 @@
                 {% endif %}
             </div>
         </div>
-        <div class="qc-card-body" data-quince-update-summary hidden></div>
 
         {% for row in [engine, theme] %}
             <div class="qc-card-body qc-mod-body" style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
@@ -162,25 +161,31 @@
 </div>
 
 {% if updateQueue is not empty %}
-{# Okno potwierdzenia przed „Aktualizuj wszystkie”. Jak w Module Managerze
+{# Okno „Aktualizuj wszystkie”. Najpierw potwierdzenie, jak w Module Managerze
    PrestaShopa: poza trybem serwisowym ostrzeżenie i przejście do strony
-   konserwacji, a przycisk mówi „Aktualizuj mimo to”. Wszystkie teksty
-   w domenie silnika, przetłumaczone w każdym języku Quince. #}
+   konserwacji, a przycisk mówi „Aktualizuj mimo to”. Po „Aktualizuj” okno
+   zostaje otwarte i pokazuje postęp: nad paskiem „3 z 14: Nazwa”, pod nim pasek.
+   Dopóki kolejka trwa, okna nie da się zamknąć. Na końcu podsumowanie i
+   „Odśwież listę”. Wszystkie teksty w domenie silnika, w każdym języku Quince. #}
 <div class="qc-dialog-backdrop" data-quince-update-dialog hidden>
     <div class="qc-dialog" role="dialog" aria-modal="true" aria-labelledby="quince-update-dialog-title">
         <div class="qc-dialog-head">
-            <h3 class="qc-dialog-title" id="quince-update-dialog-title">{{ 'Update modules (%count%)?'|trans({'%count%': updateQueue|length}) }}</h3>
+            <h3 class="qc-dialog-title" id="quince-update-dialog-title" data-quince-update-title>{{ 'Update modules (%count%)?'|trans({'%count%': updateQueue|length}) }}</h3>
         </div>
         <div class="qc-dialog-body">
-            {{ 'They are updated one after another. Keep this page open until the list finishes.'|trans }}
+            <span data-quince-update-intro>{{ 'They are updated one after another. Keep this page open until the list finishes.'|trans }}</span>
             {% if not maintenance %}
-                <div class="qc-alert qc-alert-warning">
+                <div class="qc-alert qc-alert-warning" data-quince-update-confirm>
                     {{ icons.icon('info', 18, 'qc-alert-icon') }}
                     <div>{{ 'We strongly advise you to update the modules on maintenance mode to avoid any cache issues.'|trans }}</div>
                 </div>
             {% endif %}
+            <div class="qc-upd-progress" data-quince-update-progress hidden>
+                <div class="qc-upd-current"><span class="qc-spinner" data-quince-update-spinner></span><span data-quince-update-current></span></div>
+                <div class="qc-upd-bar"><div class="qc-upd-bar-fill" data-quince-update-bar style="width:0"></div></div>
+            </div>
         </div>
-        <div class="qc-dialog-foot">
+        <div class="qc-dialog-foot" data-quince-update-confirm>
             {# „Anuluj” z rdzenia (Admin.Actions): w domenie silnika „Cancel” to
                „Poniechaj” z innych ekranów, a okno ma mówić jak PrestaShop. #}
             <button type="button" class="qc-btn qc-btn-outline" data-quince-update-cancel>{{ 'Cancel'|trans({}, 'Admin.Actions') }}</button>
@@ -191,13 +196,15 @@
                 <button type="button" class="qc-btn qc-btn-primary" data-quince-update-go>{{ 'Update'|trans }}</button>
             {% endif %}
         </div>
+        <div class="qc-dialog-foot" data-quince-update-done hidden>
+            <a class="qc-btn qc-btn-primary" href="" data-quince-update-reload>{{ 'Reload the list'|trans }}</a>
+        </div>
     </div>
 </div>
 
-{# „Aktualizuj wszystkie”: moduły po kolei, każdy osobnym żądaniem (limit czasu
-   serwera), silnik na końcu (kolejność ustala kontroler). Błąd jednego modułu
-   nie zatrzymuje kolejki. Po zakończeniu podsumowanie i odświeżenie listy na
-   żądanie, żeby wyniki zostały na ekranie. #}
+{# Moduły po kolei, każdy osobnym żądaniem (limit czasu serwera), silnik na
+   końcu (kolejność ustala kontroler). Błąd jednego modułu nie zatrzymuje
+   kolejki; jego komunikat zostaje na karcie modułu. #}
 <script>
 (function () {
     var btn = document.querySelector('[data-quince-update-all]');
@@ -210,13 +217,16 @@
     // Do <body>: w kontenerze PS przyciemnienie nie zakrywało nagłówka panelu.
     document.body.appendChild(dialog);
     var t = {
+        title: {{ 'Updating modules'|trans|json_encode|raw }},
         updating: {{ 'Updating…'|trans|json_encode|raw }},
         waiting: {{ 'Waiting…'|trans|json_encode|raw }},
-        progress: {{ 'Updating %current% of %total%: %module%'|trans|json_encode|raw }},
+        progress: {{ '%current% of %total%: %module%'|trans|json_encode|raw }},
         failed: {{ 'Update failed.'|trans|json_encode|raw }},
-        summary: {{ 'Updates finished: %ok% updated, %failed% failed.'|trans|json_encode|raw }},
-        reload: {{ 'Reload the list'|trans|json_encode|raw }}
+        summary: {{ 'Updates finished: %ok% updated, %failed% failed.'|trans|json_encode|raw }}
     };
+    var running = false;
+
+    function q(attr) { return dialog.querySelector('[' + attr + ']'); }
 
     function note(name, text, isError) {
         var el = document.querySelector('[data-quince-update-note="' + name + '"]');
@@ -226,7 +236,14 @@
         el.style.color = isError ? 'var(--danger, #b42318)' : '';
     }
 
+    function label(name) {
+        var el = document.querySelector('[data-quince-update-note="' + name + '"]');
+        var title = el && (el.parentElement.querySelector('.qc-card-title') || el.closest('.qc-card').querySelector('.qc-card-title'));
+        return title ? title.textContent.trim() : name;
+    }
+
     function closeDialog() {
+        if (running) { return; }
         dialog.hidden = true;
         document.removeEventListener('keydown', onKey);
         btn.focus();
@@ -240,17 +257,23 @@
     btn.addEventListener('click', function () {
         dialog.hidden = false;
         document.addEventListener('keydown', onKey);
-        dialog.querySelector('[data-quince-update-cancel]').focus();
+        q('data-quince-update-cancel').focus();
     });
 
-    dialog.querySelector('[data-quince-update-cancel]').addEventListener('click', closeDialog);
+    q('data-quince-update-cancel').addEventListener('click', closeDialog);
     dialog.addEventListener('click', function (event) {
         if (event.target === dialog) { closeDialog(); }
     });
 
-    dialog.querySelector('[data-quince-update-go]').addEventListener('click', function () {
-        dialog.hidden = true;
-        document.removeEventListener('keydown', onKey);
+    q('data-quince-update-go').addEventListener('click', function () {
+        running = true;
+
+        // Okno przechodzi w widok postępu: bez ostrzeżenia i przycisków.
+        q('data-quince-update-title').textContent = t.title;
+        dialog.querySelectorAll('[data-quince-update-confirm]').forEach(function (el) { el.hidden = true; });
+        q('data-quince-update-progress').hidden = false;
+        var current = q('data-quince-update-current');
+        var bar = q('data-quince-update-bar');
 
         // Żadnych równoległych instalacji: przyciski pojedynczej aktualizacji
         // też gasną, jak przy zwykłym kliknięciu „Aktualizuj”.
@@ -258,37 +281,27 @@
         document.querySelectorAll('form[data-quince-install] button').forEach(function (b) { b.disabled = true; });
         queue.forEach(function (name) { note(name, t.waiting, false); });
 
-        // Postęp u góry, pod przyciskami: karty modułów w kolejce bywają
-        // daleko w dół strony i bez tej linii nie widać, że coś się dzieje.
-        var box = document.querySelector('[data-quince-update-summary]');
-        box.hidden = false;
-
-        function label(name) {
-            var el = document.querySelector('[data-quince-update-note="' + name + '"]');
-            var title = el && (el.parentElement.querySelector('.qc-card-title') || el.closest('.qc-card').querySelector('.qc-card-title'));
-            return title ? title.textContent.trim() : name;
-        }
-
         var ok = 0, failed = 0;
 
         function next(i) {
+            bar.style.width = Math.round(i / queue.length * 100) + '%';
+
             if (i >= queue.length) {
-                box.innerHTML = '';
-                var p = document.createElement('div');
-                p.textContent = t.summary.replace('%ok%', ok).replace('%failed%', failed);
-                var again = document.createElement('a');
-                again.href = window.location.href;
-                again.className = 'qc-btn qc-btn-outline';
-                again.style.marginTop = '8px';
-                again.textContent = t.reload;
-                box.appendChild(p);
-                box.appendChild(again);
+                running = false;
+                q('data-quince-update-spinner').hidden = true;
+                q('data-quince-update-intro').hidden = true;
+                q('data-quince-update-progress').style.margin = '4px 0 0';
+                current.textContent = t.summary.replace('%ok%', ok).replace('%failed%', failed);
+                q('data-quince-update-done').hidden = false;
+                var reload = q('data-quince-update-reload');
+                reload.href = window.location.href;
+                reload.focus();
                 return;
             }
 
             var name = queue[i];
             note(name, t.updating, false);
-            box.textContent = t.progress.replace('%current%', i + 1).replace('%total%', queue.length).replace('%module%', label(name));
+            current.textContent = t.progress.replace('%current%', i + 1).replace('%total%', queue.length).replace('%module%', label(name));
 
             var body = new URLSearchParams();
             body.append('_csrf_token', token);

@@ -1732,6 +1732,49 @@
     margin-top: 14px;
 }
 
+/* Postęp „Aktualizuj wszystkie”: nad paskiem „3 z 14: Nazwa”, pod nim pasek
+   w jednej linii. Kręciołek to qc-spinner z komponentów. */
+.qc-upd-progress {
+    margin: 16px 0 18px;
+}
+
+.qc-upd-progress[hidden] {
+    display: none;
+}
+
+.qc-upd-current {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: var(--weight-semibold);
+    color: var(--fg-1);
+}
+
+.qc-upd-current .qc-spinner[hidden] {
+    display: none;
+}
+
+.qc-upd-bar {
+    height: 8px;
+    margin-top: 10px;
+    border-radius: 999px;
+    background: var(--surface-sunken);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.qc-upd-bar-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width .3s ease;
+}
+
+.qc-dialog-foot[hidden],
+.qc-dialog-body [hidden] {
+    display: none;
+}
+
 .qc-dialog-foot {
     display: flex;
     flex-wrap: wrap;

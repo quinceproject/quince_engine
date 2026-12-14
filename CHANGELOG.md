@@ -4,6 +4,16 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.43] - 2026-12-14
+
+### Changed
+
+- **"Update all" shows a progress bar in its dialog.** After "Update" the dialog stays open: above
+  the bar it says which module is being updated, for example "3 of 14: Search", and the bar fills
+  after each module. It cannot be closed while the queue runs. At the end it shows the summary
+  and "Reload the list". The progress line from 0.10.42 under the buttons is gone. Translated
+  into every Quince language.
+
 ## [0.10.42] - 2026-12-14
 
 ### Fixed

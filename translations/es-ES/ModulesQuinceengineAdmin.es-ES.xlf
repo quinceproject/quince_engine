@@ -5064,8 +5064,12 @@
         <target>En espera…</target>
       </trans-unit>
       <trans-unit id="quince.modules.progress">
-        <source>Updating %current% of %total%: %module%</source>
-        <target>Actualizando %current% de %total%: %module%</target>
+        <source>%current% of %total%: %module%</source>
+        <target>%current% de %total%: %module%</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updating_title">
+        <source>Updating modules</source>
+        <target>Actualizando módulos</target>
       </trans-unit>
       <trans-unit id="quince.modules.update_failed">
         <source>Update failed.</source>

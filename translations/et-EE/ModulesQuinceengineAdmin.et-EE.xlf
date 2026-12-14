@@ -5064,8 +5064,12 @@
         <target>Ootab järjekorras…</target>
       </trans-unit>
       <trans-unit id="quince.modules.progress">
-        <source>Updating %current% of %total%: %module%</source>
-        <target>Uuendan %current%/%total%: %module%</target>
+        <source>%current% of %total%: %module%</source>
+        <target>%current%/%total%: %module%</target>
+      </trans-unit>
+      <trans-unit id="quince.modules.updating_title">
+        <source>Updating modules</source>
+        <target>Moodulite uuendamine</target>
       </trans-unit>
       <trans-unit id="quince.modules.update_failed">
         <source>Update failed.</source>
