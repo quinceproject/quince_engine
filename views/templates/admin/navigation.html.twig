@@ -394,7 +394,10 @@
    Kolejność wierszy jest kolejnością pól w formularzu, więc przeciągnięcie
    zmienia nazwy pól i zapis dostaje właściwy porządek bez pola z pozycją. */
 function quinceNav() {
-    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper})|json_encode|raw }};
+    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper, default: l.default, employee: l.employee})|json_encode|raw }};
+    // Wiersz otwiera się na języku zalogowanego pracownika, potem na języku
+    // sklepu, a dopiero na końcu na pierwszym z listy.
+    const START_LANG = (LANGUAGES.find(l => l.employee) || LANGUAGES.find(l => l.default) || LANGUAGES[0]).id;
     const SAVED = {{ links|json_encode|raw }};
 
     let counter = 0;
@@ -409,7 +412,7 @@ function quinceNav() {
         style: link.style || 'normal',
         newTab: !!link.newTab,
         open: false,
-        lang: LANGUAGES[0].id,
+        lang: START_LANG,
         langOpen: false,
     });
 

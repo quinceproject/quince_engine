@@ -55,7 +55,7 @@ class FooterController extends QuinceController
             'iconsRoute' => 'quince_icons_search',
             // Nazwa sklepu jako podpowiedź w polach, które zwykle ją powtarzają.
             'shopName' => (string) \Configuration::get('PS_SHOP_NAME'),
-            'layoutTitle' => 'Footer',
+            'layoutTitle' => $this->trans('Footer', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_footer',
         ]);
     }

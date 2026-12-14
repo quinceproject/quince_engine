@@ -339,11 +339,13 @@
 
 <script>
 function quinceBrandSchema() {
-    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper, default: l.default})|json_encode|raw }};
+    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper, default: l.default, employee: l.employee})|json_encode|raw }};
     const SAME_AS = {{ sameAs|json_encode|raw }};
     const SECTIONS = {{ llmsSections|json_encode|raw }};
 
-    const DEFAULT_LANG = (LANGUAGES.find(l => l.default) || LANGUAGES[0]).id;
+    // Wiersz otwiera się na języku zalogowanego pracownika, potem na języku
+    // sklepu, a dopiero na końcu na pierwszym z listy.
+    const START_LANG = (LANGUAGES.find(l => l.employee) || LANGUAGES.find(l => l.default) || LANGUAGES[0]).id;
 
     let counter = 0;
     const uid = () => 'q-' + (++counter);
@@ -357,12 +359,12 @@ function quinceBrandSchema() {
 
         sections: SECTIONS.map(section => ({
             uid: uid(),
-            lang: DEFAULT_LANG,
+            lang: START_LANG,
             langOpen: false,
             heading: Object.assign({}, section.heading || {}),
             items: (section.items || []).map(item => ({
                 uid: uid(),
-                lang: DEFAULT_LANG,
+                lang: START_LANG,
                 langOpen: false,
                 title: Object.assign({}, item.title || {}),
                 url: Object.assign({}, item.url || {}),
@@ -378,11 +380,11 @@ function quinceBrandSchema() {
         },
 
         addSection() {
-            this.sections.push({ uid: uid(), lang: DEFAULT_LANG, langOpen: false, heading: {}, items: [] });
+            this.sections.push({ uid: uid(), lang: START_LANG, langOpen: false, heading: {}, items: [] });
         },
 
         addItem(section) {
-            section.items.push({ uid: uid(), lang: DEFAULT_LANG, langOpen: false, title: {}, url: {}, note: {} });
+            section.items.push({ uid: uid(), lang: START_LANG, langOpen: false, title: {}, url: {}, note: {} });
         },
 
         moveSection(uid, position) {

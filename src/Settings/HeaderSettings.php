@@ -440,20 +440,16 @@ final class HeaderSettings
         return [];
     }
 
+    /**
+     * Podpis w danym języku albo pusty. Bez sięgania po inny język: każde z tych
+     * pól ma w szablonie domyślny, przetłumaczony napis („Moje konto", „Szukaj
+     * w naszym katalogu"), a podpis wpisany po polsku na stronie niemieckiej
+     * byłby gorszy od niego.
+     */
     private function translate(string $raw, int $idLang): string
     {
         $values = $this->decode($raw);
 
-        if (isset($values[$idLang]) && trim($values[$idLang]) !== '') {
-            return $values[$idLang];
-        }
-
-        foreach ($values as $value) {
-            if (trim((string) $value) !== '') {
-                return (string) $value;
-            }
-        }
-
-        return '';
+        return isset($values[$idLang]) && trim((string) $values[$idLang]) !== '' ? (string) $values[$idLang] : '';
     }
 }

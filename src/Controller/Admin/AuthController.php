@@ -41,7 +41,7 @@ class AuthController extends QuinceController
                 'register' => $this->withSvg($this->settings->rows('register')),
             ],
             'languages' => $this->languages(),
-            'layoutTitle' => 'Sign-in and registration',
+            'layoutTitle' => $this->trans('Sign-in and registration', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_auth',
         ]);
     }

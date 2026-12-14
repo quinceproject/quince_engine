@@ -16,6 +16,7 @@ if (!defined('_PS_VERSION_')) {
 }
 
 use Configuration;
+use Context;
 use Quince\Engine\Settings\ConfigStore;
 
 /**
@@ -105,7 +106,7 @@ final class IconPackManager
         $wersja = is_array($dane) ? (string) ($dane['version'] ?? '') : '';
 
         if ($nazwa !== self::NAZWA_PACZKI || $wersja === '') {
-            throw new \RuntimeException('This archive is not the "' . self::NAZWA_PACZKI . '" package.');
+            throw new \RuntimeException(Context::getContext()->getTranslator()->trans('This archive is not the "%package%" package.', ['%package%' => self::NAZWA_PACZKI], 'Modules.Quinceengine.Admin'));
         }
 
         return $wersja;

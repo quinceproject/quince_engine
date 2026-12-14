@@ -51,7 +51,7 @@ class HeaderController extends QuinceController
             'languages' => $this->languages(),
             'palette' => $this->appearance->palette(),
             'prepared' => $this->appearance->isPrepared(),
-            'layoutTitle' => 'Header',
+            'layoutTitle' => $this->trans('Header', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_header',
         ]);
     }

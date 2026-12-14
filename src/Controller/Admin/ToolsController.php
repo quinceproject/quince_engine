@@ -43,7 +43,7 @@ class ToolsController extends QuinceController
             'images' => (new ImageSetup())->status(),
             'imagesBasis' => (new ImageSetup())->basis(),
             'imagesLink' => $this->generateUrl('admin_image_settings_index'),
-            'layoutTitle' => 'Tools',
+            'layoutTitle' => $this->trans('Tools', 'Modules.Quinceengine.Admin'),
         ]);
     }
 

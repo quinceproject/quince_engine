@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Quince\Engine\Distribution;
 
+use Context;
 use Module;
 use PrestaShop\PrestaShop\Core\Addon\Theme\ThemeManager;
 use PrestaShop\PrestaShop\Core\Module\ModuleManager;
@@ -217,7 +218,7 @@ final class PackageInstaller
         } catch (\Throwable $e) {
             fclose($handle);
             @unlink($file);
-            throw new \RuntimeException('The package could not be downloaded: ' . $e->getMessage());
+            throw new \RuntimeException(Context::getContext()->getTranslator()->trans('The package could not be downloaded: %reason%', ['%reason%' => $e->getMessage()], 'Modules.Quinceengine.Admin'));
         }
         fclose($handle);
 
@@ -269,11 +270,11 @@ final class PackageInstaller
         $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
 
         if ($url !== '' && ($scheme !== 'https' || !in_array($host, self::DOWNLOAD_HOSTS, true))) {
-            throw new \RuntimeException('The package was redirected outside GitHub release servers.');
+            throw new \RuntimeException(Context::getContext()->getTranslator()->trans('The package was redirected outside GitHub release servers.', [], 'Modules.Quinceengine.Admin'));
         }
 
         if ($dlNow > self::MAX_PACKAGE_BYTES || $dlSize > self::MAX_PACKAGE_BYTES) {
-            throw new \RuntimeException('The package is larger than allowed.');
+            throw new \RuntimeException(Context::getContext()->getTranslator()->trans('The package is larger than allowed.', [], 'Modules.Quinceengine.Admin'));
         }
     }
 }

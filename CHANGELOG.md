@@ -4,6 +4,30 @@ All notable changes to this module are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the versioning follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.38] - 2026-12-14
+
+### Added
+
+- **Latvian and Estonian translations.** The module now ships in Polish and eleven more
+  languages.
+
+### Fixed
+
+- **Admin menu tab names follow the shop languages.** The tab now has a translatable
+  name, and the upgrade re-translates tab names in every installed language.
+- **Screen titles are translated.** The title passed to the panel was plain English text.
+- **Texts that never reached the translator now do**: product page element names and
+  options, the module list, error messages of the appearance screen, package and icon pack
+  installers. They showed in English even in the Polish panel.
+- **Labels in the header and menu**: when a language has no label of its own, the shop shows
+  the theme's translated default instead of the label typed for another language.
+- **Top bar and footer texts** (promotion bar, opening hours, company text, copyright,
+  footer links) no longer show text typed for another language; an empty field hides the item.
+  Address, phone and e-mail stay shared between languages.
+- **Notifications setting works.** Dark, light or brand colour chosen in Appearance now reaches
+  the shop; the toast colours were computed but never sent.
+- **Multilingual fields open on the employee's language**, not on the first one in the list.
+
 ## [0.10.37] - 2026-12-10
 
 ### Added

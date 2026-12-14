@@ -203,7 +203,7 @@
                                 <div class="qc-miejsca">
                                     <div class="qc-miejsce">
                                         <span class="qc-chwyt qc-chwyt--stale" title="{{ 'The order comes from the buy panel'|trans }}">&#128274;</span>
-                                        <span class="qc-nazwa{{ el.hook ? ' qc-nazwa--hook' }}">{{ el.label }}</span>
+                                        <span class="qc-nazwa{{ el.hook ? ' qc-nazwa--hook' }}">{{ el.hook ? el.label : el.label|trans }}</span>
                                         {{ fields.toggle('telefon[szuflada_' ~ el.id ~ ']', el.id not in phone.sheet_off) }}
                                     </div>
                                 </div>

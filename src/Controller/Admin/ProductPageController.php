@@ -61,7 +61,7 @@ class ProductPageController extends QuinceController
             // tłem pierwszego odcienia z palety.
             'surfaces' => $this->settings->surfaces(),
             'palette' => $this->appearance->palette(),
-            'layoutTitle' => 'Product page',
+            'layoutTitle' => $this->trans('Product page', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_product',
         ]);
     }

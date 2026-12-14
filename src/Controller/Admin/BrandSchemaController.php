@@ -60,7 +60,7 @@ class BrandSchemaController extends QuinceController
             'llmsPreview' => $this->llms->generate($idLangDomyslny),
             'llmsUrl' => $llmsUrl,
             'shopName' => (string) Configuration::get('PS_SHOP_NAME'),
-            'layoutTitle' => 'Brand & Schema',
+            'layoutTitle' => $this->trans('Brand & Schema', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_brand_schema',
         ]);
     }

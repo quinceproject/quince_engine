@@ -315,7 +315,9 @@ final class FooterSettings
             'barLinks' => array_values(array_filter(array_map(
                 fn (array $l): array => [
                     'label' => $this->translateArray($l['labels'], $idLang),
-                    'url' => $this->translateArray($l['urls'], $idLang),
+                    // Adres może przyjść z innego języka, nazwa nie: bez nazwy w tym
+                    // języku link wypada (filtr niżej).
+                    'url' => $this->translateArray($l['urls'], $idLang) ?: $this->firstFilled($l['urls']),
                 ],
                 $this->barLinks()
             ), static fn (array $l): bool => $l['label'] !== '' && $l['url'] !== '')),
@@ -343,8 +345,13 @@ final class FooterSettings
      */
     private function contactRow(array $s, string $key, int $idLang): array
     {
+        // Adres, telefon i e-mail są takie same w każdym języku, więc język bez
+        // wpisu bierze je z innego. Godziny to zdanie w danym języku: bez wpisu
+        // nie pokazują się wcale.
+        $wspolne = in_array($key, ['ADDRESS', 'PHONE', 'EMAIL'], true);
+
         return [
-            'value' => $this->translate($s[$key], $idLang),
+            'value' => $wspolne ? $this->translateShared($s[$key], $idLang) : $this->translate($s[$key], $idLang),
             'icon' => IconLibrary::svg($s[$key . '_ICON']),
         ];
     }
@@ -606,13 +613,33 @@ final class FooterSettings
         return $this->translateArray($this->decode($raw), $idLang);
     }
 
-    /** @param array<int,string> $values */
+    /**
+     * Treść w danym języku albo pusta. Bez sięgania po inny język: tekst stopki,
+     * copyright i linki wpisane po polsku nie mogą trafić na stronę niemiecką.
+     * Pusta wartość chowa element (kolumna bez tytułu, link pominięty).
+     *
+     * @param array<int,string> $values
+     */
     private function translateArray(array $values, int $idLang): string
     {
-        if (isset($values[$idLang]) && trim($values[$idLang]) !== '') {
-            return $values[$idLang];
+        return isset($values[$idLang]) && trim((string) $values[$idLang]) !== '' ? (string) $values[$idLang] : '';
+    }
+
+    /** Wartość wspólna dla języków (adres, telefon, e-mail): język bez wpisu bierze ją z innego. */
+    private function translateShared(string $raw, int $idLang): string
+    {
+        $values = $this->decode($raw);
+
+        if (isset($values[$idLang]) && trim((string) $values[$idLang]) !== '') {
+            return (string) $values[$idLang];
         }
 
+        return $this->firstFilled($values);
+    }
+
+    /** @param array<int,string> $values */
+    private function firstFilled(array $values): string
+    {
         foreach ($values as $wartosc) {
             if (trim((string) $wartosc) !== '') {
                 return (string) $wartosc;

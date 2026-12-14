@@ -42,7 +42,7 @@ class SupportController extends QuinceController
                 ['label' => 'Quince theme', 'url' => SupportLinks::issues('quince')],
             ],
             'modules' => SupportLinks::installedModules(),
-            'layoutTitle' => 'Support',
+            'layoutTitle' => $this->trans('Support', 'Modules.Quinceengine.Admin'),
             // Podświetla pozycję w menu i gasi pasek wsparcia, który na tej
             // zakładce prowadziłby do niej samej.
             'quinceRoute' => 'quince_support',

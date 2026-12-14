@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file source-language="en-US" target-language="et-EE" datatype="plaintext" original="translations">
+    <body>
+
+      <trans-unit id="quince.formularz.odrzucony">
+        <source>We could not accept this form. Please reload the page and try again.</source>
+        <target>Me ei saanud seda vormi vastu võtta. Palun laadige leht uuesti ja proovige uuesti.</target>
+      </trans-unit>
+
+      <!-- Zakup na firmę: przycisk „Pobierz dane” w polu NIP. -->
+      <trans-unit id="quince.checkout.pobierz">
+        <source>Fetch details</source>
+        <target>Too andmed</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pobieram">
+        <source>Fetching…</source>
+        <target>Toomine…</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.blad">
+        <source>We could not reach the register. Fill the details in by hand.</source>
+        <target>Registriga ei õnnestunud ühendust saada. Sisestage andmed käsitsi.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.cyfra">
+        <source>This VAT number has a wrong check digit. Look for a typo.</source>
+        <target>Selle KMKR-numbri kontrollnumber on vale. Kontrollige, kas seal pole trükiviga.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.pelny">
+        <source>Enter the full VAT number.</source>
+        <target>Sisestage kogu KMKR-number.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.rejestr">
+        <source>The register did not answer. Fill the company details in by hand.</source>
+        <target>Register ei vastanud. Sisestage ettevõtte andmed käsitsi.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.brak">
+        <source>We could not find this number. Fill the company details in by hand.</source>
+        <target>Me ei leidnud seda numbrit. Sisestage ettevõtte andmed käsitsi.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.zbytczesto">
+        <source>Too many lookups in a short time. Fill the company details in by hand or try again in a few minutes.</source>
+        <target>Liiga palju päringuid lühikese aja jooksul. Sisestage ettevõtte andmed käsitsi või proovige mõne minuti pärast uuesti.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.znaleziony">
+        <source>Company name and registered address taken from VIES. Check them.</source>
+        <target>Ettevõtte nimi ja registrijärgne aadress on võetud VIES-ist. Kontrollige neid.</target>
+      </trans-unit>
+      <trans-unit id="quince.checkout.niepoprawny">
+        <source>This VAT number is not correct. Check it for a typo.</source>
+        <target>See KMKR-number ei ole õige. Kontrollige, kas seal pole trükiviga.</target>
+      </trans-unit>
+
+      <!-- Strona główna: sekcje -->
+      <trans-unit id="quince.home.shop.see_section">
+        <source>See section</source>
+        <target>Vaata jaotist</target>
+      </trans-unit>
+      <trans-unit id="quince.home.shop.see_all">
+        <source>See all</source>
+        <target>Vaata kõiki</target>
+      </trans-unit>
+
+      <!-- Domyślne korzyści z konta obok formularza logowania i rejestracji. -->
+      <trans-unit id="quince.auth.order_tracking">
+        <source>Order tracking</source>
+        <target>Tellimuste jälgimine</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.order_tracking.text">
+        <source>Track the status of your orders and your purchase history in one place.</source>
+        <target>Jälgige oma tellimuste olekut ja ostuajalugu ühes kohas.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster">
+        <source>Faster checkout</source>
+        <target>Kiirem vormistamine</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.faster.text">
+        <source>Saved addresses and details: buy in a few clicks without typing everything again.</source>
+        <target>Salvestatud aadressid ja andmed: ostke mõne klikiga, ilma kõike uuesti sisestamata.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist">
+        <source>Wishlist</source>
+        <target>Soovinimekiri</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.wishlist.text">
+        <source>Save products to compare and buy them later, when you are ready.</source>
+        <target>Salvestage tooteid, et neid võrrelda ja hiljem osta, kui olete valmis.</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts">
+        <source>Discounts and offers</source>
+        <target>Allahindlused ja pakkumised</target>
+      </trans-unit>
+      <trans-unit id="quince.auth.discounts.text">
+        <source>Get exclusive discount codes and promotion alerts.</source>
+        <target>Saage eksklusiivseid sooduskoode ja teateid kampaaniate kohta.</target>
+      </trans-unit>
+
+      <!-- Strona główna: kafle wyboru -->
+      <trans-unit id="quince.home.choice.0">
+        <source>from</source>
+        <target>alates</target>
+      </trans-unit>
+      <trans-unit id="quince.home.choice.1">
+        <source>product|products|products</source>
+        <target>toode|toodet|toodet</target>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

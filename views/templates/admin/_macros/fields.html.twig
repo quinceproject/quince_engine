@@ -42,9 +42,10 @@
     <div class="qc-field qc-multilang"
          x-data="{
              open: false,
-             {# Domyślny język sklepu, nie pierwszy z listy: w polu otwartym na
-                obcym języku sprzedawca pisze swój tekst w cudzej rubryce. #}
-             lang: {{ (languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang) }},
+             {# Język zalogowanego pracownika, potem język sklepu, nie pierwszy
+                z listy: w polu otwartym na obcym języku sprzedawca pisze swój
+                tekst w cudzej rubryce. #}
+             lang: {{ (languages|filter(l => l.employee ?? false)|first).id_lang|default((languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang)) }},
              values: { {% for language in languages %}'{{ language.id_lang }}': {{ (values[language.id_lang]|default(''))|json_encode }}{{ loop.last ? '' : ',' }}{% endfor %} },
              filled(id) { return String(this.values[id] || '').trim() !== ''; }
          }"
@@ -244,9 +245,10 @@
     <div class="qc-field qc-multilang"
          x-data="{
              open: false,
-             {# Domyślny język sklepu, nie pierwszy z listy: w polu otwartym na
-                obcym języku sprzedawca pisze swój tekst w cudzej rubryce. #}
-             lang: {{ (languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang) }},
+             {# Język zalogowanego pracownika, potem język sklepu, nie pierwszy
+                z listy: w polu otwartym na obcym języku sprzedawca pisze swój
+                tekst w cudzej rubryce. #}
+             lang: {{ (languages|filter(l => l.employee ?? false)|first).id_lang|default((languages|filter(l => l.default ?? false)|first).id_lang|default(languages|first.id_lang)) }},
              values: { {% for language in languages %}'{{ language.id_lang }}': {{ (values[language.id_lang]|default(''))|json_encode }}{{ loop.last ? '' : ',' }}{% endfor %} },
              filled(id) { return String(this.values[id] || '').trim() !== ''; }
          }"

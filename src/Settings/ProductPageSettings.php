@@ -1589,13 +1589,16 @@ final class ProductPageSettings
 
     /**
      * Języki sklepu w postaci, której oczekuje makro `fields.multilang` (ta sama
-     * co w `QuinceController::languages()`): pole otwiera się na języku sklepu.
+     * co w `QuinceController::languages()`): pole otwiera się na języku
+     * zalogowanego pracownika, a gdy go nie ma na liście, na języku sklepu.
      *
-     * @return array<int,array{id_lang:int,name:string,iso_code:string,default:bool}>
+     * @return array<int,array{id_lang:int,name:string,iso_code:string,default:bool,employee:bool}>
      */
     private static function jezyki(): array
     {
         $wynik = [];
+        $pracownik = \Context::getContext()->employee;
+        $jezykPracownika = $pracownik ? (int) $pracownik->id_lang : 0;
 
         foreach (\Language::getLanguages(true) as $jezyk) {
             $wynik[] = [
@@ -1603,6 +1606,7 @@ final class ProductPageSettings
                 'name' => (string) $jezyk['name'],
                 'iso_code' => (string) $jezyk['iso_code'],
                 'default' => (int) $jezyk['id_lang'] === (int) Configuration::get('PS_LANG_DEFAULT'),
+                'employee' => (int) $jezyk['id_lang'] === $jezykPracownika,
             ];
         }
 
@@ -1642,7 +1646,56 @@ final class ProductPageSettings
 
         $tekst = \Context::getContext()->getTranslator()->trans($napis, [], $domena);
 
+        // Panel nie wczytuje plików tłumaczeń `Shop*` (TranslatorLanguageLoader
+        // w kontekście admina je pomija), a część tytułów sklep bierze z plików
+        // motywu. Bez tego podpowiedź byłaby po angielsku, choć sklep pokazuje
+        // ten tytuł w języku klienta.
+        if ($tekst === $napis && str_starts_with($domena, 'Shop.')) {
+            $tekst = self::tlumaczenieMotywu($napis, $domena) ?? $tekst;
+        }
+
         return str_replace('%s', (string) ($opcje[$id]['count'] ?? 8), $tekst);
+    }
+
+    /**
+     * Tłumaczenie napisu z pliku XLF motywu sklepu, w języku pracownika.
+     *
+     * Czyta tylko plik jednej domeny (np. `ShopThemeCatalog.pl-PL.xlf`). Brak
+     * pliku albo napisu w nim daje null, a wtedy zostaje to, co dał tłumacz.
+     */
+    private static function tlumaczenieMotywu(string $napis, string $domena): ?string
+    {
+        $kontekst = \Context::getContext();
+        $locale = (string) ($kontekst->language->locale ?? '');
+        $motyw = (string) ($kontekst->shop->theme_name ?? '');
+
+        if ($locale === '' || $motyw === '') {
+            return null;
+        }
+
+        $plik = _PS_ALL_THEMES_DIR_ . $motyw . '/translations/' . $locale . '/'
+            . str_replace('.', '', $domena) . '.' . $locale . '.xlf';
+
+        if (!is_file($plik)) {
+            return null;
+        }
+
+        $dok = new \DOMDocument();
+
+        if (!@$dok->load($plik)) {
+            return null;
+        }
+
+        foreach ($dok->getElementsByTagName('trans-unit') as $jednostka) {
+            $zrodlo = $jednostka->getElementsByTagName('source')->item(0);
+            $cel = $jednostka->getElementsByTagName('target')->item(0);
+
+            if ($zrodlo !== null && $cel !== null && $zrodlo->textContent === $napis && $cel->textContent !== '') {
+                return $cel->textContent;
+            }
+        }
+
+        return null;
     }
 
     /**

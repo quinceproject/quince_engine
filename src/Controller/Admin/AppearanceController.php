@@ -93,7 +93,7 @@ class AppearanceController extends QuinceController
             'overrides' => (object) $this->settings->overrides(),
             'diagnostics' => $this->settings->diagnostics(),
             'colourGroups' => self::COLOUR_GROUPS,
-            'layoutTitle' => 'Global settings',
+            'layoutTitle' => $this->trans('Global settings', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_appearance',
         ]);
     }
@@ -108,7 +108,7 @@ class AppearanceController extends QuinceController
     public function previewAction(Request $request): JsonResponse
     {
         if (!$this->isCsrfTokenValid('quince_appearance_preview', $request->request->get('_csrf_token'))) {
-            return new JsonResponse(['error' => 'Invalid security token.'], 403);
+            return new JsonResponse(['error' => $this->trans('Invalid security token.', 'Modules.Quinceengine.Admin')], 403);
         }
 
         $input = array_intersect_key(

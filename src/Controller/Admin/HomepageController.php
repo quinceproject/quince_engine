@@ -49,7 +49,7 @@ class HomepageController extends QuinceController
     public function indexAction(): Response
     {
         return $this->renderPanel('@Modules/quince_engine/views/templates/admin/homepage.html.twig', [
-            'layoutTitle' => 'Home page',
+            'layoutTitle' => $this->trans('Home page', 'Modules.Quinceengine.Admin'),
 
             'sections' => $this->withIcons($this->settings->sections()),
 

@@ -130,8 +130,8 @@ final class TopbarSettings
     {
         $s = $this->all();
 
-        $phone = $this->translate($s['PHONE'], $idLang);
-        $email = $this->translate($s['EMAIL'], $idLang);
+        $phone = $this->translateShared($s['PHONE'], $idLang);
+        $email = $this->translateShared($s['EMAIL'], $idLang);
         $promoText = $this->translate($s['PROMO_TEXT'], $idLang);
 
         return [
@@ -258,12 +258,26 @@ final class TopbarSettings
         return [];
     }
 
+    /**
+     * Treść w danym języku albo pusta. Pasek promocji i godziny to zdania
+     * w danym języku: bez wpisu nie pokazują się wcale, zamiast pokazać
+     * polskie zdanie na stronie w innym języku.
+     */
     private function translate(string $raw, int $idLang): string
     {
         $values = $this->decode($raw);
 
-        // Bez tłumaczenia dla języka bierzemy pierwszą niepustą wartość,
-        // żeby w pasie nie zostało puste miejsce.
+        return isset($values[$idLang]) && trim((string) $values[$idLang]) !== '' ? (string) $values[$idLang] : '';
+    }
+
+    /**
+     * Telefon i e-mail są takie same w każdym języku: język bez wpisu bierze
+     * pierwszą niepustą wartość, żeby w pasie nie zabrakło kontaktu.
+     */
+    private function translateShared(string $raw, int $idLang): string
+    {
+        $values = $this->decode($raw);
+
         if (isset($values[$idLang]) && trim($values[$idLang]) !== '') {
             return $values[$idLang];
         }

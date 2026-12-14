@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Quince\Engine\Feature;
 
+use Context;
 use Db;
 use Language;
 use Tab;
@@ -99,8 +100,11 @@ final class MenuBranch
             $tab->icon = $icon;
         }
 
+        // Nazwa w każdym języku z tłumaczeń modułu, nie angielska dla wszystkich.
+        // `wording` wyżej obsłuży języki doinstalowane później (TabTranslator rdzenia).
         foreach (Language::getLanguages(false) as $language) {
-            $tab->name[(int) $language['id_lang']] = $name;
+            $translated = Context::getContext()->getTranslator()->trans($name, [], 'Modules.Quinceengine.Admin', $language['locale']);
+            $tab->name[(int) $language['id_lang']] = $translated !== '' ? $translated : $name;
         }
 
         return $tab->save() ? (int) $tab->id : 0;

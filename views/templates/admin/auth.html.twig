@@ -170,7 +170,10 @@ function quinceAuth() {
     {# |raw jest tu konieczne: wewnątrz <script> Twig zamieniłby cudzysłowy na
        encje i zepsuł JSON. json_encode escapuje znaki, które mogłyby zamknąć
        znacznik skryptu. #}
-    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper})|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }};
+    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper, default: l.default, employee: l.employee})|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }};
+    // Wiersz otwiera się na języku zalogowanego pracownika, potem na języku
+    // sklepu, a dopiero na końcu na pierwszym z listy.
+    const START_LANG = (LANGUAGES.find(l => l.employee) || LANGUAGES.find(l => l.default) || LANGUAGES[0]).id;
     const SAVED = {{ benefits|json_encode(constant('JSON_HEX_TAG') b-or constant('JSON_HEX_AMP'))|raw }};
 
     let counter = 0;
@@ -182,7 +185,7 @@ function quinceAuth() {
         icon: row.icon || '',
         iconSvg: row.iconSvg || '',
         open: false,
-        lang: LANGUAGES[0].id,
+        lang: START_LANG,
         langOpen: false,
     });
 

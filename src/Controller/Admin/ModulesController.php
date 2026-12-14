@@ -53,7 +53,7 @@ class ModulesController extends QuinceController
             'modules' => $rows['modules'],
             'manifestError' => $this->manifest->error(),
             'manifestFetchedAt' => $this->manifest->fetchedAt(),
-            'layoutTitle' => 'Quince modules',
+            'layoutTitle' => $this->trans('Quince modules', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_modules',
         ]);
     }

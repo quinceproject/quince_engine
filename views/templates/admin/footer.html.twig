@@ -441,13 +441,16 @@
 
 <script>
 function quinceFooter() {
-    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper, default: l.default})|json_encode|raw }};
+    const LANGUAGES = {{ languages|map(l => {id: l.id_lang, name: l.name, iso: l.iso_code|upper, default: l.default, employee: l.employee})|json_encode|raw }};
     const COLUMNS = {{ columns|json_encode|raw }};
     const SOCIALS = {{ socials|json_encode|raw }};
     const BAR_LINKS = {{ barLinks|json_encode|raw }};
     const STRIP_HOOKS = {{ stripHooks|json_encode|raw }};
 
     const DEFAULT_LANG = (LANGUAGES.find(l => l.default) || LANGUAGES[0]).id;
+    // Wiersz otwiera się na języku zalogowanego pracownika, potem na języku
+    // sklepu. DEFAULT_LANG zostaje zapasem dla nazwy na zwiniętym wierszu.
+    const START_LANG = (LANGUAGES.find(l => l.employee) || LANGUAGES.find(l => l.default) || LANGUAGES[0]).id;
 
     let counter = 0;
     const uid = () => 'q-' + (++counter);
@@ -463,7 +466,7 @@ function quinceFooter() {
         columns: COLUMNS.map(c => ({
             uid: uid(),
             open: false,
-            lang: DEFAULT_LANG,
+            lang: START_LANG,
             langOpen: false,
             nowy: '',
             labels: Object.assign({}, c.labels || {}),
@@ -474,7 +477,7 @@ function quinceFooter() {
 
         barLinks: BAR_LINKS.map(l => ({
             uid: uid(),
-            lang: DEFAULT_LANG,
+            lang: START_LANG,
             langOpen: false,
             labels: Object.assign({}, l.labels || {}),
             urls: Object.assign({}, l.urls || {})
@@ -487,7 +490,7 @@ function quinceFooter() {
 
         addColumn() {
             this.columns.push({
-                uid: uid(), open: true, lang: DEFAULT_LANG, langOpen: false,
+                uid: uid(), open: true, lang: START_LANG, langOpen: false,
                 nowy: '', labels: {}, hooks: []
             });
         },
@@ -519,7 +522,7 @@ function quinceFooter() {
         },
 
         addBarLink() {
-            this.barLinks.push({ uid: uid(), lang: DEFAULT_LANG, langOpen: false, labels: {}, urls: {} });
+            this.barLinks.push({ uid: uid(), lang: START_LANG, langOpen: false, labels: {}, urls: {} });
         },
 
         moveColumn(uid, position) {

@@ -27,6 +27,9 @@
     var NAPISY = USTAWIENIA.labels || {};
     var JEZYKI = USTAWIENIA.languages || [];
     var DOMYSLNY = USTAWIENIA.defaultLanguage || (JEZYKI[0] && JEZYKI[0].id);
+    // Język zalogowanego pracownika: wiersz otwiera się na nim, bo w nim
+    // pracownik czyta panel. Gdy go nie ma wśród pól, zostaje język sklepu.
+    var PRACOWNIKA = USTAWIENIA.employeeLanguage || 0;
 
     /**
      * Rozpoznaje dostawcę i identyfikator filmu.
@@ -227,7 +230,10 @@
                 wybor.appendChild(opcja);
             });
 
-            wybor.value = String(kolejnosc.indexOf(DOMYSLNY) !== -1 ? DOMYSLNY : kolejnosc[0]);
+            wybor.value = String(
+                kolejnosc.indexOf(PRACOWNIKA) !== -1 ? PRACOWNIKA
+                    : (kolejnosc.indexOf(DOMYSLNY) !== -1 ? DOMYSLNY : kolejnosc[0])
+            );
 
             function numer() {
                 return [].indexOf.call(lista.children, wiersz);

@@ -39,7 +39,7 @@ class CheckoutController extends QuinceController
             'orderConfirmationHook' => $this->settings->orderConfirmationHook(),
             'viesLookup' => $this->settings->viesLookup(),
             'vatCheck' => $this->settings->vatCheck(),
-            'layoutTitle' => 'Checkout',
+            'layoutTitle' => $this->trans('Checkout', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_checkout',
         ]);
     }

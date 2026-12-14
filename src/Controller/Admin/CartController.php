@@ -38,7 +38,7 @@ class CartController extends QuinceController
             'showReassurance' => $this->settings->showReassurance(),
             'belowSuggestHook' => $this->settings->belowSuggestHook(),
             'drawerHook' => $this->settings->drawerHook(),
-            'layoutTitle' => 'Cart',
+            'layoutTitle' => $this->trans('Cart', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_cart',
         ]);
     }

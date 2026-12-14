@@ -142,7 +142,10 @@ final class PaletteGenerator
             $scales,
             $this->bandRoles($settings, $scales, $input['dark']),
             $this->semanticRoles($scales, $input['page'], $input['card'], $input),
-            $this->badgeRoles($scales)
+            $this->badgeRoles($scales),
+            // Ustawienie „Powiadomienia” (ciemny / jasny / kolor marki). Bez tej
+            // linii wybór w panelu się zapisywał, ale sklep go nie dostawał.
+            $this->toastTokens((string) ($settings['TOAST'] ?? 'dark'), $scales)
         );
     }
 

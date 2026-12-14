@@ -8,6 +8,14 @@
         <source>Quince Engine</source>
         <target>Quince Engine</target>
       </trans-unit>
+      <trans-unit id="quince.menu.branch">
+        <source>Quince project</source>
+        <target>Quince project</target>
+      </trans-unit>
+      <trans-unit id="quince.menu.anchor">
+        <source>Quince</source>
+        <target>Quince</target>
+      </trans-unit>
       <trans-unit id="quince.module.description">
         <source>Theme engine for the Quince theme. Appearance, layout and page composition.</source>
         <target>Theme-Engine für das Quince-Template. Aussehen, Layout und Seitenaufbau.</target>
@@ -4621,6 +4629,413 @@
       <trans-unit id="quince.home.card.15">
         <source>Number in brackets</source>
         <target>Zahl in Klammern</target>
+      </trans-unit>
+
+      <!-- Nazwy modułów w menu panelu i na stronie „Moduły Quince” (ModuleCatalogue).
+           Te same nazwy, co zakładki modułów w menu PrestaShopa. -->
+      <trans-unit id="quince.catalogue.linkblocks">
+        <source>Link blocks</source>
+        <target>Linkblöcke</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.recaptcha">
+        <source>reCAPTCHA</source>
+        <target>reCAPTCHA</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.omnibus">
+        <source>Price history</source>
+        <target>Preishistorie</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.offers">
+        <source>Offers</source>
+        <target>Angebote</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.crossselling">
+        <source>Cross-selling</source>
+        <target>Cross-selling</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.blog">
+        <source>Blog</source>
+        <target>Blog</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.dictionaries">
+        <source>Dictionaries</source>
+        <target>Wörterbücher</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.featurerank">
+        <source>Feature rank</source>
+        <target>Eigenschafts-Ranking</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.qa">
+        <source>Questions &amp; answers</source>
+        <target>Fragen &amp; Antworten</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.robots">
+        <source>Robots &amp; AI</source>
+        <target>Robots &amp; KI</target>
+      </trans-unit>
+      <!-- Tytuł strony panelu (layoutTitle) -->
+      <trans-unit id="quince.title.brand_schema">
+        <source>Brand &amp; Schema</source>
+        <target>Marke &amp; Schema</target>
+      </trans-unit>
+      <!-- System → Moduły: nazwa modułu quince_events (ModuleCatalogue::OTHER_LABELS) -->
+      <trans-unit id="quince.catalogue.events">
+        <source>Events</source>
+        <target>Ereignisse</target>
+      </trans-unit>
+      <!-- Strona produktu: włącznik szczegółu w polu „Marka i kody” -->
+      <trans-unit id="quince.product.opt_sku">
+        <source>SKU</source>
+        <target>Artikelnummer</target>
+      </trans-unit>
+      <!-- Strona produktu: nazwy elementów w układzie stref -->
+      <trans-unit id="quince.product.el_offer">
+        <source>Download a quote</source>
+        <target>Angebot herunterladen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_ask_expert">
+        <source>Ask an expert</source>
+        <target>Experten fragen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_description">
+        <source>Full description</source>
+        <target>Vollständige Beschreibung</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_reviews">
+        <source>Reviews</source>
+        <target>Bewertungen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_faq">
+        <source>Questions and answers</source>
+        <target>Fragen und Antworten</target>
+      </trans-unit>
+      <!-- Strona produktu: opisy stref (ProductPageSettings::ZONES, note) -->
+      <trans-unit id="quince.product.zone_header_note">
+        <source>Full width above the gallery and the description.</source>
+        <target>Volle Breite über der Galerie und der Beschreibung.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_gallery_note">
+        <source>What it looks like.</source>
+        <target>Wie es aussieht.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_description_note">
+        <source>What it is. The middle column; in the two-column layout these elements move into the buy panel.</source>
+        <target>Was es ist. Die mittlere Spalte; im zweispaltigen Layout wandern diese Elemente in den Kaufbereich.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_footer_note">
+        <source>Full width under the gallery and the description.</source>
+        <target>Volle Breite unter der Galerie und der Beschreibung.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_buy_note">
+        <source>How much and how to buy. Sticky right column.</source>
+        <target>Was es kostet und wie man es kauft. Rechte Spalte, die beim Scrollen sichtbar bleibt.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_strip_note">
+        <source>Runs under the card, as wide as the gallery and the description together. Shop-wide content: it says the same thing at every product.</source>
+        <target>Verläuft unter der Produktkarte, so breit wie Galerie und Beschreibung zusammen. Shopweiter Inhalt: Er ist bei jedem Produkt gleich.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_sections_note">
+        <source>Long content in an accordion.</source>
+        <target>Längere Inhalte in einem Akkordeon.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_packs_note">
+        <source>What this product comes in and what it consists of.</source>
+        <target>Worin dieses Produkt enthalten ist und woraus es besteht.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_carousels_note">
+        <source>Related, recommended, recently viewed.</source>
+        <target>Ähnliche, empfohlene, zuletzt angesehene.</target>
+      </trans-unit>
+      <!-- Strona produktu: nazwy elementów (ProductPageSettings::CATALOGUE, label) -->
+      <trans-unit id="quince.product.el_gallery">
+        <source>Image with zoom</source>
+        <target>Bild mit Zoom</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_badges">
+        <source>Badges</source>
+        <target>Labels</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_rating">
+        <source>Rating with review count</source>
+        <target>Bewertung mit Anzahl der Bewertungen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_key_features">
+        <source>Key features</source>
+        <target>Wichtigste Merkmale</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_brand_codes">
+        <source>Brand and codes</source>
+        <target>Marke und Codes</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_availability">
+        <source>Availability and shipping</source>
+        <target>Verfügbarkeit und Versand</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_promo_bar">
+        <source>Promotion bar with countdown</source>
+        <target>Aktionsleiste mit Countdown</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_price">
+        <source>Price block</source>
+        <target>Preisblock</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_tier_prices">
+        <source>Quantity discounts</source>
+        <target>Mengenrabatte</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_variants">
+        <source>Variants</source>
+        <target>Varianten</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_customization">
+        <source>Product customization</source>
+        <target>Produktpersonalisierung</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_add_to_cart">
+        <source>Quantity and add to cart</source>
+        <target>Menge und In den Warenkorb</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_wishlist_buy_now">
+        <source>Wishlist and buy now</source>
+        <target>Favoriten und „Jetzt kaufen“</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_reassurance">
+        <source>Store assurances</source>
+        <target>Shop-Garantien</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_details">
+        <source>Product details</source>
+        <target>Produktdetails</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_pack">
+        <source>Pack contents</source>
+        <target>Paketinhalt</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_fitment">
+        <source>Fitment and codes</source>
+        <target>Passende Fahrzeuge und Codes</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_fitment_note">
+        <source>Shows at products that have dictionary entries linked to them.</source>
+        <target>Wird bei Produkten angezeigt, denen Wörterbucheinträge zugeordnet sind.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_gpsr_note">
+        <source>Shows at products that have safety information or a responsible company.</source>
+        <target>Wird bei Produkten angezeigt, die Sicherheitsinformationen oder einen Verantwortlichen haben.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_attachments">
+        <source>Attachments</source>
+        <target>Anhänge</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_modules">
+        <source>Tabs added by modules</source>
+        <target>Von Modulen hinzugefügte Tabs</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_bundles">
+        <source>Packs with this product</source>
+        <target>Pakete mit diesem Produkt</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_accessories">
+        <source>Accessories and related products</source>
+        <target>Zubehör und ähnliche Produkte</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_accessories_note">
+        <source>Shows at products that have related products picked in the catalogue.</source>
+        <target>Wird bei Produkten angezeigt, für die im Katalog ähnliche Produkte ausgewählt sind.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_cross">
+        <source>Products to add</source>
+        <target>Passende Produkte zum Hinzufügen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_cross_note">
+        <source>Shows when Cross-selling finds products to suggest from the sources set in its settings.</source>
+        <target>Wird angezeigt, wenn Cross-Selling aus den in seinen Einstellungen gewählten Quellen Produkte zum Vorschlagen findet.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_category">
+        <source>Products from the same category</source>
+        <target>Produkte aus derselben Kategorie</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_category_note">
+        <source>Shows when the main category of the product has other products.</source>
+        <target>Wird angezeigt, wenn die Hauptkategorie des Produkts weitere Produkte enthält.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_viewed_note">
+        <source>Shows once the customer has looked at other products in the shop.</source>
+        <target>Wird angezeigt, sobald der Kunde sich im Shop bereits andere Produkte angesehen hat.</target>
+      </trans-unit>
+      <!-- Strona produktu: włączniki szczegółów elementów (ProductPageSettings::OPTION_LABELS) -->
+      <trans-unit id="quince.product.opt_counter">
+        <source>Photo counter (1 / 8)</source>
+        <target>Bildzähler (1 / 8)</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_thumbs">
+        <source>Thumbnail strip</source>
+        <target>Miniaturleiste</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_video">
+        <source>Video with a poster frame</source>
+        <target>Video mit Vorschaubild</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_video_first">
+        <source>Film first, before the photos</source>
+        <target>Video zuerst, vor den Fotos</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_zoom">
+        <source>Zoom on click</source>
+        <target>Zoom per Klick</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_ile">
+        <source>How many features to show</source>
+        <target>Wie viele Merkmale angezeigt werden</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_link">
+        <source>Link to the full specification</source>
+        <target>Link zur vollständigen Spezifikation</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_logo">
+        <source>Manufacturer logo instead of the name</source>
+        <target>Herstellerlogo statt Name</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_condition">
+        <source>Condition: new, used, refurbished</source>
+        <target>Zustand: neu, gebraucht, generalüberholt</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_fields">
+        <source>Brand, reference, availability and codes</source>
+        <target>Marke, Artikelnummer, Verfügbarkeit und Codes</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_features">
+        <source>The features table from the catalogue</source>
+        <target>Die Merkmaltabelle aus dem Katalog</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_stock">
+        <source>Stock badge</source>
+        <target>Lagerbestands-Label</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_quantity">
+        <source>Number of items in stock</source>
+        <target>Anzahl der Artikel auf Lager</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_notify">
+        <source>Notify me when available, instead of the buy row</source>
+        <target>„Benachrichtigen, wenn verfügbar“ statt der Kaufzeile</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_net">
+        <source>Net price next to gross</source>
+        <target>Nettopreis neben dem Bruttopreis</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_tax_label">
+        <source>Tax label</source>
+        <target>Steuerhinweis</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_discount">
+        <source>Discount badge next to the price</source>
+        <target>Rabatt-Label neben dem Preis</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_omnibus">
+        <source>Lowest price of the last 30 days</source>
+        <target>Niedrigster Preis der letzten 30 Tage</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_unit">
+        <source>Unit price: per kilogram, litre, metre</source>
+        <target>Grundpreis: pro Kilogramm, Liter, Meter</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_minimal">
+        <source>Minimum purchase quantity</source>
+        <target>Mindestbestellmenge</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_buy_now">
+        <source>Buy now</source>
+        <target>Jetzt kaufen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_count">
+        <source>How many products to show</source>
+        <target>Wie viele Produkte angezeigt werden</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_nav">
+        <source>Scroll arrows</source>
+        <target>Scrollpfeile</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_in_pack">
+        <source>Quantity in the pack</source>
+        <target>Menge im Paket</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_item_link">
+        <source>Component name links to its product page</source>
+        <target>Der Name des Bestandteils verlinkt auf seine Produktseite</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_buy">
+        <source>Tick components and add them to the cart separately</source>
+        <target>Bestandteile anhaken und einzeln in den Warenkorb legen</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_days">
+        <source>Show the bar this many days before the end</source>
+        <target>Leiste so viele Tage vor dem Ende anzeigen</target>
+      </trans-unit>
+      <!-- Listing: włączniki szczegółów (ListingSettings::OPTION_LABELS) -->
+      <trans-unit id="quince.listing.opt_desktop">
+        <source>On wide screens</source>
+        <target>Auf breiten Bildschirmen</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.opt_mobile">
+        <source>On phones</source>
+        <target>Auf Smartphones</target>
+      </trans-unit>
+      <!-- System → Moduły: nazwy modułów spoza menu (ModuleCatalogue::OTHER_LABELS) -->
+      <trans-unit id="quince.catalogue.withdrawal">
+        <source>Withdrawal</source>
+        <target>Widerruf</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.api">
+        <source>API</source>
+        <target>API</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.insight">
+        <source>Insight</source>
+        <target>Insight</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.notifuse">
+        <source>Notifuse</source>
+        <target>Notifuse</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.search_score">
+        <source>Search Score</source>
+        <target>Search Score</target>
+      </trans-unit>
+      <!-- Wygląd: odpowiedź JSON podglądu palety przy złym tokenie (AppearanceController::previewAction) -->
+      <trans-unit id="quince.appearance.invalid_token">
+        <source>Invalid security token.</source>
+        <target>Ungültiges Sicherheitstoken.</target>
+      </trans-unit>
+      <!-- Moduły: błędy pobierania paczki (src/Distribution/PackageInstaller.php) -->
+      <trans-unit id="quince.dist.err_download">
+        <source>The package could not be downloaded: %reason%</source>
+        <target>Das Paket konnte nicht heruntergeladen werden: %reason%</target>
+      </trans-unit>
+      <trans-unit id="quince.dist.err_redirect">
+        <source>The package was redirected outside GitHub release servers.</source>
+        <target>Der Download des Pakets wurde auf einen Server außerhalb der GitHub-Release-Server umgeleitet.</target>
+      </trans-unit>
+      <trans-unit id="quince.dist.err_size">
+        <source>The package is larger than allowed.</source>
+        <target>Das Paket ist größer als erlaubt.</target>
+      </trans-unit>
+      <!-- Narzędzia: błędy wgrywania paczki ikon (src/Ui/IconPackManager.php) -->
+      <trans-unit id="quince.icons.err_tgz">
+        <source>This is not a valid .tgz archive.</source>
+        <target>Dies ist kein gültiges .tgz-Archiv.</target>
+      </trans-unit>
+      <trans-unit id="quince.icons.err_no_icons">
+        <source>No icons found at the expected path inside the archive. This does not look like a Bootstrap Icons package.</source>
+        <target>Im Archiv wurden am erwarteten Ort keine Icons gefunden. Dies scheint kein Bootstrap-Icons-Paket zu sein.</target>
+      </trans-unit>
+      <trans-unit id="quince.icons.err_no_manifest">
+        <source>The archive has no package.json, so this is not an npm package.</source>
+        <target>Das Archiv enthält keine package.json, es ist also kein npm-Paket.</target>
+      </trans-unit>
+      <trans-unit id="quince.icons.err_wrong_package">
+        <source>This archive is not the "%package%" package.</source>
+        <target>Dieses Archiv ist nicht das Paket „%package%“.</target>
       </trans-unit>
     </body>
   </file>

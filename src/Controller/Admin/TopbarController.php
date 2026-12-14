@@ -60,7 +60,7 @@ class TopbarController extends QuinceController
             // ustawień podstawowych nie ma z czego wybierać.
             'palette' => $this->appearance->palette(),
             'prepared' => $this->appearance->isPrepared(),
-            'layoutTitle' => 'Top bar',
+            'layoutTitle' => $this->trans('Top bar', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_topbar',
         ]);
     }
@@ -83,21 +83,26 @@ class TopbarController extends QuinceController
     /**
      * Języki sklepu do zakładek pól wielojęzycznych.
      *
-     * @return array<int,array{id_lang:int,name:string,iso_code:string}>
+     * @return array<int,array{id_lang:int,name:string,iso_code:string,default:bool,employee:bool}>
      */
     private function getLanguages(): array
     {
         $out = [];
+        $employee = \Context::getContext()->employee;
+        $employeeLang = $employee ? (int) $employee->id_lang : 0;
 
         foreach (\Language::getLanguages(true) as $language) {
             $out[] = [
                 'id_lang' => (int) $language['id_lang'],
                 'name' => (string) $language['name'],
                 'iso_code' => (string) $language['iso_code'],
-                // Pola wielojęzyczne otwierają się na języku sklepu, a nie na
-                // pierwszym z listy. Inaczej sprzedawca pisze swój tekst
-                // w rubryce obcego języka.
+                // Język sklepu: zapasowy wybór zakładki, gdy języka
+                // pracownika nie ma na liście.
                 'default' => (int) $language['id_lang'] === (int) \Configuration::get('PS_LANG_DEFAULT'),
+                // Pola wielojęzyczne otwierają się na języku zalogowanego
+                // pracownika, a nie na pierwszym z listy. Inaczej sprzedawca
+                // pisze swój tekst w rubryce obcego języka.
+                'employee' => (int) $language['id_lang'] === $employeeLang,
             ];
         }
 

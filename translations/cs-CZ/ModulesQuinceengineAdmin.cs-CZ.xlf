@@ -8,6 +8,14 @@
         <source>Quince Engine</source>
         <target>Quince Engine</target>
       </trans-unit>
+      <trans-unit id="quince.menu.branch">
+        <source>Quince project</source>
+        <target>Quince project</target>
+      </trans-unit>
+      <trans-unit id="quince.menu.anchor">
+        <source>Quince</source>
+        <target>Quince</target>
+      </trans-unit>
       <trans-unit id="quince.module.description">
         <source>Theme engine for the Quince theme. Appearance, layout and page composition.</source>
         <target>Engine šablony Quince. Vzhled, rozvržení a skladba stránek.</target>
@@ -4621,6 +4629,413 @@
       <trans-unit id="quince.home.card.15">
         <source>Number in brackets</source>
         <target>Číslo v závorce</target>
+      </trans-unit>
+
+      <!-- Nazwy modułów w menu panelu i na stronie „Moduły Quince” (ModuleCatalogue).
+           Te same nazwy, co zakładki modułów w menu PrestaShopa. -->
+      <trans-unit id="quince.catalogue.linkblocks">
+        <source>Link blocks</source>
+        <target>Bloky odkazů</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.recaptcha">
+        <source>reCAPTCHA</source>
+        <target>reCAPTCHA</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.omnibus">
+        <source>Price history</source>
+        <target>Historie cen</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.offers">
+        <source>Offers</source>
+        <target>Nabídky</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.crossselling">
+        <source>Cross-selling</source>
+        <target>Cross-selling</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.blog">
+        <source>Blog</source>
+        <target>Blog</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.dictionaries">
+        <source>Dictionaries</source>
+        <target>Číselníky</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.featurerank">
+        <source>Feature rank</source>
+        <target>Pořadí vlastností</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.qa">
+        <source>Questions &amp; answers</source>
+        <target>Otázky a odpovědi</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.robots">
+        <source>Robots &amp; AI</source>
+        <target>Roboti a AI</target>
+      </trans-unit>
+      <!-- Tytuł strony panelu (layoutTitle) -->
+      <trans-unit id="quince.title.brand_schema">
+        <source>Brand &amp; Schema</source>
+        <target>Značka a schéma</target>
+      </trans-unit>
+      <!-- System → Moduły: nazwa modułu quince_events (ModuleCatalogue::OTHER_LABELS) -->
+      <trans-unit id="quince.catalogue.events">
+        <source>Events</source>
+        <target>Události</target>
+      </trans-unit>
+      <!-- Strona produktu: włącznik szczegółu w polu „Marka i kody” -->
+      <trans-unit id="quince.product.opt_sku">
+        <source>SKU</source>
+        <target>Kód (SKU)</target>
+      </trans-unit>
+      <!-- Strona produktu: nazwy elementów w układzie stref -->
+      <trans-unit id="quince.product.el_offer">
+        <source>Download a quote</source>
+        <target>Stáhnout nabídku</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_ask_expert">
+        <source>Ask an expert</source>
+        <target>Zeptejte se odborníka</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_description">
+        <source>Full description</source>
+        <target>Úplný popis</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_reviews">
+        <source>Reviews</source>
+        <target>Recenze</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_faq">
+        <source>Questions and answers</source>
+        <target>Otázky a odpovědi</target>
+      </trans-unit>
+      <!-- Strona produktu: opisy stref (ProductPageSettings::ZONES, note) -->
+      <trans-unit id="quince.product.zone_header_note">
+        <source>Full width above the gallery and the description.</source>
+        <target>Na celou šířku, nad galerií a popisem.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_gallery_note">
+        <source>What it looks like.</source>
+        <target>Jak vypadá.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_description_note">
+        <source>What it is. The middle column; in the two-column layout these elements move into the buy panel.</source>
+        <target>Co to je. Prostřední sloupec; ve dvousloupcovém rozvržení se tyto prvky přesunou do panelu nákupu.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_footer_note">
+        <source>Full width under the gallery and the description.</source>
+        <target>Na celou šířku, pod galerií a popisem.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_buy_note">
+        <source>How much and how to buy. Sticky right column.</source>
+        <target>Kolik stojí a jak koupit. Pravý sloupec, který při posouvání zůstává na obrazovce.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_strip_note">
+        <source>Runs under the card, as wide as the gallery and the description together. Shop-wide content: it says the same thing at every product.</source>
+        <target>Vede pod kartou, široký jako galerie a popis dohromady. Obsah společný pro celý obchod: u každého produktu říká totéž.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_sections_note">
+        <source>Long content in an accordion.</source>
+        <target>Delší obsah v akordeonu.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_packs_note">
+        <source>What this product comes in and what it consists of.</source>
+        <target>V čem se tento produkt prodává a z čeho se skládá.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.zone_carousels_note">
+        <source>Related, recommended, recently viewed.</source>
+        <target>Související, doporučené, naposledy prohlížené.</target>
+      </trans-unit>
+      <!-- Strona produktu: nazwy elementów (ProductPageSettings::CATALOGUE, label) -->
+      <trans-unit id="quince.product.el_gallery">
+        <source>Image with zoom</source>
+        <target>Obrázek se zvětšením</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_badges">
+        <source>Badges</source>
+        <target>Štítky</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_rating">
+        <source>Rating with review count</source>
+        <target>Hodnocení s počtem recenzí</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_key_features">
+        <source>Key features</source>
+        <target>Hlavní vlastnosti</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_brand_codes">
+        <source>Brand and codes</source>
+        <target>Značka a kódy</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_availability">
+        <source>Availability and shipping</source>
+        <target>Dostupnost a doprava</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_promo_bar">
+        <source>Promotion bar with countdown</source>
+        <target>Lišta akce s odpočtem</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_price">
+        <source>Price block</source>
+        <target>Blok ceny</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_tier_prices">
+        <source>Quantity discounts</source>
+        <target>Množstevní slevy</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_variants">
+        <source>Variants</source>
+        <target>Varianty</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_customization">
+        <source>Product customization</source>
+        <target>Personalizace produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_add_to_cart">
+        <source>Quantity and add to cart</source>
+        <target>Množství a přidání do košíku</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_wishlist_buy_now">
+        <source>Wishlist and buy now</source>
+        <target>Seznam přání a „Koupit hned“</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_reassurance">
+        <source>Store assurances</source>
+        <target>Záruky obchodu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_details">
+        <source>Product details</source>
+        <target>Podrobnosti o produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_pack">
+        <source>Pack contents</source>
+        <target>Obsah balíčku</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_fitment">
+        <source>Fitment and codes</source>
+        <target>Kompatibilita a kódy</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_fitment_note">
+        <source>Shows at products that have dictionary entries linked to them.</source>
+        <target>Zobrazuje se u produktů, ke kterým jsou připojeny položky ze slovníků.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_gpsr_note">
+        <source>Shows at products that have safety information or a responsible company.</source>
+        <target>Zobrazuje se u produktů, které mají bezpečnostní informace nebo odpovědnou osobu.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_attachments">
+        <source>Attachments</source>
+        <target>Přílohy</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_section_modules">
+        <source>Tabs added by modules</source>
+        <target>Záložky přidané moduly</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_bundles">
+        <source>Packs with this product</source>
+        <target>Balíčky s tímto produktem</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_accessories">
+        <source>Accessories and related products</source>
+        <target>Příslušenství a související produkty</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_accessories_note">
+        <source>Shows at products that have related products picked in the catalogue.</source>
+        <target>Zobrazuje se u produktů, které mají v katalogu vybrané související produkty.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_cross">
+        <source>Products to add</source>
+        <target>Produkty k dokoupení</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_cross_note">
+        <source>Shows when Cross-selling finds products to suggest from the sources set in its settings.</source>
+        <target>Zobrazuje se, když Cross-selling najde produkty k nabídnutí ze zdrojů zvolených v jeho nastavení.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_category">
+        <source>Products from the same category</source>
+        <target>Produkty ze stejné kategorie</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_category_note">
+        <source>Shows when the main category of the product has other products.</source>
+        <target>Zobrazuje se, když hlavní kategorie produktu obsahuje další produkty.</target>
+      </trans-unit>
+      <trans-unit id="quince.product.el_viewed_note">
+        <source>Shows once the customer has looked at other products in the shop.</source>
+        <target>Zobrazuje se, když si zákazník v obchodě už prohlédl jiné produkty.</target>
+      </trans-unit>
+      <!-- Strona produktu: włączniki szczegółów elementów (ProductPageSettings::OPTION_LABELS) -->
+      <trans-unit id="quince.product.opt_counter">
+        <source>Photo counter (1 / 8)</source>
+        <target>Počítadlo fotografií (1 / 8)</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_thumbs">
+        <source>Thumbnail strip</source>
+        <target>Pás miniatur</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_video">
+        <source>Video with a poster frame</source>
+        <target>Video s úvodním snímkem</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_video_first">
+        <source>Film first, before the photos</source>
+        <target>Video na začátku, před fotografiemi</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_zoom">
+        <source>Zoom on click</source>
+        <target>Zvětšení po kliknutí</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_ile">
+        <source>How many features to show</source>
+        <target>Kolik vlastností zobrazit</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_link">
+        <source>Link to the full specification</source>
+        <target>Odkaz na úplnou specifikaci</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_logo">
+        <source>Manufacturer logo instead of the name</source>
+        <target>Logo výrobce místo názvu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_condition">
+        <source>Condition: new, used, refurbished</source>
+        <target>Stav: nový, použitý, repasovaný</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_fields">
+        <source>Brand, reference, availability and codes</source>
+        <target>Značka, kód, dostupnost a další kódy</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_features">
+        <source>The features table from the catalogue</source>
+        <target>Tabulka vlastností z katalogu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_stock">
+        <source>Stock badge</source>
+        <target>Štítek skladové dostupnosti</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_quantity">
+        <source>Number of items in stock</source>
+        <target>Počet kusů skladem</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_notify">
+        <source>Notify me when available, instead of the buy row</source>
+        <target>„Upozornit na dostupnost“ místo řádku nákupu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_net">
+        <source>Net price next to gross</source>
+        <target>Cena bez DPH vedle ceny s DPH</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_tax_label">
+        <source>Tax label</source>
+        <target>Označení daně</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_discount">
+        <source>Discount badge next to the price</source>
+        <target>Štítek slevy u ceny</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_omnibus">
+        <source>Lowest price of the last 30 days</source>
+        <target>Nejnižší cena za posledních 30 dní</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_unit">
+        <source>Unit price: per kilogram, litre, metre</source>
+        <target>Jednotková cena: za kilogram, litr, metr</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_minimal">
+        <source>Minimum purchase quantity</source>
+        <target>Minimální množství k nákupu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_buy_now">
+        <source>Buy now</source>
+        <target>Koupit hned</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_count">
+        <source>How many products to show</source>
+        <target>Kolik produktů zobrazit</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_nav">
+        <source>Scroll arrows</source>
+        <target>Šipky pro posouvání</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_in_pack">
+        <source>Quantity in the pack</source>
+        <target>Množství v balíčku</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_item_link">
+        <source>Component name links to its product page</source>
+        <target>Název položky vede na její stránku produktu</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_buy">
+        <source>Tick components and add them to the cart separately</source>
+        <target>Zaškrtávání položek a jejich samostatné přidání do košíku</target>
+      </trans-unit>
+      <trans-unit id="quince.product.opt_days">
+        <source>Show the bar this many days before the end</source>
+        <target>Zobrazit lištu tolik dní před koncem</target>
+      </trans-unit>
+      <!-- Listing: włączniki szczegółów (ListingSettings::OPTION_LABELS) -->
+      <trans-unit id="quince.listing.opt_desktop">
+        <source>On wide screens</source>
+        <target>Na širokých obrazovkách</target>
+      </trans-unit>
+      <trans-unit id="quince.listing.opt_mobile">
+        <source>On phones</source>
+        <target>Na telefonech</target>
+      </trans-unit>
+      <!-- System → Moduły: nazwy modułów spoza menu (ModuleCatalogue::OTHER_LABELS) -->
+      <trans-unit id="quince.catalogue.withdrawal">
+        <source>Withdrawal</source>
+        <target>Odstoupení od smlouvy</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.api">
+        <source>API</source>
+        <target>API</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.insight">
+        <source>Insight</source>
+        <target>Insight</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.notifuse">
+        <source>Notifuse</source>
+        <target>Notifuse</target>
+      </trans-unit>
+      <trans-unit id="quince.catalogue.search_score">
+        <source>Search Score</source>
+        <target>Search Score</target>
+      </trans-unit>
+      <!-- Wygląd: odpowiedź JSON podglądu palety przy złym tokenie (AppearanceController::previewAction) -->
+      <trans-unit id="quince.appearance.invalid_token">
+        <source>Invalid security token.</source>
+        <target>Neplatný bezpečnostní token.</target>
+      </trans-unit>
+      <!-- Moduły: błędy pobierania paczki (src/Distribution/PackageInstaller.php) -->
+      <trans-unit id="quince.dist.err_download">
+        <source>The package could not be downloaded: %reason%</source>
+        <target>Balíček se nepodařilo stáhnout: %reason%</target>
+      </trans-unit>
+      <trans-unit id="quince.dist.err_redirect">
+        <source>The package was redirected outside GitHub release servers.</source>
+        <target>Stahování balíčku bylo přesměrováno mimo servery vydání GitHubu.</target>
+      </trans-unit>
+      <trans-unit id="quince.dist.err_size">
+        <source>The package is larger than allowed.</source>
+        <target>Balíček je větší, než je povoleno.</target>
+      </trans-unit>
+      <!-- Narzędzia: błędy wgrywania paczki ikon (src/Ui/IconPackManager.php) -->
+      <trans-unit id="quince.icons.err_tgz">
+        <source>This is not a valid .tgz archive.</source>
+        <target>Toto není platný archiv .tgz.</target>
+      </trans-unit>
+      <trans-unit id="quince.icons.err_no_icons">
+        <source>No icons found at the expected path inside the archive. This does not look like a Bootstrap Icons package.</source>
+        <target>V archivu nebyly na očekávaném místě nalezeny žádné ikony. Nevypadá to jako balíček Bootstrap Icons.</target>
+      </trans-unit>
+      <trans-unit id="quince.icons.err_no_manifest">
+        <source>The archive has no package.json, so this is not an npm package.</source>
+        <target>Archiv neobsahuje soubor package.json, takže nejde o balíček npm.</target>
+      </trans-unit>
+      <trans-unit id="quince.icons.err_wrong_package">
+        <source>This archive is not the "%package%" package.</source>
+        <target>Tento archiv není balíček „%package%“.</target>
       </trans-unit>
     </body>
   </file>

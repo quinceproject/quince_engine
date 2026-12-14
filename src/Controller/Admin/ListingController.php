@@ -83,7 +83,7 @@ class ListingController extends QuinceController
             'surfaces' => $this->settings->surfaces(),
             'palette' => $this->appearance->palette(),
 
-            'layoutTitle' => 'Product lists',
+            'layoutTitle' => $this->trans('Product lists', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_listing',
         ]);
     }

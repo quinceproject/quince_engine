@@ -313,7 +313,10 @@ final class NavigationSettings
         $out = [];
 
         foreach ($this->links() as $link) {
-            $label = $this->translateArray($link['labels'], $idLang);
+            // Nazwa tylko w danym języku: bez niej odnośnik w tym języku wypada,
+            // zamiast pokazać polską nazwę na stronie w innym języku. Adres może
+            // przyjść z innego języka (starszy zapis ma jeden adres dla wszystkich).
+            $label = isset($link['labels'][$idLang]) ? trim((string) $link['labels'][$idLang]) : '';
             $url = $this->translateArray($link['urls'], $idLang);
 
             if ($label === '' || $url === '') {
@@ -510,9 +513,16 @@ final class NavigationSettings
         return [];
     }
 
+    /**
+     * Napis przycisku kategorii w danym języku albo pusty. Bez sięgania po inny
+     * język: szablon ma domyślny, przetłumaczony napis („Kategorie"), a tekst
+     * wpisany po polsku na stronie niemieckiej byłby gorszy od niego.
+     */
     private function translate(string $raw, int $idLang): string
     {
-        return $this->translateArray($this->decode($raw), $idLang);
+        $values = $this->decode($raw);
+
+        return isset($values[$idLang]) && trim((string) $values[$idLang]) !== '' ? (string) $values[$idLang] : '';
     }
 
     /** @param array<int,string> $values */

@@ -52,7 +52,7 @@ class NavigationController extends QuinceController
             'links' => $this->linkRows(),
             'categories' => $this->categoryRows($idLang),
             'languages' => $this->languages(),
-            'layoutTitle' => 'Main menu',
+            'layoutTitle' => $this->trans('Main menu', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_navigation',
         ]);
     }

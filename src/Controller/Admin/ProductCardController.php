@@ -49,7 +49,7 @@ class ProductCardController extends QuinceController
             'badgeKinds' => $this->settings->badgeKinds(),
             'hoverEffects' => $this->settings->hoverEffects(),
             'values' => $ustawienia,
-            'layoutTitle' => 'Product card',
+            'layoutTitle' => $this->trans('Product card', 'Modules.Quinceengine.Admin'),
             'quinceRoute' => 'quince_card',
         ]);
     }
